@@ -170,8 +170,8 @@
           '<div class="work-tags">' + tags(w.tags) + '</div></div>';
         var href = 'work.html?id=' + encodeURIComponent(w.id || '');
         return w.kind === 'video'
-          ? '<div class="work glass spot" data-cat="' + esc(wc[0] || '') + '" data-cats="' + esc(wc.join(' ')) + '" data-href="' + href + '" data-tilt><div class="work-thumb">' + inner + '</div>' + body + '</div>'
-          : '<a class="work glass spot" href="' + href + '" data-cat="' + esc(wc[0] || '') + '" data-cats="' + esc(wc.join(' ')) + '" data-tilt><div class="work-thumb">' + inner + '</div>' + body + '</a>';
+          ? '<div class="work" data-cat="' + esc(wc[0] || '') + '" data-cats="' + esc(wc.join(' ')) + '" data-href="' + href + '"><div class="work-thumb">' + inner + '</div>' + body + '</div>'
+          : '<a class="work" href="' + href + '" data-cat="' + esc(wc[0] || '') + '" data-cats="' + esc(wc.join(' ')) + '"><div class="work-thumb">' + inner + '</div>' + body + '</a>';
       },
     },
 
@@ -195,7 +195,7 @@
           '<span class="open">' + OPEN_SVG + '</span>' +
           (w.kind === 'video' ? '' : '<img src="' + esc(w.cover) + '" alt="' + esc(w.title) + '" loading="lazy">');
         var href = 'work.html?id=' + encodeURIComponent(w.id || '');
-        return '<a class="work glass spot" href="' + href + '" data-cat="' + esc(wc[0] || '') + '" data-cats="' + esc(wc.join(' ')) + '" data-tilt>' +
+        return '<a class="work" href="' + href + '" data-cat="' + esc(wc[0] || '') + '" data-cats="' + esc(wc.join(' ')) + '">' +
           '<div class="work-thumb">' + inner + '</div>' +
           '<div class="work-body"><h3>' + esc(w.title) + '</h3><p>' + nl2br(w.desc) + '</p>' +
           '<div class="work-tags">' + tags(w.tags) + '</div></div></a>';
