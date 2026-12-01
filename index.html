@@ -879,6 +879,28 @@ html[data-studio-mode="moon"] #cut .edit-preview .preview-frame span:has(>span[i
  #weave #sphere-preview .sphere-preview-layer :is(h3,p){overflow-wrap:anywhere}
 }
 </style>
+<style id="studio-weave-review">
+#weave{touch-action:manipulation}
+#weave .weave-index>header{min-inline-size:0;container-type:inline-size}
+#weave .weave-index>header h1{font-size:clamp(1.4rem,17cqi,4.95rem);line-height:1.13;letter-spacing:-.055em}
+#weave .weave-index>header h1>.weave-phrase,#weave .weave-index>header h1>em{white-space:nowrap}
+@media(min-width:761px){#weave .weave-index{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3.4vw,55px)}}
+@media(max-width:760px){#weave .weave-index>header h1{font-size:clamp(1.42rem,10.1cqi,3.5rem)}}
+html[data-studio-mode="moon"]{--weave-card:#352c54;--weave-edge:#74658f;--weave-title:#f9f5ff;--weave-copy:#e5dcf4;--weave-link:#eadfff}
+html[data-studio-mode="moon"] #weave #sphere-preview{box-shadow:0 14px 40px -25px #080619}
+html[data-studio-mode="moon"] #home .home-ground::before,html[data-studio-mode="moon"] #home .home-ground::after{content:"";position:absolute;pointer-events:none;}
+html[data-studio-mode="moon"] #home .home-ground::before{inset:12% 12% 12%;background:radial-gradient(ellipse at 55% 56%,rgb(125 75 240 / .2),transparent 64%)}
+html[data-studio-mode="moon"] #home .home-ground::after{inset:64% 10% 7%;background:radial-gradient(ellipse at 58% 58%,rgb(128 99 235 / .44),rgb(101 79 204 / .18) 35%,transparent 70%)}
+#moon .moon-letter .moon-fold-copy{isolation:isolate}
+#moon .moon-letter .moon-fold-copy::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgb(248 245 254 / .95),rgb(248 245 254 / .87) 40%,rgb(248 245 254 / .56) 62%,transparent 86%)}
+html[data-studio-mode="moon"] #moon .moon-letter .moon-fold-copy::before{background:linear-gradient(90deg,rgb(21 18 41 / .95),rgb(24 19 49 / .87) 40%,rgb(24 19 49 / .62) 60%,transparent 86%)}
+html[data-studio-mode="moon"] #moon .moon-letter .moon-fold-copy :is(small,.moon-letter-line,.moon-letter-signature){color:#e9e0fa;text-shadow:none}
+html[data-studio-mode="moon"] #moon .moon-letter .moon-question :is(.moon-clause-debossed,.moon-clause-solid){color:#f6eeff;-webkit-text-fill-color:currentColor;text-shadow:0 1px 1px #19162c;filter:none}
+@media(max-width:760px){
+ #moon .moon-letter .moon-fold-copy::before{background:linear-gradient(90deg,rgb(248 245 254 / .97),rgb(248 245 254 / .82) 78%,rgb(248 245 254 / .50))}
+ html[data-studio-mode="moon"] #moon .moon-letter .moon-fold-copy::before{background:linear-gradient(90deg,rgb(21 18 41 / .97),rgb(24 19 49 / .83) 78%,rgb(24 19 49 / .55))}
+}
+</style>
 </head><body>
 <a id="studio-skip" href="#chapters">跳到正文</a>
 <div class="flag" id="top">月裁织梦工作室 · AI 工作实践</div>
@@ -1003,6 +1025,11 @@ for(const sec of ['moon','cut','weave','dream']){
  if(sec!=='weave')setText('#'+sec+' header '+(sec==='moon'?'h2':'h1'),sec,'title');
 }
 renderTitle('#weave header h1','weave','title','titleB','em');
+const weaveHeading=qs('#weave .weave-index h1');
+for(const n of Array.from(weaveHeading.childNodes)){
+ if(n.nodeType!==3||!n.textContent.trim())continue;
+ const phrase=document.createElement('span');phrase.className='weave-phrase';phrase.textContent=n.textContent.trim();n.replaceWith(phrase);
+}
 renderTitle('#home .hero h1','home','titleA','titleB','strong');
 for(const [sel,key] of [['#top','flag'],['.mast .brand','brand'],['#home .hero-text .eyebrow','label'],['#home .hero-text .subtitle','deck'],['#home .hero-actions .primary','cta']])setText(sel,'home',key);
 for(const part of ['moon','cut','weave','dream']){
@@ -1833,7 +1860,7 @@ function rememberSpherePointer(e){
 }
 function resetSpherePose(){
  if(manualDrag)return;
- if(motion.matches){
+ if(motion.matches||!sphereVisible){
    sphereReset=null;pose=[0,0,0,1];lastRollPose=null;drawSphere();findPointedGlyph();showControl();return;
  }
  const from=pose[3]<0?pose.map(v=>-v):pose.slice();
@@ -1868,20 +1895,39 @@ sphere.addEventListener('dragstart',e=>e.preventDefault());
 sphere.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0&&e.pointerType==='mouse')return;if(e.pointerType==='touch'&&!e.target.closest('.weave-touch-plane,.glyph-link'))return;suppressSphereClick=false;sphereReset=null;manualDrag={id:e.pointerId,x:e.clientX,y:e.clientY,base:pose.slice(),moved:false,cancelled:false,blankTap:Boolean(e.target.closest('.weave-touch-plane')),frame:0,pending:null,gain:Math.PI/Math.max(170,sphere.clientWidth*.65)};if(e.pointerType==='touch')touchHold=true;findPointedGlyph();showControl();});
 sphere.addEventListener('pointermove',e=>{const d=manualDrag;if(!d||d.id!==e.pointerId||d.cancelled)return;if(e.pointerType==='mouse'&&!(e.buttons&1)){finishTurn(e);return}const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.moved){if(Math.hypot(dx,dy)<7)return;d.moved=true;d.touchLean=e.pointerType==='touch'&&Boolean(touchCtx)&&typeof Path2D!=='undefined';sphere.toggleAttribute('data-touch-lean',d.touchLean);suppressSphereClick=true;updatePreviewFocus(null);sphere.classList.add('manual-turn');if(sphere.contains(document.activeElement))document.activeElement.blur();sphere.setPointerCapture?.(e.pointerId)}d.pending={dx,dy};if(e.pointerType!=='touch'){applyDragPose(d);return}if(!d.frame)d.frame=requestAnimationFrame(()=>{d.frame=0;if(manualDrag===d)applyDragPose(d)})});
 function applyDragPose(d,paint=true){if(!d.pending)return false;const {dx,dy}=d.pending;d.pending=null;pose=normQuat(mulQuat(mulQuat(yawQ(dx*d.gain),pitchQ(-dy*d.gain)),d.base));if(paint)drawSphere();return true}
-let lastSphereTap=null;
+const weaveResetArea=id('weave');
+const weaveResetExclude='a,button,input,select,textarea,label,summary,dialog,[role="button"],[contenteditable],#sphere-preview';
+let lastSphereTap=null,sectionTap=null;
+function recordWeaveTap(e){
+ const now=performance.now(),near=lastSphereTap&&now-lastSphereTap.at<=380&&Math.hypot(e.clientX-lastSphereTap.x,e.clientY-lastSphereTap.y)<=34;
+ lastSphereTap=near?null:{at:now,x:e.clientX,y:e.clientY};
+ if(near)resetSpherePose();
+}
 function handleSphereTap(e,d){
  if(e.pointerType!=='touch')return;
  const target=document.elementFromPoint(e.clientX,e.clientY);
  if(e.type!=='pointerup'||d.moved||!d.blankTap||!target?.closest('.weave-touch-plane')||Math.hypot(e.clientX-d.x,e.clientY-d.y)>7){lastSphereTap=null;return}
- const now=performance.now(),near=lastSphereTap&&now-lastSphereTap.at<=360&&Math.hypot(e.clientX-lastSphereTap.x,e.clientY-lastSphereTap.y)<=30;
- lastSphereTap=near?null:{at:now,x:e.clientX,y:e.clientY};
- if(near)resetSpherePose();
+ recordWeaveTap(e);
 }
+weaveResetArea.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='touch'||!e.isPrimary||sphere.contains(e.target))return;
+ sectionTap=null;
+ if(e.target.closest(weaveResetExclude)){lastSphereTap=null;return}
+ sectionTap={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+weaveResetArea.addEventListener('pointercancel',e=>{if(sectionTap?.id===e.pointerId){sectionTap=null;lastSphereTap=null}});
+weaveResetArea.addEventListener('pointerup',e=>{
+ if(!sectionTap||e.pointerId!==sectionTap.id)return;
+ const d=sectionTap;sectionTap=null;
+ const t=document.elementFromPoint(e.clientX,e.clientY);
+ if(!t||!weaveResetArea.contains(t)||t.closest(weaveResetExclude)||Math.hypot(e.clientX-d.x,e.clientY-d.y)>8){lastSphereTap=null;return}
+ recordWeaveTap(e);
+});
 function finishTurn(e){const d=manualDrag;if(!d||d.id!==e.pointerId)return;if(d.frame)cancelAnimationFrame(d.frame);applyDragPose(d,false);manualDrag=null;sphere.classList.remove('manual-turn');sphere.removeAttribute('data-touch-lean');touchHold=false;if(e.pointerType!=='touch'){const r=sphere.getBoundingClientRect();spherePointer=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom?{x:e.clientX,y:e.clientY}:null;}if(d.moved){suppressSphereClick=true;drawSphere()}handleSphereTap(e,d);findPointedGlyph();showControl();}
 window.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')finishTurn(e)},true);sphere.addEventListener('pointerup',finishTurn);sphere.addEventListener('pointercancel',finishTurn);sphere.addEventListener('lostpointercapture',e=>{if(e.target===sphere)finishTurn(e)});
 sphere.addEventListener('click',e=>{if(suppressSphereClick&&e.detail>0){suppressSphereClick=false;e.preventDefault();e.stopPropagation()}},true);
-sphere.addEventListener('dblclick',e=>{
- if(e.sourceCapabilities?.firesTouchEvents||e.target.closest('.glyph-link')||e.button!==0||manualDrag)return;
+weaveResetArea.addEventListener('dblclick',e=>{
+ if(e.sourceCapabilities?.firesTouchEvents||e.target.closest(weaveResetExclude)||e.button!==0||manualDrag)return;
  e.preventDefault();resetSpherePose();
 });
 sphere.addEventListener('keydown',e=>{if(e.key==='Home'){e.preventDefault();resetSpherePose();return}const keys={ArrowLeft:yawQ(-Math.PI/6),ArrowRight:yawQ(Math.PI/6),ArrowUp:pitchQ(Math.PI/6),ArrowDown:pitchQ(-Math.PI/6)};if(Object.hasOwn(keys,e.key)){e.preventDefault();sphereReset=null;pose=normQuat(mulQuat(keys[e.key],pose));drawSphere()}});
