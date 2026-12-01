@@ -777,7 +777,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #dream .lens-touch-plane{position:absolute;inset:0;clip-path:circle(var(--r) at var(--x) var(--y));touch-action:none;z-index:2}
 #dream .dream-lens.full-dream .lens-touch-plane{display:none}
 #dream #paper-art-entry{z-index:6}
-#cut .is-dragging #reel-rail{will-change:transform}
+#cut #reel-scroll{contain:layout paint} #cut .is-dragging #reel-rail{will-change:transform} @media(pointer:coarse){#cut #reel-scroll .clip{touch-action:pan-y}}
 @media(max-width:760px){
  #sticky-head .mast{flex-direction:row;align-items:center;justify-content:space-between;gap:6px;min-height:52px;padding:2px 0}
  #sticky-head .brand{flex:0 0 auto;white-space:nowrap;font-size:.85rem;min-height:44px}
@@ -1244,14 +1244,14 @@ reel.addEventListener('dragstart',e=>e.preventDefault());
 reel.addEventListener('pointerdown',e=>{
   if(cutSession||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
   swallowCutClick=false;reelReleaseAt=0;
-  cutDrag={id:e.pointerId,x:e.clientX,y:e.clientY,offset:reelOffset,moved:false,touch:e.pointerType==='touch',frame:0,pending:null};syncLoop();
+  cutDrag={id:e.pointerId,x:e.clientX,y:e.clientY,offset:reelOffset,moved:false,touch:e.pointerType==='touch',frame:0,pending:null,p:period(),anchor:leftCopies*period()-reelViewportWidth*markerFraction};syncLoop();
 });
 reel.addEventListener('pointermove',e=>{
   const d=cutDrag;if(!d||d.id!==e.pointerId)return;
   const dx=e.clientX-d.x,dy=e.clientY-d.y;
   if(!d.moved){
-    if(e.pointerType==='touch'&&Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)*1.1){cutDrag=null;syncLoop();return}
-    if(Math.abs(dx)<6||Math.abs(dx)<Math.abs(dy)*1.15)return;
+    if(e.pointerType==='touch'&&Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)*1.1){cutDrag=null;syncLoop();if(reelVisible)keepReel();return}
+    if(Math.abs(dx)<(d.touch?4:6)||Math.abs(dx)<Math.abs(dy)*(d.touch?1.04:1.15))return;
     d.moved=true;reel.classList.add('is-dragging');
     try{reel.setPointerCapture(e.pointerId)}catch{}
   }
@@ -1260,8 +1260,8 @@ reel.addEventListener('pointermove',e=>{
   d.pending=d.offset-dx;
   if(!d.frame)d.frame=requestAnimationFrame(()=>{
     d.frame=0;if(cutDrag!==d||cutSession)return;
-    const p=period();if(p<=3)return;
-    const pos=-(leftCopies*p+wrapOffset(d.pending,p)-reelViewportWidth*markerFraction);
+    const p=d.p;if(p<=3)return;
+    const pos=-(d.anchor+wrapOffset(d.pending,p));
     rail.style.transform='translate3d('+pos.toFixed(3)+'px,0,0)';
   });
 });
@@ -1273,7 +1273,7 @@ function finishCutDrag(e){
     swallowCutClick=true;
     reelReleaseAt=e.type==='pointerup'&&e.pointerType==='touch'?performance.now()+290:0;
   }
-  cutDrag=null;reel.classList.remove('is-dragging');syncLoop();
+  cutDrag=null;reel.classList.remove('is-dragging');syncLoop();if(reelVisible)keepReel();
 }
 window.addEventListener('pointerup',finishCutDrag,true);
 window.addEventListener('pointercancel',finishCutDrag,true);
@@ -1305,7 +1305,7 @@ function syncLoop(active=autoReelActive(performance.now())){
   const label=active?'暂停滚动':'播放滚动';
   if(loopControl.getAttribute('aria-label')!==label){loopControl.setAttribute('aria-label',label);loopControl.title=label;}
 }
-function tickReel(t){if(!reelVisible){reelRunning=false;lastReel=null;return}const dt=lastReel==null?0:Math.min(t-lastReel,60);lastReel=t;const active=autoReelActive(t);syncLoop(active);if(active)sampleReel(reelOffset+dt*currentReelSpeed());requestAnimationFrame(tickReel);}
+function tickReel(t){if(!reelVisible||cutDrag?.touch){reelRunning=false;lastReel=null;return}const dt=lastReel==null?0:Math.min(t-lastReel,60);lastReel=t;const active=autoReelActive(t);syncLoop(active);if(active)sampleReel(reelOffset+dt*currentReelSpeed());requestAnimationFrame(tickReel);}
 function keepReel(){if(!reelRunning){reelRunning=true;lastReel=null;requestAnimationFrame(tickReel)}}
 const reelDock=reel.closest('.reel-dock');
 reelDock.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen'){reelHover=true;syncLoop()}});
@@ -1456,7 +1456,7 @@ function switchCenter(next){
   centerNode=next;centerNode?.a.classList.add('center-glyph');
 }
 function canRevealPreview(next){
-  return Boolean(next&&next===wantedPreview&&next===centerNode&&next.a.isConnected&&next.a.hasAttribute('data-preview-focus'));
+  return Boolean(!manualDrag?.moved&&next&&next===wantedPreview&&next===centerNode&&next.a.isConnected&&next.a.hasAttribute('data-preview-focus'));
 }
 function updatePreviewFocus(next){
   wantedPreview=next;
@@ -1588,7 +1588,7 @@ function drawSphere(){
     if(canClick){a.removeAttribute('aria-hidden');a.tabIndex=0;a.style.pointerEvents='auto'}
     else{a.setAttribute('aria-hidden','true');a.tabIndex=-1;a.style.pointerEvents='none'}
   });
-  updatePreviewFocus(sphereReset?null:previewFocus);
+  if(!manualDrag?.moved)updatePreviewFocus(sphereReset?null:previewFocus);
   if(showGlyphStrip)paintVisibleGlyphs();
   if(!grid.hasAttribute('hidden')){meridians.forEach(([v,e])=>guide(e,0,v,m));parallels.forEach(([v,e])=>guide(e,1,v,m));motionTraces.forEach(item=>updateTrace(item,m));}
 }
@@ -1669,9 +1669,10 @@ sphere.addEventListener('pointerenter',rememberSpherePointer);
 sphere.addEventListener('pointermove',rememberSpherePointer);
 sphere.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'){spherePointer=null;findPointedGlyph();showControl()}});
 sphere.addEventListener('dragstart',e=>e.preventDefault());
-sphere.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0&&e.pointerType==='mouse')return;if(e.pointerType==='touch'&&!e.target.closest('.weave-touch-plane,.glyph-link'))return;suppressSphereClick=false;sphereReset=null;manualDrag={id:e.pointerId,x:e.clientX,y:e.clientY,base:pose.slice(),moved:false,cancelled:false};if(e.pointerType==='touch')touchHold=true;findPointedGlyph();showControl();});
-sphere.addEventListener('pointermove',e=>{const d=manualDrag;if(!d||d.id!==e.pointerId||d.cancelled)return;if(e.pointerType==='mouse'&&!(e.buttons&1)){finishTurn(e);return}const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.moved){if(Math.hypot(dx,dy)<7)return;d.moved=true;suppressSphereClick=true;sphere.classList.add('manual-turn');if(sphere.contains(document.activeElement))document.activeElement.blur();sphere.setPointerCapture?.(e.pointerId)}const gain=Math.PI/Math.max(170,sphere.clientWidth*.65);pose=normQuat(mulQuat(mulQuat(yawQ(dx*gain),pitchQ(-dy*gain)),d.base));drawSphere()});
-function finishTurn(e){const d=manualDrag;if(!d||d.id!==e.pointerId)return;manualDrag=null;sphere.classList.remove('manual-turn');touchHold=false;if(e.pointerType!=='touch'){const r=sphere.getBoundingClientRect();spherePointer=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom?{x:e.clientX,y:e.clientY}:null;}if(d.moved)suppressSphereClick=true;findPointedGlyph();showControl();}
+sphere.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0&&e.pointerType==='mouse')return;if(e.pointerType==='touch'&&!e.target.closest('.weave-touch-plane,.glyph-link'))return;suppressSphereClick=false;sphereReset=null;manualDrag={id:e.pointerId,x:e.clientX,y:e.clientY,base:pose.slice(),moved:false,cancelled:false,frame:0,pending:null,gain:Math.PI/Math.max(170,sphere.clientWidth*.65)};if(e.pointerType==='touch')touchHold=true;findPointedGlyph();showControl();});
+sphere.addEventListener('pointermove',e=>{const d=manualDrag;if(!d||d.id!==e.pointerId||d.cancelled)return;if(e.pointerType==='mouse'&&!(e.buttons&1)){finishTurn(e);return}const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.moved){if(Math.hypot(dx,dy)<7)return;d.moved=true;suppressSphereClick=true;updatePreviewFocus(null);sphere.classList.add('manual-turn');if(sphere.contains(document.activeElement))document.activeElement.blur();sphere.setPointerCapture?.(e.pointerId)}d.pending={dx,dy};if(e.pointerType!=='touch'){applyDragPose(d);return}if(!d.frame)d.frame=requestAnimationFrame(()=>{d.frame=0;if(manualDrag===d)applyDragPose(d)})});
+function applyDragPose(d,paint=true){if(!d.pending)return false;const {dx,dy}=d.pending;d.pending=null;pose=normQuat(mulQuat(mulQuat(yawQ(dx*d.gain),pitchQ(-dy*d.gain)),d.base));if(paint)drawSphere();return true}
+function finishTurn(e){const d=manualDrag;if(!d||d.id!==e.pointerId)return;if(d.frame)cancelAnimationFrame(d.frame);applyDragPose(d,false);manualDrag=null;sphere.classList.remove('manual-turn');touchHold=false;if(e.pointerType!=='touch'){const r=sphere.getBoundingClientRect();spherePointer=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom?{x:e.clientX,y:e.clientY}:null;}if(d.moved){suppressSphereClick=true;drawSphere()}findPointedGlyph();showControl();}
 window.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')finishTurn(e)},true);sphere.addEventListener('pointerup',finishTurn);sphere.addEventListener('pointercancel',finishTurn);sphere.addEventListener('lostpointercapture',finishTurn);
 sphere.addEventListener('click',e=>{if(suppressSphereClick&&e.detail>0){suppressSphereClick=false;e.preventDefault();e.stopPropagation()}},true);
 sphere.addEventListener('dblclick',e=>{
