@@ -793,11 +793,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #sticky-head .nav-short{font-size:.84em}
 }
 </style><style id="studio-layered-nav">
-#sticky-head .mast nav a{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-inline-size:3.8em;padding-inline:.48em;white-space:nowrap}
-#sticky-head .mast nav a>b{position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-52%);font-size:2.02em;font-weight:350;line-height:1;opacity:.35;color:var(--blue);pointer-events:none;user-select:none}
-#sticky-head .mast nav a>.nav-short{position:relative;display:inline;white-space:nowrap;color:var(--ink);background:color-mix(in srgb,var(--bg) 68%,transparent);border-radius:2px;box-shadow:0 0 4px 1px color-mix(in srgb,var(--bg) 64%,transparent)}
+#sticky-head .mast{align-items:center;gap:clamp(4px,1vw,14px)}
+#sticky-head .mast nav{display:flex;align-items:center;flex:0 0 auto;flex-flow:row nowrap;gap:clamp(5px,1.7vw,22px);margin-inline-start:auto}
+#sticky-head .mast nav a{position:relative;display:inline-flex;align-items:center;justify-content:flex-start;gap:.23em;min-inline-size:0;min-block-size:44px;padding-inline:0;white-space:nowrap}
+#sticky-head .mast nav a>b{position:static;font-size:1.62em;font-weight:350;line-height:1;opacity:.35;color:var(--blue);pointer-events:none;user-select:none}
+#sticky-head .mast nav a>.nav-short{display:inline;white-space:nowrap;color:var(--ink)}
 #sticky-head .mast nav a[aria-current]>.nav-short{color:var(--blue)}
-@media(max-width:760px){#sticky-head .mast nav{gap:clamp(4px,2vw,11px);flex-wrap:nowrap}#sticky-head .mast nav a{min-inline-size:3.15em;padding-inline:.25em}#sticky-head .mast nav a>b{font-size:1.91em}}
+#sticky-head .mast nav a::after{inset-inline:0}
+@media(max-width:760px){
+ #sticky-head .mast nav{gap:clamp(4px,1.55vw,11px)}
+ #sticky-head .mast nav a{font-size:clamp(.64rem,2.95vw,.77rem);gap:.15em}
+ #sticky-head .mast nav a>b{font-size:1.4em}
+ #sticky-head .mast nav a>.nav-short{font-size:1em}
+}
+@media(max-width:360px){
+ #sticky-head .mast{gap:2px}
+ #sticky-head .mast .brand{font-size:.77rem;letter-spacing:.07em}
+ #sticky-head .mast nav{gap:4px}
+}
 </style>
 <style id="studio-day-moon">
 #studio-mode{display:grid;place-items:center;flex:0 0 auto;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--studio-deep);padding:0}
