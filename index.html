@@ -556,6 +556,7 @@ mask-composite:add,add;}
 #cut #cut-video{position:absolute;inset:0;width:100%;height:100%;z-index:4;border:0;background:#161629;pointer-events:auto}
 #cut .preview-frame[data-video="playing"] .cut-video-badge{display:none}
 #cut .cut-embed-actions{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:5px;z-index:6;pointer-events:none}
+#cut .cut-embed-actions{transition:opacity .22s ease}#cut .cut-embed-actions[data-idle]{opacity:0}#cut .cut-embed-actions[data-idle] button{pointer-events:none}#cut .cut-controls-reveal{position:absolute;inset:0 0 auto;height:34%;max-height:88px;z-index:5;border:0;padding:0;background:transparent;cursor:pointer}#cut .cut-controls-reveal[hidden]{display:none!important}#cut .cut-controls-reveal:focus-visible{outline:2px solid white;outline-offset:-4px}@media(prefers-reduced-motion:reduce){#cut .cut-embed-actions{transition:none}}
 #cut .cut-embed-actions[hidden]{display:none!important}
 #cut .cut-embed-actions button{position:static;pointer-events:auto;min-height:35px;padding:0 8px;border:1px solid #ffffff85;border-radius:8px;background:#15162ad9;color:#fff;font-size:.78rem;line-height:1.2;cursor:pointer}
 #cut .cut-embed-actions button:is(:hover,:focus-visible){background:#303055;outline:2px solid #f8eaff;outline-offset:1px}
@@ -767,6 +768,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #weave .weave-touch-plane{position:absolute;inset:0;clip-path:ellipse(38% 43% at 50% 49%);touch-action:none;z-index:1}
 #weave #type-sphere .glyph-link{touch-action:none}
 #weave .weave-thread{stroke:#787594;stroke-width:.72;vector-effect:non-scaling-stroke}
+#weave .weave-nearby-arc{stroke:#625681;stroke-width:.68;stroke-linecap:round;stroke-linejoin:round}
+#weave .weave-drag-rays,#weave .manual-turn[data-touch-lean] .ray-threads{display:none}
+#weave .manual-turn[data-touch-lean] .weave-drag-rays{display:inline}
+#cut #reel-scroll.is-dragging .clip img{transition:none;clip-path:none}
+@media(pointer:coarse){#cut #reel-scroll:not(.is-dragging) .clip:hover img{transform:none;clip-path:none}}
 #weave .weave-comet{stroke-linecap:round;stroke-width:1.8;vector-effect:non-scaling-stroke}
 #weave #type-sphere .glyph-link:not([data-pointer-glyph]):not(:focus-visible){color:#292643;text-shadow:none}
 #weave #type-sphere .glyph-link[data-preview-focus]:not([data-pointer-glyph]):not(:focus-visible){color:#403094;text-shadow:none}
@@ -785,7 +791,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #sticky-head nav a{display:inline-flex;white-space:nowrap;min-height:44px;padding-inline:3px;font-size:.72rem;gap:2px}
  #sticky-head .nav-short{font-size:.84em}
 }
-</style></head><body>
+</style><style id="studio-layered-nav">
+#sticky-head .mast nav a{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-inline-size:3.8em;padding-inline:.48em;white-space:nowrap}
+#sticky-head .mast nav a>b{position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-52%);font-size:2.02em;font-weight:800;line-height:1;opacity:.25;color:var(--blue);pointer-events:none;user-select:none}
+#sticky-head .mast nav a>.nav-short{position:relative;display:inline;white-space:nowrap;color:var(--ink);background:color-mix(in srgb,var(--bg) 68%,transparent);border-radius:2px;box-shadow:0 0 4px 1px color-mix(in srgb,var(--bg) 64%,transparent)}
+#sticky-head .mast nav a[aria-current]>.nav-short{color:var(--blue)}
+@media(max-width:760px){#sticky-head .mast nav{gap:clamp(4px,2vw,11px);flex-wrap:nowrap}#sticky-head .mast nav a{min-inline-size:3.15em;padding-inline:.25em}#sticky-head .mast nav a>b{font-size:1.91em}}
+</style>
+</head><body>
 <a id="studio-skip" href="#chapters">跳到正文</a>
 <div class="flag" id="top">月裁织梦工作室 · AI 工作实践</div>
 <header class="sticky-head" id="sticky-head"><div class="wrap mast"><a href="#top" class="brand">月裁织梦</a><nav aria-label="四个章节"><a href="#moon" aria-label="月 · 愿景"><b>月</b> <span class="nav-short">愿景</span></a><a href="#cut" aria-label="裁 · 视觉"><b>裁</b> <span class="nav-short">视觉</span></a><a href="#weave" aria-label="织 · 文案"><b>织</b> <span class="nav-short">文案</span></a><a href="#dream" aria-label="梦 · AI 创作"><b>梦</b> <span class="nav-short">AI</span></a></nav></div></header>
@@ -826,7 +839,7 @@ M 421 687 C 466 652 510 624 543 604 C 571 589 591 588 606 594 C 630 610 639 639 
 <small>月裁织梦 / 愿景手记</small><strong class="moon-question"><span class="moon-clause-debossed">我想做一些酷酷的事情，</span><br><span class="moon-clause-solid">让世界更有趣。</span></strong><span class="moon-letter-notes"><span class="moon-letter-line">我想把脑子里那些稀奇古怪的点子，一个个做出来。</span><span class="moon-letter-line">有些现在还不知道怎么做，那就和 AI 一起试试。</span></span><span class="moon-letter-signature">月裁织梦</span></span><span class="moon-crescent"><span class="moon-orb" aria-hidden="true"></span></span></div></article>
 </section>
 <section id="cut" class="view"><header class="cut-title"><div><span class="chapter-glyph" aria-hidden="true">裁</span><p class="eyebrow">裁 · 视觉设计</p><h1 tabindex="-1">把镜头，裁成故事。</h1><p class="chapter-deck">让每一帧，都有话可说。</p></div><b class="cut-title-note">作品展映带 · <span id="reel-total">00:36</span></b></header>
-<p id="cut-empty" hidden>暂无可展映的公开视频。</p><div class="edit-suite"><div class="edit-preview"><figure class="preview-frame"><img id="edit-image" alt=""><figcaption id="edit-time" class="time-bug">00:00</figcaption><iframe id="cut-video" title="哔哩哔哩作品播放器" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe><span class="cut-video-badge">已发布作品</span><button type="button" id="cut-video-surface" class="cut-video-surface" aria-label="播放作品视频"><span aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path class="video-play-mark" d="M6 3.5 16 10 6 16.5Z"/><path class="video-pause-mark" d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></span></button><button type="button" id="cut-expand" class="cut-expand" aria-label="全屏预览" title="全屏预览"><svg aria-hidden="true" viewBox="0 0 20 20" focusable="false"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg></button><div class="cut-embed-actions" id="cut-embed-actions" hidden aria-label="视频操作"><button type="button" id="cut-restart">从头重播</button><button type="button" id="cut-close">退出播放</button><button type="button" id="cut-continue" class="cut-continue">继续阅览</button></div><span id="cut-media-error" class="cut-media-error" role="status" hidden></span></figure><div class="preview-info"><div class="cut-info-layer" id="cut-info-base"><p class="eyebrow" id="edit-work-title"></p><h2 id="clip-title"></h2><p id="clip-decision"></p><div class="cut-preview-actions"><span id="clip-range" class="chip"></span> <a class="cut-work-detail" href="works.html">作品详情</a></div></div></div></div>
+<p id="cut-empty" hidden>暂无可展映的公开视频。</p><div class="edit-suite"><div class="edit-preview"><figure class="preview-frame"><img id="edit-image" alt=""><figcaption id="edit-time" class="time-bug">00:00</figcaption><iframe id="cut-video" title="哔哩哔哩作品播放器" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe><span class="cut-video-badge">已发布作品</span><button type="button" id="cut-video-surface" class="cut-video-surface" aria-label="播放作品视频"><span aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path class="video-play-mark" d="M6 3.5 16 10 6 16.5Z"/><path class="video-pause-mark" d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></span></button><button type="button" id="cut-expand" class="cut-expand" aria-label="全屏预览" title="全屏预览"><svg aria-hidden="true" viewBox="0 0 20 20" focusable="false"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg></button><button type="button" id="cut-controls-reveal" class="cut-controls-reveal" aria-label="显示视频操作" aria-controls="cut-embed-actions" hidden></button><div class="cut-embed-actions" id="cut-embed-actions" hidden aria-label="视频操作"><button type="button" id="cut-restart">从头重播</button><button type="button" id="cut-close">退出播放</button><button type="button" id="cut-continue" class="cut-continue">继续阅览</button></div><span id="cut-media-error" class="cut-media-error" role="status" hidden></span></figure><div class="preview-info"><div class="cut-info-layer" id="cut-info-base"><p class="eyebrow" id="edit-work-title"></p><h2 id="clip-title"></h2><p id="clip-decision"></p><div class="cut-preview-actions"><span id="clip-range" class="chip"></span> <a class="cut-work-detail" href="works.html">作品详情</a></div></div></div></div>
 <div class="reel-head"><span><b>展映轨道</b> · 自动循环，悬停即停</span></div>
 <div class="reel-dock"><div class="track-legend" aria-hidden="true"><span>时间</span><span>V1</span><span>A1</span></div><div class="reel-window"><div class="edit-scroller" id="reel-scroll" aria-label="剪辑展映轨道，点击可移动红线"><div class="reel-rail" id="reel-rail"><div class="reel-cycle" id="reel-cycle"><div class="ruler" id="ruler" aria-hidden="true"></div><div class="t-area" id="t-area"><div class="v-track" id="clips" aria-label="视频片段"></div><div class="a-track" id="audio" aria-hidden="true"></div></div></div></div></div><i class="reel-center-line" aria-hidden="true"></i></div></div>
 <div class="reel-transport"><button type="button" id="loop-toggle" aria-controls="reel-scroll" aria-label="暂停滚动" title="暂停滚动"><svg class="reel-symbol" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="reel-play" d="M6 3.75 16 10 6 16.25Z"/><rect class="reel-stop" x="4.5" y="4.5" width="11" height="11" rx="0.5"/></svg><svg class="reel-comet" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="reel-comet-trail" pathLength="100" d="M32 .65H8A7.35 7.35 0 0 0 .65 8V32A7.35 7.35 0 0 0 8 39.35H32A7.35 7.35 0 0 0 39.35 32V8A7.35 7.35 0 0 0 32 .65Z"/><path class="reel-comet-core" pathLength="100" d="M32 .65H8A7.35 7.35 0 0 0 .65 8V32A7.35 7.35 0 0 0 8 39.35H32A7.35 7.35 0 0 0 39.35 32V8A7.35 7.35 0 0 0 32 .65Z"/><path class="reel-comet-tip" pathLength="100" d="M32 .65H8A7.35 7.35 0 0 0 .65 8V32A7.35 7.35 0 0 0 8 39.35H32A7.35 7.35 0 0 0 39.35 32V8A7.35 7.35 0 0 0 32 .65Z"/></svg></button></div>
@@ -834,7 +847,7 @@ M 421 687 C 466 652 510 624 543 604 C 571 589 591 588 606 594 C 630 610 639 639 
 <nav class="cut-works" id="cut-works" hidden aria-hidden="true"></nav><p class="cut-insight" id="cut-insight" hidden></p>
 <details class="full" hidden><summary>AI 怎么帮，人怎么裁？</summary><p><b>AI：</b>先从转写和素材标签里找候选镜头，给出两种叙事节奏。</p><p><b>人：</b>在切点回看原声和画面，决定哪些该留、哪些该拿掉。</p></details></section>
 <section id="weave" class="view"><div class="weave-index"><header><span class="chapter-glyph" aria-hidden="true">织</span><p class="eyebrow">织 · 文案编辑与策划</p><h1 tabindex="-1">字字相连，<br><em>织成作品。</em></h1><p class="chapter-deck">让散落的想法，在字里相遇。</p></header><div><div id="type-sphere" class="type-sphere" tabindex="0" aria-label="字球作品入口：拖动或按方向键转动，双击空白处或按 Home 复位">
-<svg id="sphere-grid" hidden viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true"></svg><svg id="weave-rays" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="comet-tail" gradientUnits="userSpaceOnUse"><stop stop-color="#df863f" stop-opacity="0"/><stop offset=".65" stop-color="#e79757" stop-opacity=".64"/><stop offset="1" stop-color="#aa6124"/></linearGradient></defs><g class="ray-threads"/><line class="weave-comet" stroke="url(#comet-tail)" opacity="0"/><circle class="weave-head" r=".42" fill="#aa6124" opacity="0"/><circle cx="50" cy="49" r=".61" fill="#675387"/></svg><div class="weave-touch-plane" aria-hidden="true"></div><div class="sphere-shell"><div id="sphere-surface" class="sphere-surface"></div></div></div><p class="sphere-tip weave-visually-hidden" id="sphere-tip" aria-live="polite">选一个字，打开对应作品</p><div class="sphere-control"><button type="button" id="sphere-toggle" aria-controls="type-sphere" aria-label="暂停旋转" title="暂停旋转"><svg class="reel-symbol" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="reel-play" d="M6 3.75 16 10 6 16.25Z"/><rect class="reel-stop" x="4.5" y="4.5" width="11" height="11" rx="0.5"/></svg><svg class="reel-comet" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="reel-comet-trail" pathLength="100" d="M20 .65A19.35 19.35 0 1 1 20 39.35A19.35 19.35 0 1 1 20 .65Z"/><path class="reel-comet-core" pathLength="100" d="M20 .65A19.35 19.35 0 1 1 20 39.35A19.35 19.35 0 1 1 20 .65Z"/><path class="reel-comet-tip" pathLength="100" d="M20 .65A19.35 19.35 0 1 1 20 39.35A19.35 19.35 0 1 1 20 .65Z"/></svg></button></div></div></div>
+<svg id="sphere-grid" hidden viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true"></svg><svg id="weave-rays" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="comet-tail" gradientUnits="userSpaceOnUse"><stop stop-color="#df863f" stop-opacity="0"/><stop offset=".65" stop-color="#e79757" stop-opacity=".64"/><stop offset="1" stop-color="#aa6124"/></linearGradient></defs><g class="weave-mesh"/><g class="ray-threads"/><g class="weave-drag-rays"/><line class="weave-comet" stroke="url(#comet-tail)" opacity="0"/><circle class="weave-head" r=".42" fill="#aa6124" opacity="0"/><circle cx="50" cy="49" r=".61" fill="#675387"/></svg><div class="weave-touch-plane" aria-hidden="true"></div><div class="sphere-shell"><div id="sphere-surface" class="sphere-surface"></div></div></div><p class="sphere-tip weave-visually-hidden" id="sphere-tip" aria-live="polite">选一个字，打开对应作品</p><div class="sphere-control"><button type="button" id="sphere-toggle" aria-controls="type-sphere" aria-label="暂停旋转" title="暂停旋转"><svg class="reel-symbol" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="reel-play" d="M6 3.75 16 10 6 16.25Z"/><rect class="reel-stop" x="4.5" y="4.5" width="11" height="11" rx="0.5"/></svg><svg class="reel-comet" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="reel-comet-trail" pathLength="100" d="M20 .65A19.35 19.35 0 1 1 20 39.35A19.35 19.35 0 1 1 20 .65Z"/><path class="reel-comet-core" pathLength="100" d="M20 .65A19.35 19.35 0 1 1 20 39.35A19.35 19.35 0 1 1 20 .65Z"/><path class="reel-comet-tip" pathLength="100" d="M20 .65A19.35 19.35 0 1 1 20 39.35A19.35 19.35 0 1 1 20 .65Z"/></svg></button></div></div></div>
 <nav class="weave-strip" id="weave-list" aria-label="字球正面作品入口" data-moving hidden></nav>
 <section class="sphere-preview" id="sphere-preview" aria-labelledby="sphere-preview-label">
 <p class="weave-visually-hidden" id="sphere-preview-label">作品预览</p>
@@ -1034,7 +1047,7 @@ function route(user=false){const hash=location.hash.slice(1);if(hash.startsWith(
 window.addEventListener('scroll',queueMark,{passive:true});
 window.addEventListener('resize',()=>{measureHead();resizeSphere();queueMark()},{passive:true});
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(measureHead).observe(head);
-const selectedVisualWork=sValue('cut','works',[{id:'crz6smt',seconds:147,width:26},{id:'hlr5bek',seconds:305,width:43},{id:'oc8dwu8',seconds:76,width:32}]);
+const selectedVisualWork=sValue('cut','works',[{id:'crz6smt',seconds:147,width:26},{id:'hlr5bek',seconds:305,width:43},{id:'oc8dwu8',seconds:76,width:32}]).filter(row=>row.visible!==false);
 const publishedVisual=window.SITE_CONTENT?.collections?.works;
 const clipsData=selectedVisualWork.flatMap(({id:key,seconds:len})=>{
  const item=Array.isArray(publishedVisual)?publishedVisual.find(w=>w?.id===key&&(w.status||'published')==='published'&&w.title&&w.cover&&w.videoSrc):null;
@@ -1111,12 +1124,28 @@ clipsData.forEach(c=>void warmCut(c.src));
 let cutVideo=id('cut-video');
 const cutSurface=id('cut-video-surface'),cutExpand=id('cut-expand'),cutContinue=id('cut-continue'),cutMediaError=id('cut-media-error'),cutActions=id('cut-embed-actions');
 let cutSession=null,cutFallbackFocus=null;
+let cutActionsTimer=0;
+const cutReveal=id('cut-controls-reveal');
+function showCutActions(){
+ if(!cutSession)return;
+ clearTimeout(cutActionsTimer);
+ cutActions.removeAttribute('data-idle');cutActions.inert=false;
+ cutActionsTimer=setTimeout(()=>{
+  if(!cutSession||cutActions.querySelector(':focus-visible'))return;
+  cutActions.dataset.idle='';cutActions.inert=true;
+ },3000);
+}
+cutReveal.addEventListener('click',e=>{showCutActions();if(e.detail===0)id('cut-restart').focus({preventScroll:true})});
+cutPreviewFrame.addEventListener('pointerdown',showCutActions);
+cutActions.addEventListener('focusout',showCutActions);
+
 const cutCanContinue=()=>Boolean(cutSession);
 function syncCutPlayer(){
  cutPreviewFrame.dataset.video=cutSession?'playing':'browse';
  cutSurface.hidden=Boolean(cutSession);
  cutSurface.setAttribute('aria-label','播放作品视频');
- cutActions.hidden=!cutSession;
+ clearTimeout(cutActionsTimer);cutActions.hidden=cutReveal.hidden=!cutSession;
+ if(cutSession)showCutActions();else{cutActions.removeAttribute('data-idle');cutActions.inert=false;}
  cutMediaError.hidden=true;
  id('edit-time').hidden=Boolean(cutSession);
  progressBar.inert=Boolean(cutSession);
@@ -1140,10 +1169,11 @@ function chooseCutFromReel(i){
 function playCutWork(moveFocus=true){
  if(cutSession)return;
  const clip=clipsData[cutIndex];if(!clip)return;
+ const cutKeyboard=cutSurface.matches(':focus-visible');
  cutSession={work:clip.work};
  cutVideo.src=clip.player;cutVideo.title=clip.title+' · 哔哩哔哩';cutVideo.hidden=false;
  syncCutPlayer();
- if(moveFocus!==false)cutContinue.focus({preventScroll:true});
+ if(moveFocus!==false&&cutKeyboard)cutContinue.focus({preventScroll:true});
 }
 cutSurface.addEventListener('click',()=>playCutWork());
 function nextCutWork(active){
@@ -1205,7 +1235,7 @@ function setClip(i,t,animate=true){
 function sampleReel(v,animate=true){
  if(cutSession)return;
  const p=period();if(p<=3)return;reelOffset=wrapOffset(v,p);
- const pos=-(leftCopies*p+reelOffset-reel.clientWidth*markerFraction);rail.style.transform='translate3d('+pos.toFixed(3)+'px,0,0)';
+ const pos=-(leftCopies*p+reelOffset-reelViewportWidth*markerFraction);rail.style.transform='translate3d('+pos.toFixed(3)+'px,0,0)';
  const frac=reelOffset/p;progressBar.style.setProperty('--fraction',frac.toFixed(6));const percent=Math.floor(frac*100);
  let i=clipStarts.length-1;while(i>0&&clipStarts[i]>reelOffset)i--;
  const c=clipsData[i],local=Math.min(.999,(reelOffset-clipStarts[i])/clipWidths[i]);const time=c.at+Math.floor(local*c.len);
@@ -1515,6 +1545,47 @@ const smooth=(lo,hi,k)=>{const q=Math.max(0,Math.min(1,(k-lo)/(hi-lo)));return q
 const raySvg=id('weave-rays'),rayGroup=raySvg.querySelector('.ray-threads'),rayComet=raySvg.querySelector('.weave-comet'),rayHead=raySvg.querySelector('.weave-head'),rayFade=raySvg.querySelector('#comet-tail');
 let rayTarget=null,rayGlow=null,rayPoints=[],rayLines=[],rayStartAngle=0,rayArrived=false,rayAfter=0;
 function setRay(e,k,v){e.setAttribute(k,String(v))}
+let weaveMeshSignature='',weaveMeshEdges=[],weaveMeshPaths=[],weaveDragPaths=[];
+const weaveRayLevels=6;
+function weaveBuildPaths(group,list,cls){if(list.length)return;for(let i=0;i<weaveRayLevels;i++){const path=document.createElementNS(ns,'path');path.setAttribute('class','weave-thread '+cls);path.setAttribute('fill','none');group.append(path);list.push(path)}}
+function weaveNearbyArcs(vertices){
+ const pairs=new Set(),edges=[];
+ for(let i=0;i<vertices.length;i++){
+  const a=vertices[i],nearest=vertices.map((b,j)=>[j,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]]).filter(([j])=>j!==i).sort((x,y)=>y[1]-x[1]);
+  const nearestAngle=Math.acos(Math.max(-1,Math.min(1,nearest[0]?.[1]??1))),ringRadius=Math.min(Math.PI*.48,nearestAngle*1.68);
+  const ring=nearest.filter(([,dot],rank)=>dot>-.96&&(rank<3||dot>=Math.cos(ringRadius))).slice(0,6);
+  for(const [j,dot] of ring){const key=Math.min(i,j)+':'+Math.max(i,j);if(pairs.has(key)||dot<-.96)continue;pairs.add(key);
+   const b=vertices[j],angle=Math.acos(Math.max(-1,Math.min(1,dot))),den=Math.sin(angle);if(den<.00001)continue;
+   const steps=Math.max(4,Math.ceil(angle*12)),samples=[];
+   for(let k=0;k<=steps;k++){const t=k/steps,u=Math.sin((1-t)*angle)/den,v=Math.sin(t*angle)/den;samples.push(a.map((x,n)=>u*x+v*b[n]))}
+   edges.push(samples);
+  }
+ }return edges;
+}
+function paintWeaveArcs(m,vertices){
+ const sig=nodes.map(n=>n.lng+','+n.lat).join(';');
+ if(sig!==weaveMeshSignature){weaveMeshSignature=sig;weaveMeshEdges=weaveNearbyArcs(vertices)}
+ weaveBuildPaths(raySvg.querySelector('.weave-mesh'),weaveMeshPaths,'weave-nearby-arc');
+ const paths=Array(weaveRayLevels).fill('');
+ for(const arc of weaveMeshEdges){
+  let last=null,bucket=-1;
+  for(const v of arc){const p=projectSpherePoint(mulVec(m,v));
+   if(last&&Math.min(last[2],p[2])>.10){const i=Math.min(weaveRayLevels-1,Math.floor(smooth(.10,.82,(last[2]+p[2])*.5)*weaveRayLevels));
+    if(i!==bucket)paths[i]+='M'+last[0].toFixed(2)+' '+last[1].toFixed(2);
+    paths[i]+='L'+p[0].toFixed(2)+' '+p[1].toFixed(2);bucket=i;
+   }else bucket=-1;
+   last=p;
+  }
+  // Each arc starts a fresh run even if it shares the last brightness.
+ }
+ weaveMeshPaths.forEach((path,i)=>{setRay(path,'d',paths[i]);setRay(path,'opacity',.025+i*.018)});
+}
+function paintWeaveDragRays(points){
+ weaveBuildPaths(raySvg.querySelector('.weave-drag-rays'),weaveDragPaths,'weave-drag-ray');
+ const paths=Array(weaveRayLevels).fill('');
+ points.forEach(([x,y,z])=>{if(z<=.22)return;const i=Math.min(weaveRayLevels-1,Math.floor(smooth(.22,.77,z)*weaveRayLevels));paths[i]+='M50 49L'+x.toFixed(2)+' '+y.toFixed(2)});
+ weaveDragPaths.forEach((p,i)=>{setRay(p,'d',paths[i]);setRay(p,'opacity',.018+i*.038)});
+}
 function drawRayThreads(points){
   rayPoints=points.map(projectSpherePoint);
   if(rayLines.length!==nodes.length){
@@ -1563,7 +1634,11 @@ function drawRayPulse(dt,live){
 function drawSphere(){
   const m=fromPose(pose);
   skin.style.transform='matrix3d('+[m[0],m[3],m[6],0,m[1],m[4],m[7],0,m[2],m[5],m[8],0,0,0,0,1].map(v=>v.toFixed(8)).join(',')+')';
-  const points=nodes.map(node=>mulVec(m,spherePoint(node.lng,node.lat))),d=points.map(p=>visualDistance(...p));
+  const vertices=nodes.map(node=>{const k=node.lng+':'+node.lat;if(node.meshKey!==k){node.meshKey=k;node.meshVertex=spherePoint(node.lng,node.lat)}return node.meshVertex});
+  const points=vertices.map(v=>mulVec(m,v)),lean=Boolean(manualDrag?.moved&&manualDrag.touchLean);
+  paintWeaveArcs(m,vertices);
+  if(lean){paintWeaveDragRays(points.map(projectSpherePoint));nodes.forEach(({a},i)=>{const v=smooth(.23,.55,points[i][2]).toFixed(3);if(a.style.opacity!==v)a.style.opacity=v});return}
+  const d=points.map(p=>visualDistance(...p));
   drawRayThreads(points);
   const bestIndex=d.reduce((j,v,i)=>v<d[j]?i:j,0),nearest=nodes[bestIndex],nearestDistance=d[bestIndex];
   switchCenter(nearest&&nearestDistance<centerRadius?nearest:null);
@@ -1670,9 +1745,9 @@ sphere.addEventListener('pointermove',rememberSpherePointer);
 sphere.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'){spherePointer=null;findPointedGlyph();showControl()}});
 sphere.addEventListener('dragstart',e=>e.preventDefault());
 sphere.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0&&e.pointerType==='mouse')return;if(e.pointerType==='touch'&&!e.target.closest('.weave-touch-plane,.glyph-link'))return;suppressSphereClick=false;sphereReset=null;manualDrag={id:e.pointerId,x:e.clientX,y:e.clientY,base:pose.slice(),moved:false,cancelled:false,frame:0,pending:null,gain:Math.PI/Math.max(170,sphere.clientWidth*.65)};if(e.pointerType==='touch')touchHold=true;findPointedGlyph();showControl();});
-sphere.addEventListener('pointermove',e=>{const d=manualDrag;if(!d||d.id!==e.pointerId||d.cancelled)return;if(e.pointerType==='mouse'&&!(e.buttons&1)){finishTurn(e);return}const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.moved){if(Math.hypot(dx,dy)<7)return;d.moved=true;suppressSphereClick=true;updatePreviewFocus(null);sphere.classList.add('manual-turn');if(sphere.contains(document.activeElement))document.activeElement.blur();sphere.setPointerCapture?.(e.pointerId)}d.pending={dx,dy};if(e.pointerType!=='touch'){applyDragPose(d);return}if(!d.frame)d.frame=requestAnimationFrame(()=>{d.frame=0;if(manualDrag===d)applyDragPose(d)})});
+sphere.addEventListener('pointermove',e=>{const d=manualDrag;if(!d||d.id!==e.pointerId||d.cancelled)return;if(e.pointerType==='mouse'&&!(e.buttons&1)){finishTurn(e);return}const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.moved){if(Math.hypot(dx,dy)<7)return;d.moved=true;d.touchLean=e.pointerType==='touch';sphere.toggleAttribute('data-touch-lean',d.touchLean);suppressSphereClick=true;updatePreviewFocus(null);sphere.classList.add('manual-turn');if(sphere.contains(document.activeElement))document.activeElement.blur();sphere.setPointerCapture?.(e.pointerId)}d.pending={dx,dy};if(e.pointerType!=='touch'){applyDragPose(d);return}if(!d.frame)d.frame=requestAnimationFrame(()=>{d.frame=0;if(manualDrag===d)applyDragPose(d)})});
 function applyDragPose(d,paint=true){if(!d.pending)return false;const {dx,dy}=d.pending;d.pending=null;pose=normQuat(mulQuat(mulQuat(yawQ(dx*d.gain),pitchQ(-dy*d.gain)),d.base));if(paint)drawSphere();return true}
-function finishTurn(e){const d=manualDrag;if(!d||d.id!==e.pointerId)return;if(d.frame)cancelAnimationFrame(d.frame);applyDragPose(d,false);manualDrag=null;sphere.classList.remove('manual-turn');touchHold=false;if(e.pointerType!=='touch'){const r=sphere.getBoundingClientRect();spherePointer=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom?{x:e.clientX,y:e.clientY}:null;}if(d.moved){suppressSphereClick=true;drawSphere()}findPointedGlyph();showControl();}
+function finishTurn(e){const d=manualDrag;if(!d||d.id!==e.pointerId)return;if(d.frame)cancelAnimationFrame(d.frame);applyDragPose(d,false);manualDrag=null;sphere.classList.remove('manual-turn');sphere.removeAttribute('data-touch-lean');touchHold=false;if(e.pointerType!=='touch'){const r=sphere.getBoundingClientRect();spherePointer=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom?{x:e.clientX,y:e.clientY}:null;}if(d.moved){suppressSphereClick=true;drawSphere()}findPointedGlyph();showControl();}
 window.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')finishTurn(e)},true);sphere.addEventListener('pointerup',finishTurn);sphere.addEventListener('pointercancel',finishTurn);sphere.addEventListener('lostpointercapture',finishTurn);
 sphere.addEventListener('click',e=>{if(suppressSphereClick&&e.detail>0){suppressSphereClick=false;e.preventDefault();e.stopPropagation()}},true);
 sphere.addEventListener('dblclick',e=>{
