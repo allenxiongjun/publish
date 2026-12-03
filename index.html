@@ -923,6 +923,12 @@ html[data-studio-mode="moon"] #dream .dream-room button[aria-pressed="true"]{bac
 html[data-studio-mode="moon"] #dream .dream-room .dream-peek span{background:#202645;color:#fff}
 </style>
 <style id="ai-news-style">
+@media(prefers-reduced-motion:no-preference){
+  html:not(.ai-news-open) #home #ai-news-sphere[aria-expanded="false"]::after{animation:ai-news-sphere-pulse 1s ease-in-out infinite}
+  html:not(.ai-news-open) #home #ai-news-sphere[aria-expanded="false"]:focus-visible::after{animation:none}
+  @media(hover:hover) and (pointer:fine){html:not(.ai-news-open) #home #ai-news-sphere[aria-expanded="false"]:hover::after{animation:none}}
+}
+@keyframes ai-news-sphere-pulse{0%,100%{opacity:0}52%{opacity:.42}}
 #home #ai-news-sphere{appearance:none;position:absolute;z-index:3;left:45.6%;top:30.85%;width:18.15%;height:26.25%;margin:0;padding:0;border:0;background:none;cursor:pointer;clip-path:polygon(7% 34%,17% 19%,33% 7%,49% 1%,64% 2%,79% 11%,90% 24%,96% 41%,95% 52%,81% 66%,59% 80%,28% 97%,17% 89%,7% 76%,2% 60%,2% 47%);touch-action:manipulation}
 #home #ai-news-sphere::after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 40% 30%,#fff5bc 0%,#ffe09392 40%,#ffbe4770 72%,#ffbe4710 100%);mix-blend-mode:screen;transition:opacity .17s ease}
 #home #ai-news-sphere:focus-visible::after{opacity:.88}
@@ -961,7 +967,7 @@ html[data-studio-mode="moon"] #cut .reel-window .edit-scroller{background:#23223
 </style>
 </head><body>
 <a id="studio-skip" href="#chapters">跳到正文</a>
-<div class="flag" id="top">月裁织梦工作室 · AI 工作实践</div>
+<div class="flag" id="top">月裁织梦</div>
 <header class="sticky-head" id="sticky-head"><div class="wrap mast"><a href="#top" class="brand">月裁织梦</a><nav aria-label="四个章节"><a href="#moon" aria-label="月 · 愿景"><b>月</b> <span class="nav-short">愿景</span></a><a href="#cut" aria-label="裁 · 视觉"><b>裁</b> <span class="nav-short">视觉</span></a><a href="#weave" aria-label="织 · 文案"><b>织</b> <span class="nav-short">文案</span></a><a href="#dream" aria-label="梦 · AI 创作"><b>梦</b> <span class="nav-short">AI</span></a></nav><button type="button" id="studio-mode" aria-label="切换到月模式" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="mode-moon" d="M20.8 15.6A8.8 8.8 0 0 1 8.4 3.2a8.8 8.8 0 1 0 12.4 12.4z"/><g class="mode-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></header>
 <script>
 (() => {
