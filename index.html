@@ -943,7 +943,23 @@ html.ai-news-open{overflow:hidden}
 #ai-news-reader a{color:var(--news-link);text-decoration:underline;text-underline-offset:.18em;margin-left:.33em;font-size:.875rem}
 @media(max-width:600px){#ai-news-reader{position:fixed;inset:0;margin:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}#ai-news-reader .ai-news-bar{padding-top:max(4px,env(safe-area-inset-top))}}
 @media(prefers-reduced-motion:reduce){#home #ai-news-sphere::after{transition:none}}
-</style></head><body>
+</style><style id="cut-track-refine">
+#cut .reel-dock{--cut-rail-line:#b6c8ff29;--cut-wave-panel:#aabaff0d;--cut-wave-active:#c7b8ff23;--cut-wave-ink:#b7c7f3;--cut-wave-ink-on:#e6dcff}
+html[data-studio-mode="moon"] #cut .reel-dock{--cut-rail-line:#cdbdfa28;--cut-wave-panel:#bea9ff0d;--cut-wave-active:#c7aaff24;--cut-wave-ink:#b9afda;--cut-wave-ink-on:#e9ddff}
+#cut .reel-window .edit-scroller{background:#202842}
+html[data-studio-mode="moon"] #cut .reel-window .edit-scroller{background:#232239}
+#cut .reel-cycle .clip:not(:hover):not(:focus-visible):not([aria-current]){border-color:var(--cut-rail-line)}
+#cut .reel-cycle .a-track{box-shadow:inset 0 1px 0 var(--cut-rail-line)}
+#cut .reel-cycle .a-clip{height:17px;border:0;border-radius:0;padding:3px 4px 2px;opacity:1;background:transparent;position:relative;color:var(--cut-wave-ink)}
+#cut .reel-cycle .a-clip.is-tight{padding-inline:1px}
+#cut .reel-cycle .a-clip::before{content:"";position:absolute;inset:3px 0 1px;border-radius:3px;background:var(--cut-wave-panel);pointer-events:none}
+#cut .reel-cycle .a-clip.is-clip-selected{color:var(--cut-wave-ink-on)}
+#cut .reel-cycle .a-clip.is-clip-selected::before{background:var(--cut-wave-active)}
+#cut .reel-cycle .a-clip svg{position:relative;opacity:.54}
+#cut .reel-cycle .a-clip.is-clip-selected svg{opacity:.9}
+#cut .reel-cycle .a-clip svg path{stroke:currentColor;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head><body>
 <a id="studio-skip" href="#chapters">跳到正文</a>
 <div class="flag" id="top">月裁织梦工作室 · AI 工作实践</div>
 <header class="sticky-head" id="sticky-head"><div class="wrap mast"><a href="#top" class="brand">月裁织梦</a><nav aria-label="四个章节"><a href="#moon" aria-label="月 · 愿景"><b>月</b> <span class="nav-short">愿景</span></a><a href="#cut" aria-label="裁 · 视觉"><b>裁</b> <span class="nav-short">视觉</span></a><a href="#weave" aria-label="织 · 文案"><b>织</b> <span class="nav-short">文案</span></a><a href="#dream" aria-label="梦 · AI 创作"><b>梦</b> <span class="nav-short">AI</span></a></nav><button type="button" id="studio-mode" aria-label="切换到月模式" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="mode-moon" d="M20.8 15.6A8.8 8.8 0 0 1 8.4 3.2a8.8 8.8 0 1 0 12.4 12.4z"/><g class="mode-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></header>
