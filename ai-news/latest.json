@@ -1,154 +1,113 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "edition": "晨刊",
-  "intro": "今天值得看的是三件事：Gemini 把语音回复做得更快，ChatGPT 把 Dot 带给更多用户，欧盟和 Meta 则在收紧对合成内容的标记要求。一边是 AI 更容易开口、行动和生成，另一边是平台开始更明确地告诉人们：哪些内容是 AI 做的。",
-  "note": "编选说明：本期收录 12 月 2 日发布、生效或开幕的动态。来源只标日期的，不虚填具体时分。",
+  "timezone": "Asia/Shanghai",
+  "intro": "今天值得看的三件事：Mistral 把 AI 带进汽车碰撞模拟，Salesforce 把客户管理流程接进 ChatGPT，Cloudflare 则给抗量子加密迁移定了更早的目标。三条新闻分别回答了 AI 能做什么、怎么用，以及基础设施要怎样跟上。",
+  "note": "来源说明：本期以北京时间 12 月 4 日晨间为截点，主要收录 12 月 3 日动态，并补入少数前一日当地时间发布、上一期未收录的一手资料。资料来自公司及研究团队原文、美国参议院证词和活动发布方；人物发言按原始记录转述，未纳入无法核实的社交平台截图或转帖。每条均附原始出处，计划和预览不等于正式上线。",
   "sections": [
     {
-      "title": "模型发布｜语音、网页和真实场景",
+      "title": "模型与工具",
       "items": [
         {
-          "title": "Google 发布 Gemini 4 Live 和 Live Translate。",
-          "summary": "谷歌称新语音模型首响降到 0.39 秒；实时翻译覆盖 70 多种语言，正陆续推送到 Google 翻译和 Meet。",
-          "source": "Google",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+          "title": "Mistral 预览汽车碰撞模拟模型 Crashtral",
+          "summary": "模型用于预测车辆正面碰撞时的结构变形，可帮助工程师先筛选设计方案；实车验证仍不可替代。权重计划于 2027 年 1 月释出。",
+          "source": "Mistral",
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/"
         },
         {
-          "title": "Ai2 发布 MolmoWeb 2。",
-          "summary": "这组开放模型通过看屏幕来操作网页，研究团队也公布了模型和相关数据。",
-          "source": "Ai2",
-          "url": "https://huggingface.co/blog/allenai/molmoweb2"
+          "title": "Tether 开放端侧视觉模型 VisionPsy2",
+          "summary": "团队发布 8.5 亿与 4.9 亿参数两个版本，瞄准设备本地处理图像和文字的场景，公布权重和自家评测。",
+          "source": "Tether AI Research",
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog"
         },
         {
-          "title": "小米开放 Robotics-U1 的权重和代码。",
-          "summary": "模型面向机器人研究，把多视角场景生成和按指令编辑放在同一套模型里，并非通用生图工具。",
-          "source": "小米",
-          "url": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-U1"
-        },
-        {
-          "title": "Empiric Earth 开放 BADAS 3 权重。",
-          "summary": "这是一款用单个前向摄像头画面分析道路碰撞风险的研究模型；性能比较来自厂商自己的测试。",
-          "source": "公司公告",
-          "url": "https://www.prnewswire.com/news-releases/empiric-earth-releases-badas-3-as-open-weights-a-one-billion-parameter-safety-model-that-outperforms-a-model-34-times-its-size-302954552.html"
+          "title": "智谱 GLM-5.4 上架 Mistral Cloud",
+          "summary": "Mistral 新增这款支持图像输入的编程模型，公布的上下文窗口为 100 万 token。这是新增访问渠道，不是模型首次发布。",
+          "source": "Mistral",
+          "url": "https://mistral.ai/news/glm-5-4/"
         }
       ]
     },
     {
-      "title": "人物声音｜有人主张暂停，有人主张按风险管",
+      "title": "人物与治理",
       "items": [
         {
-          "title": "伯尼·桑德斯称 AI 是美国的「国家紧急状况」。",
-          "summary": "他在署名文章中呼吁国会对先进 AI 开发采取行动。这是议员的主张，不是政府已经宣布进入紧急状态。",
-          "source": "桑德斯署名原文",
-          "url": "https://www.theguardian.com/commentisfree/2026/dec/02/let-me-be-clear-ai-is-a-national-emergency"
+          "title": "黄仁勋提交美国参议院 AI 芯片出口管制听证证词",
+          "summary": "美国参议院银行委员会 12 月 3 日举行听证。黄仁勋在书面证词中主张美国应让本国技术在全球 AI 基础设施中保持竞争力，这是他的政策立场。",
+          "source": "美国参议院银行委员会",
+          "url": "https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf"
         },
         {
-          "title": "史蒂文·平克反对把「更聪明」等同于「更想控制人」。",
-          "summary": "他在采访中主张围绕实际风险追责，而不是仅按模型大小或算力设限。",
-          "source": "访谈原文",
-          "url": "https://www.vox.com/politics/512799/steven-pinker-ai-progress-scott-alexander"
+          "title": "Cloudflare 将抗量子迁移目标提前到 2027 年",
+          "summary": "Cloudflare 公布自己的迁移时间表，将原定 2029 年的目标提前两年。这里的新进展是公司的实施计划，不意味着现用加密已普遍失效。",
+          "source": "Cloudflare",
+          "url": "https://blog.cloudflare.com/project-quantum-leap/"
         },
         {
-          "title": "Jeff Dean 发文确认 Discovery Loop 完成 12 亿美元种子轮。",
-          "summary": "他把创业目标定为让 AI 参与提出、运行和复盘科学实验。融资是已宣布的事实，自动化科研仍是公司目标。",
-          "source": "Jeff Dean 原文",
-          "url": "https://www.discoveryloop.com/blog/our-seed-round/"
+          "title": "Mistral 推出生成内容标记和检测工具",
+          "summary": "Mistral 公布用于识别自家生成内容的水印和检测工具，文件输出还能附带符合 C2PA 规范的来源元数据。标记用来追溯来源，不等于核实内容真伪。",
+          "source": "Mistral",
+          "url": "https://mistral.ai/news/content-authenticity/"
         }
       ]
     },
     {
-      "title": "AI 治理｜标记内容，划清责任",
+      "title": "产品与应用",
       "items": [
         {
-          "title": "欧盟既有生成式 AI 系统的标记过渡期到期。",
-          "summary": "对于 8 月 2 日前已上市的相关系统，12 月 2 日是履行合成内容机器可读标记与可检测义务的过渡截止日。",
-          "source": "欧盟法规",
-          "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng"
-        },
-        {
-          "title": "Meta 开始限制未标注的逼真 AI 内容进入推荐。",
-          "summary": "涉及 Instagram 和 Facebook。这里的变化是推荐资格，并不是说所有相关帖子都会被下架。",
-          "source": "Meta 政策更新",
-          "url": "https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/"
-        },
-        {
-          "title": "中国九部门公开「人工智能＋城市治理」行动意见。",
-          "summary": "其中提出建设城市基础数据集，并推进 AI 在住房和市政设施管理等场景的应用。",
-          "source": "国家数据局",
-          "url": "https://www.nda.gov.cn/sjj/zwgk/zcfb/1202/20261202193631146753972_mobile.html"
-        },
-        {
-          "title": "美国国家网络总监办公室发布关于加密与网络安全能力的联合声明。",
-          "summary": "声明讨论前沿 AI 给加密系统带来的风险，以及政府与企业如何协调应对。",
-          "source": "联合声明",
-          "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf"
-        }
-      ]
-    },
-    {
-      "title": "新应用｜从个人助手到实际工作",
-      "items": [
-        {
-          "title": "OpenAI 扩大 Dot 的使用范围。",
-          "summary": "公告宣布向更多地区与 ChatGPT Plus 用户开放 Dot，同时更新手机端体验；具体账号是否已收到更新，要以实际界面为准。",
-          "source": "OpenAI",
-          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
-        },
-        {
-          "title": "Qoder 推出 QBot。",
-          "summary": "它把持续跟进和较长的任务放到云端执行，和只能在编辑器窗口里等指令的助手不同。",
-          "source": "Qoder",
-          "url": "https://forum.qoder.com/t/introducing-qbot-a-24-7-ai-team-that-completes-tasks-on-its-own/14445"
-        },
-        {
-          "title": "AWS 让企业在自己的数据中心运行 Claude 和 OpenAI 模型。",
-          "summary": "推理数据留在客户的数据中心，但仍使用 AWS 托管基础设施和 Bedrock，不是开放模型下载。",
-          "source": "AWS",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
-        },
-        {
-          "title": "微软与美国法律服务机构启动一年期法律援助试点。",
-          "summary": "案例之一是用 AI 把面向公众的法律信息改写得更易懂，不是让 AI 代替律师。",
-          "source": "Microsoft",
-          "url": "https://blogs.microsoft.com/on-the-issues/2026/12/02/legal-services-corporation-and-microsoft-announce-one-year-ai-legal-aid-pilot/"
-        },
-        {
-          "title": "Salesforce 公布 Slack Code。",
-          "summary": "团队可以在 Slack 里叫来编码助手，为任务开一个专门的代码频道。",
+          "title": "Salesforce 和 OpenAI 公布 ChatGPTforce",
+          "summary": "双方宣布扩大合作，让符合条件的企业团队在 ChatGPT 中查看客户记录、准备会议或发起工作流，沿用 Salesforce 的权限和审批规则。",
           "source": "Salesforce",
-          "url": "https://www.salesforce.com/news/stories/fy27-q3-highlights/"
+          "url": "https://www.salesforce.com/ap/news/press-releases/2026/12/03/salesforce-openai-introduce-chatgptforce-bringing-the-power-of-the-1-ai-crm-to-chatgpt/"
         },
         {
-          "title": "AWS 预览 Aurora PostgreSQL 数据库分支。",
-          "summary": "开发者和编码助手可以在分支上先试数据库改动，验证后再考虑往正式环境发。",
-          "source": "AWS",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/"
+          "title": "Salesforce 给企业 AI 智能体增加独立身份与共享记忆",
+          "summary": "新功能让企业能给不同智能体分别限定数据和操作权限，并在获准的流程中共享客户上下文；这是另一项企业管理能力，不等于对个人账号开放。",
+          "source": "Salesforce",
+          "url": "https://www.salesforce.com/news/stories/agent-identity-business-context/"
+        },
+        {
+          "title": "Tech Mahindra 计划向 5 万员工部署 Gemini Enterprise",
+          "summary": "双方宣布扩大合作，计划覆盖工程、运营和企业职能部门。5 万是部署目标，不是已启用用户数。",
+          "source": "Google Cloud",
+          "url": "https://www.googlecloudpresscorner.com/2026-12-03-Tech-Mahindra-and-Google-Cloud-Expand-Strategic-Partnership-to-Scale-Agentic-AI-Across-Global-Enterprises"
+        },
+        {
+          "title": "Character.AI 公布资产竞拍结果",
+          "summary": "公司宣布选定消费平台相关资产的中标方，范围包括品牌、应用及模型等资产。交易仍待法院程序，并未完成交割。",
+          "source": "Character.AI",
+          "url": "https://blog.character.ai/character-ai-announces-successful-completion-of-section-363-sales-auction/"
+        },
+        {
+          "title": "Outset 宣布完成 8,000 万美元 C 轮融资",
+          "summary": "这家做 AI 主持用户访谈的公司宣布，本轮由 Scale Venture Partners 领投；它的工具面向客户研究，而非通用聊天。",
+          "source": "Outset",
+          "url": "https://outset.ai/resources/blog/outset-raises-series-c"
         }
       ]
     },
     {
-      "title": "研究与创作｜别只看排行榜",
+      "title": "研究与行业观察",
       "items": [
         {
-          "title": "伯克利用真实论文仓库考 AI 编程。",
-          "summary": "研究团队移除项目的核心实现，让助手重新写并超越原版。Claude Opus 5.5 通过 28/48 项；这是特定任务成绩，不是通用编程排名。",
-          "source": "研究团队",
-          "url": "https://bair.berkeley.edu/blog/2026/12/02/fcs2/"
+          "title": "Anthropic 公布约两千名 Claude 用户的福祉研究",
+          "summary": "团队对用户做了观察性调查与部分回访。报告区分使用方式和使用时长，并提醒不能把观察到的关联当成 AI 造成的效果。",
+          "source": "Anthropic",
+          "url": "https://www.anthropic.com/research/wellbeing-ai-use"
         },
         {
-          "title": "ServiceNow 把语音助手测试扩展到多语言。",
-          "summary": "团队调整了不同语言的姓名、别名和开场请求，检验英语测试能不能代表跨语言使用体验。",
-          "source": "研究团队",
-          "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual"
+          "title": "巴黎 Adopt AI 峰会开幕",
+          "summary": "巴黎大皇宫的活动于 12 月 3 日开幕，议程聚焦组织如何采用 AI，连接企业、研究和公共部门。",
+          "source": "巴黎大皇宫",
+          "url": "https://www.grandpalais.fr/en/program/adopt-ai-2026"
         },
         {
-          "title": "AI 艺术展《Plus Ultra》在 Dataland 开幕。",
-          "summary": "四位驻留艺术家展出新作，展示 AI 怎样参与实际创作，而不只是在演示里生成一张图。",
-          "source": "Google 艺术与文化",
-          "url": "https://blog.google/company-news/outreach-and-initiatives/arts-culture/dataland-ai-artist-residency-plus-ultra/"
+          "title": "博鳌发布重点行业 AI 应用报告",
+          "summary": "新华网与中国软件评测中心相关课题组发布年度实践报告，梳理 AI 从办公辅助延伸到研发、生产和运维的案例与趋势。",
+          "source": "新华网（报告发布方）",
+          "url": "https://www.news.cn/tech/20261203/4123026754124b4d89b9651ef3cc1c16/c.html"
         }
       ]
     }
-  ],
-  "timezone": "Asia/Shanghai"
+  ]
 }
