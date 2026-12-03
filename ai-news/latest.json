@@ -2,12 +2,18 @@
   "date": "2026-12-04",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "今天值得看的三件事：Mistral 把 AI 带进汽车碰撞模拟，Salesforce 把客户管理流程接进 ChatGPT，Cloudflare 则给抗量子加密迁移定了更早的目标。三条新闻分别回答了 AI 能做什么、怎么用，以及基础设施要怎样跟上。",
-  "note": "来源说明：本期以北京时间 12 月 4 日晨间为截点，主要收录 12 月 3 日动态，并补入少数前一日当地时间发布、上一期未收录的一手资料。资料来自公司及研究团队原文、美国参议院证词和活动发布方；人物发言按原始记录转述，未纳入无法核实的社交平台截图或转帖。每条均附原始出处，计划和预览不等于正式上线。",
+  "intro": "今日补更：Anthropic 更新 Claude Code 的企业配置，Meta 把 Muse 做进随身设备。人物方面，黄仁勋在参议院谈芯片出口，马克龙在巴黎谈欧洲如何发展自己的 AI 产业。两条发言都附原始记录。",
+  "note": "来源说明：本期以北京时间 12 月 4 日晨间为截点，主要收录 12 月 3 日动态，并补入少数前一日当地时间发布、上一期未收录的一手资料。资料来自公司及研究团队原文、美国参议院证词和活动发布方；人物发言按原始记录转述，未纳入无法核实的社交平台截图或转帖。每条均附原始出处，计划和预览不等于正式上线。 本次也复查了 Google／Gemini、Anthropic／Claude Code、Meta、马斯克／xAI、通义千问与字节 Seed／豆包公开来源；Google 企业应用已收录，Gemini 4 Live 则已见上一期，本期不重复。没有核实到新发言或公告的团队不凑条目。",
   "sections": [
     {
       "title": "模型与工具",
       "items": [
+        {
+          "title": "Claude Code 更新至 2.1.336",
+          "summary": "Anthropic 的 12 月 3 日发行说明显示，企业管理员可统一配置更多项目，包括 Hooks 和状态栏；同日 2.1.335 也为付费用户增加了从终端添加远程 MCP 连接的入口。",
+          "source": "Claude Code 官方更新日志",
+          "url": "https://code.claude.com/docs/en/changelog"
+        },
         {
           "title": "Mistral 预览汽车碰撞模拟模型 Crashtral",
           "summary": "模型用于预测车辆正面碰撞时的结构变形，可帮助工程师先筛选设计方案；实车验证仍不可替代。权重计划于 2027 年 1 月释出。",
@@ -29,7 +35,7 @@
       ]
     },
     {
-      "title": "人物与治理",
+      "title": "AI 人物发言",
       "items": [
         {
           "title": "黄仁勋提交美国参议院 AI 芯片出口管制听证证词",
@@ -37,6 +43,17 @@
           "source": "美国参议院银行委员会",
           "url": "https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf"
         },
+        {
+          "title": "马克龙谈欧洲 AI 策略：不能只做美中方案的消费者",
+          "summary": "马克龙在巴黎 Adopt AI 峰会提出，欧洲要同时补上能源、算力和融资，并提高本土 AI 产品的采用率。这是其政策主张，非已实施的新规。",
+          "source": "法国总统府讲话全文",
+          "url": "https://www.elysee.fr/emmanuel-macron/2026/12/03/sommet-adopt-ai"
+        }
+      ]
+    },
+    {
+      "title": "治理与内容可信",
+      "items": [
         {
           "title": "Cloudflare 将抗量子迁移目标提前到 2027 年",
           "summary": "Cloudflare 公布自己的迁移时间表，将原定 2029 年的目标提前两年。这里的新进展是公司的实施计划，不意味着现用加密已普遍失效。",
@@ -54,6 +71,12 @@
     {
       "title": "产品与应用",
       "items": [
+        {
+          "title": "Meta 把 Muse AI 助手做进独立随身设备",
+          "summary": "Meta 宣布 Muse Charm 已在 Meta Lab 门店限量开售；用户可用语音或相机把任务交给 Muse，不必先拿出手机。",
+          "source": "Meta Newsroom",
+          "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/"
+        },
         {
           "title": "Salesforce 和 OpenAI 公布 ChatGPTforce",
           "summary": "双方宣布扩大合作，让符合条件的企业团队在 ChatGPT 中查看客户记录、准备会议或发起工作流，沿用 Salesforce 的权限和审批规则。",
@@ -94,12 +117,6 @@
           "summary": "团队对用户做了观察性调查与部分回访。报告区分使用方式和使用时长，并提醒不能把观察到的关联当成 AI 造成的效果。",
           "source": "Anthropic",
           "url": "https://www.anthropic.com/research/wellbeing-ai-use"
-        },
-        {
-          "title": "巴黎 Adopt AI 峰会开幕",
-          "summary": "巴黎大皇宫的活动于 12 月 3 日开幕，议程聚焦组织如何采用 AI，连接企业、研究和公共部门。",
-          "source": "巴黎大皇宫",
-          "url": "https://www.grandpalais.fr/en/program/adopt-ai-2026"
         },
         {
           "title": "博鳌发布重点行业 AI 应用报告",
