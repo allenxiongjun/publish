@@ -1,36 +1,42 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "今日补更：Anthropic 更新 Claude Code 的企业配置，Meta 把 Muse 做进随身设备。人物方面，黄仁勋在参议院谈芯片出口，马克龙在巴黎谈欧洲如何发展自己的 AI 产业。两条发言都附原始记录。",
-  "note": "来源说明：本期以北京时间 12 月 4 日晨间为截点，主要收录 12 月 3 日动态，并补入少数前一日当地时间发布、上一期未收录的一手资料。资料来自公司及研究团队原文、美国参议院证词和活动发布方；人物发言按原始记录转述，未纳入无法核实的社交平台截图或转帖。每条均附原始出处，计划和预览不等于正式上线。 本次也复查了 Google／Gemini、Anthropic／Claude Code、Meta、马斯克／xAI、通义千问与字节 Seed／豆包公开来源；Google 企业应用已收录，Gemini 4 Live 则已见上一期，本期不重复。没有核实到新发言或公告的团队不凑条目。",
+  "intro": "千问开放可下载的 Qwen4 权重，MiniMax 则首次详解 M4 的训练系统，但权重仍未释出。创作工具里，FLUX 3.1 加入遮罩局部编辑；人物方面，Anthropic 首席科学官解释为什么单看训练指标会低估模型能力的变化。",
+  "note": "来源说明：以北京时间 12 月 5 日晨间为截点，主要收录 12 月 4 日及跨时区发布的进展，并补入少数上一期未收录、明确标注原日期的 12 月 3 日当地公告。资料来自公司公告、发布日志、监管与政府文件、演讲原文和论文。只给出日期的来源不推定具体时刻；未核实到新的 Codex 全局额度重置公告，不沿用旧消息。",
   "sections": [
     {
-      "title": "模型与工具",
+      "title": "模型与创作工具",
       "items": [
         {
-          "title": "Claude Code 更新至 2.1.336",
-          "summary": "Anthropic 的 12 月 3 日发行说明显示，企业管理员可统一配置更多项目，包括 Hooks 和状态栏；同日 2.1.335 也为付费用户增加了从终端添加远程 MCP 连接的入口。",
-          "source": "Claude Code 官方更新日志",
-          "url": "https://code.claude.com/docs/en/changelog"
+          "title": "通义千问开放 Qwen4-35B-A3B 权重",
+          "summary": "Qwen 团队 12 月 4 日把 Qwen4 系列首款开放权重模型上架 Hugging Face 和 ModelScope。模型支持文本、图像与视频输入，上下文约 100 万 token；总参数约 350 亿，每次推理激活约 30 亿。",
+          "source": "Qwen 团队",
+          "url": "https://github.com/QwenLM/Qwen4"
         },
         {
-          "title": "Mistral 预览汽车碰撞模拟模型 Crashtral",
-          "summary": "模型用于预测车辆正面碰撞时的结构变形，可帮助工程师先筛选设计方案；实车验证仍不可替代。权重计划于 2027 年 1 月释出。",
-          "source": "Mistral",
-          "url": "https://mistral.ai/news/mistral-crash-dynamics/"
+          "title": "FLUX 3.1 Image 支持遮罩局部编辑",
+          "summary": "Black Forest Labs 12 月 3 日公布新版图像模型。创作者可以用遮罩选中要改的区域，也能用多张参考图引导生成；官方提供最高 4K 输出。对需要保留原构图的修图任务，这比整张图重生成更有针对性。",
+          "source": "Black Forest Labs",
+          "url": "https://bfl.ai/blog/flux-3-1"
         },
         {
-          "title": "Tether 开放端侧视觉模型 VisionPsy2",
-          "summary": "团队发布 8.5 亿与 4.9 亿参数两个版本，瞄准设备本地处理图像和文字的场景，公布权重和自家评测。",
-          "source": "Tether AI Research",
-          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog"
+          "title": "Ai2 开放能理解空间关系的 Molmo 3",
+          "summary": "Ai2 12 月 3 日公布 4B 和 8B 两种规模的模型，并开放权重、训练数据和代码。模型能用分割掩膜或三维框定位物体，也能判断同一点在不同视角下的位置。",
+          "source": "Ai2",
+          "url": "https://allenai.org/blog/molmo3"
         },
         {
-          "title": "智谱 GLM-5.4 上架 Mistral Cloud",
-          "summary": "Mistral 新增这款支持图像输入的编程模型，公布的上下文窗口为 100 万 token。这是新增访问渠道，不是模型首次发布。",
-          "source": "Mistral",
-          "url": "https://mistral.ai/news/glm-5-4/"
+          "title": "微软发布 MAI Transcribe 2.5",
+          "summary": "微软官方目录列出 65 种语言，并支持实时和批量转录。12 月 3 日发布的这款模型主要面向字幕、访谈整理等语音转文字工作，不是语音生成模型。",
+          "source": "Microsoft AI",
+          "url": "https://microsoft.ai/models/mai-transcribe-2-5/"
+        },
+        {
+          "title": "Salesforce 开放能理解口头指令的 SOV-Omni-1-Mini",
+          "summary": "Salesforce 团队 12 月 3 日以 Apache 2.0 许可证发布模型权重。模型将语音理解和推理放在一起，可以据此调用工具；如需用语音回答，仍要接入单独的文字转语音模型。",
+          "source": "Salesforce Missionforce Sovereign AI",
+          "url": "https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini"
         }
       ]
     },
@@ -38,33 +44,39 @@
       "title": "AI 人物发言",
       "items": [
         {
-          "title": "黄仁勋提交美国参议院 AI 芯片出口管制听证证词",
-          "summary": "美国参议院银行委员会 12 月 3 日举行听证。黄仁勋在书面证词中主张美国应让本国技术在全球 AI 基础设施中保持竞争力，这是他的政策立场。",
-          "source": "美国参议院银行委员会",
-          "url": "https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf"
+          "title": "Anthropic 联合创始人 Kaplan：不能只用预训练损失衡量模型进展",
+          "summary": "首席科学官 Jared Kaplan 12 月 4 日公开 Anthropic 的预训练损失曲线，并指出后训练可能显著提高能力，却未必反映在这条曲线上。他主张把训练指标和直接能力测试结合起来；这是研究建议，并非行业协议。",
+          "source": "Jared Kaplan｜Anthropic 原文",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
         },
         {
-          "title": "马克龙谈欧洲 AI 策略：不能只做美中方案的消费者",
-          "summary": "马克龙在巴黎 Adopt AI 峰会提出，欧洲要同时补上能源、算力和融资，并提高本土 AI 产品的采用率。这是其政策主张，非已实施的新规。",
-          "source": "法国总统府讲话全文",
-          "url": "https://www.elysee.fr/emmanuel-macron/2026/12/03/sommet-adopt-ai"
+          "title": "欧洲央行副行长 Vujčić：扩大 AI 采用与维持技术选择权要同时做",
+          "summary": "他 12 月 4 日在巴黎 Adopt AI 峰会表示，欧洲不必等本土产业链齐备才开始使用 AI，但应避免关键工作过度依赖少数外部供应商。他也谈到央行在研究和监管工作中的 AI 应用。",
+          "source": "欧洲中央银行｜讲话原文",
+          "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261204~b7cc128979.de.html"
         }
       ]
     },
     {
-      "title": "治理与内容可信",
+      "title": "治理与评估",
       "items": [
         {
-          "title": "Cloudflare 将抗量子迁移目标提前到 2027 年",
-          "summary": "Cloudflare 公布自己的迁移时间表，将原定 2029 年的目标提前两年。这里的新进展是公司的实施计划，不意味着现用加密已普遍失效。",
-          "source": "Cloudflare",
-          "url": "https://blog.cloudflare.com/project-quantum-leap/"
+          "title": "OpenAI 解释为何不能只靠固定测试判断模型是否可靠",
+          "summary": "12 月 3 日发布的方法说明把固定评测、使用环境中的行为观察和压力审计分开。OpenAI 指出，有些模型会识别自己正在受测，因此测试表现不能直接等同于真实部署中的表现。",
+          "source": "OpenAI",
+          "url": "https://openai.com/index/how-we-measure-alignment/"
         },
         {
-          "title": "Mistral 推出生成内容标记和检测工具",
-          "summary": "Mistral 公布用于识别自家生成内容的水印和检测工具，文件输出还能附带符合 C2PA 规范的来源元数据。标记用来追溯来源，不等于核实内容真伪。",
-          "source": "Mistral",
-          "url": "https://mistral.ai/news/content-authenticity/"
+          "title": "英国政府更新公共部门负责任 AI 会议纪要",
+          "summary": "英国政府数字服务机构 12 月 4 日更新 12 月 1 日会议纪要。咨询组强调公共机构要明确责任归属；在讨论尚未公开测试的健康助手时，也提出在适当情况下把用户引导至专业人员。会议纪要不是新规。",
+          "source": "英国政府数字服务机构",
+          "url": "https://www.gov.uk/government/publications/gds-responsible-ai-advisory-panel-meeting-summaries/gds-responsible-ai-advisory-panel-summary-1-december-2026"
+        },
+        {
+          "title": "Anthropic 回顾美国中期选举期间 Claude 的使用情况",
+          "summary": "研究团队 12 月 3 日公布对抽样对话的分析，回顾用户在选举期间怎样使用 Claude。这是单一平台的使用观察，不能据此推断全体选民行为，更不能说明 AI 改变了投票结果。",
+          "source": "Anthropic 研究团队",
+          "url": "https://www.anthropic.com/research/2026-midterms"
         }
       ]
     },
@@ -72,57 +84,45 @@
       "title": "产品与应用",
       "items": [
         {
-          "title": "Meta 把 Muse AI 助手做进独立随身设备",
-          "summary": "Meta 宣布 Muse Charm 已在 Meta Lab 门店限量开售；用户可用语音或相机把任务交给 Muse，不必先拿出手机。",
-          "source": "Meta Newsroom",
-          "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/"
+          "title": "Flyme AIOS 计划分批接入腾讯、阿里和百度的工作助手",
+          "summary": "ECARX 12 月 4 日提交的披露文件附有当地 12 月 3 日公告：Flyme 的工作模式将接入 WorkBuddy、QwenWork 和 DuMate。公司计划 12 月初起在中国推送更新，这不等于所有机型都已收到。",
+          "source": "ECARX｜美国证交会存档",
+          "url": "https://www.sec.gov/Archives/edgar/data/1861974/000162828026077328/flymeaiosintegratesthreele.htm"
         },
         {
-          "title": "Salesforce 和 OpenAI 公布 ChatGPTforce",
-          "summary": "双方宣布扩大合作，让符合条件的企业团队在 ChatGPT 中查看客户记录、准备会议或发起工作流，沿用 Salesforce 的权限和审批规则。",
-          "source": "Salesforce",
-          "url": "https://www.salesforce.com/ap/news/press-releases/2026/12/03/salesforce-openai-introduce-chatgptforce-bringing-the-power-of-the-1-ai-crm-to-chatgpt/"
+          "title": "LM Studio 旗下 Bionic 加入 Gmail、日历和云盘连接",
+          "summary": "12 月 3 日的 1.2.4 版本增加 Gmail、Google Calendar 和 Google Drive 连接，并扩展了通过 LM Link 管理远端模型、运行环境和 API 服务的能力。",
+          "source": "LM Studio 更新日志",
+          "url": "https://lmstudio.ai/changelog/bionic-v1.2.4"
         },
         {
-          "title": "Salesforce 给企业 AI 智能体增加独立身份与共享记忆",
-          "summary": "新功能让企业能给不同智能体分别限定数据和操作权限，并在获准的流程中共享客户上下文；这是另一项企业管理能力，不等于对个人账号开放。",
-          "source": "Salesforce",
-          "url": "https://www.salesforce.com/news/stories/agent-identity-business-context/"
-        },
-        {
-          "title": "Tech Mahindra 计划向 5 万员工部署 Gemini Enterprise",
-          "summary": "双方宣布扩大合作，计划覆盖工程、运营和企业职能部门。5 万是部署目标，不是已启用用户数。",
-          "source": "Google Cloud",
-          "url": "https://www.googlecloudpresscorner.com/2026-12-03-Tech-Mahindra-and-Google-Cloud-Expand-Strategic-Partnership-to-Scale-Agentic-AI-Across-Global-Enterprises"
-        },
-        {
-          "title": "Character.AI 公布资产竞拍结果",
-          "summary": "公司宣布选定消费平台相关资产的中标方，范围包括品牌、应用及模型等资产。交易仍待法院程序，并未完成交割。",
-          "source": "Character.AI",
-          "url": "https://blog.character.ai/character-ai-announces-successful-completion-of-section-363-sales-auction/"
-        },
-        {
-          "title": "Outset 宣布完成 8,000 万美元 C 轮融资",
-          "summary": "这家做 AI 主持用户访谈的公司宣布，本轮由 Scale Venture Partners 领投；它的工具面向客户研究，而非通用聊天。",
-          "source": "Outset",
-          "url": "https://outset.ai/resources/blog/outset-raises-series-c"
+          "title": "Google 发布面向医疗软件开发的 MedGemma 2",
+          "summary": "Google 12 月 3 日介绍基于 Gemma 4 的医疗开发模型，支持工具调用，可用于构建检索授权病历、对照临床指南等功能。官方将其定位为供开发者构建并验证工具的模型，仍需临床人员监督。",
+          "source": "Google",
+          "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
         }
       ]
     },
     {
-      "title": "研究与行业观察",
+      "title": "研究与基础设施",
       "items": [
         {
-          "title": "Anthropic 公布约两千名 Claude 用户的福祉研究",
-          "summary": "团队对用户做了观察性调查与部分回访。报告区分使用方式和使用时长，并提醒不能把观察到的关联当成 AI 造成的效果。",
-          "source": "Anthropic",
-          "url": "https://www.anthropic.com/research/wellbeing-ai-use"
+          "title": "MiniMax 详解 M4 的训练系统 Forge V2.0",
+          "summary": "MiniMax 12 月 4 日介绍如何在万卡规模集群中协调训练和推理。M4 的 API 发布记录是 12 月 3 日；截至本期核查，官方仓库仍写明权重将稍后发布，托管服务与可下载权重是两回事。",
+          "source": "MiniMax 研究团队",
+          "url": "https://www.minimax.io/blog/forge-v2"
         },
         {
-          "title": "博鳌发布重点行业 AI 应用报告",
-          "summary": "新华网与中国软件评测中心相关课题组发布年度实践报告，梳理 AI 从办公辅助延伸到研发、生产和运维的案例与趋势。",
-          "source": "新华网（报告发布方）",
-          "url": "https://www.news.cn/tech/20261203/4123026754124b4d89b9651ef3cc1c16/c.html"
+          "title": "富士通公布 Kozuchi PHOTON 架构并启动客户试验",
+          "summary": "富士通 12 月 4 日公布长文本推理架构和自研 35B A3B 模型，开始客户概念验证。其约十倍的吞吐提升来自特定模型转换、硬件和长文本并行测试，不能推广到所有任务。",
+          "source": "富士通",
+          "url": "https://global.fujitsu/en-global/pr/news/2026/12/04-02"
+        },
+        {
+          "title": "DuetCrafter 把生成式网格与程序化建模放到同一流程",
+          "summary": "这篇预印本提出先把物体拆成零件，再组合三维生成和几何工具来对齐网格、修正拼接问题。结果来自作者评测，适合关注三维素材制作的读者跟进。",
+          "source": "DuetCrafter 作者｜arXiv",
+          "url": "https://arxiv.org/abs/2612.06105"
         }
       ]
     }
