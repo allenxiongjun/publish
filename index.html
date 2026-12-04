@@ -922,6 +922,11 @@ html[data-studio-mode="moon"] #dream .dream-room button:not(.dream-peek):hover{b
 html[data-studio-mode="moon"] #dream .dream-room button[aria-pressed="true"]{background:#c5b2ee;border-color:#c5b2ee;color:#271a43}
 html[data-studio-mode="moon"] #dream .dream-room .dream-peek span{background:#202645;color:#fff}
 </style>
+<style id="yuecai-mast-mark">
+#sticky-head .brand::before{flex:0 0 19px;border-radius:0;transform:none;background:linear-gradient(145deg,#30349d,#7256c2);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M16.4%202.45A9.82%209.82%200%201%200%2021.65%2017a8%208%200%200%201-5.25-14.55Z%22%2F%3E%3Cpath%20d%3D%22m19.7%204.3.55%201.77%201.77.55-1.77.55-.55%201.77-.55-1.77-1.77-.55%201.77-.55Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M16.4%202.45A9.82%209.82%200%201%200%2021.65%2017a8%208%200%200%201-5.25-14.55Z%22%2F%3E%3Cpath%20d%3D%22m19.7%204.3.55%201.77%201.77.55-1.77.55-.55%201.77-.55-1.77-1.77-.55%201.77-.55Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+html[data-studio-mode="moon"] #sticky-head .brand::before{background:linear-gradient(145deg,#e9dbff,#ab91f7)}
+@media(forced-colors:active){#sticky-head .brand::before{forced-color-adjust:none;background:CanvasText}}
+</style>
 <style id="ai-news-style">
 @media(prefers-reduced-motion:no-preference){
   html:not(.ai-news-open) #home #ai-news-sphere[aria-expanded="false"]::after{animation:ai-news-sphere-pulse 1s ease-in-out infinite}
@@ -1096,6 +1101,7 @@ for(const n of Array.from(weaveHeading.childNodes)){
 }
 renderTitle('#home .hero h1','home','titleA','titleB','strong');
 for(const [sel,key] of [['#top','flag'],['.mast .brand','brand'],['#home .hero-text .eyebrow','label'],['#home .hero-text .subtitle','deck'],['#home .hero-actions .primary','cta']])setText(sel,'home',key);
+const yuecaiLegacyBanner=qs('#top');if(yuecaiLegacyBanner?.textContent.trim()==='月裁织梦工作室 · AI 工作实践')yuecaiLegacyBanner.textContent='月裁织梦';
 for(const part of ['moon','cut','weave','dream']){
  const src=sValue('home',part+'Image',''),old=qs('.home-orbit-card[href="#'+part+'"] .home-orbit-preview');
  if(src&&old){const img=document.createElement('img');img.className='home-orbit-preview';img.src=src;img.alt='';old.replaceWith(img)}
