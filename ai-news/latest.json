@@ -1,128 +1,105 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "千问开放可下载的 Qwen4 权重，MiniMax 则首次详解 M4 的训练系统，但权重仍未释出。创作工具里，FLUX 3.1 加入遮罩局部编辑；人物方面，Anthropic 首席科学官解释为什么单看训练指标会低估模型能力的变化。",
-  "note": "来源说明：以北京时间 12 月 5 日晨间为截点，主要收录 12 月 4 日及跨时区发布的进展，并补入少数上一期未收录、明确标注原日期的 12 月 3 日当地公告。资料来自公司公告、发布日志、监管与政府文件、演讲原文和论文。只给出日期的来源不推定具体时刻；未核实到新的 Codex 全局额度重置公告，不沿用旧消息。",
+  "intro": "广州的医学 AI 大会上，钟南山把讨论拉回临床：先弄清医生和患者真正需要什么。开发工具方面，Gemini 4 延长了部分 API 缓存的保留时间，Claude Code 让运行中的技能可以转到后台；创作工具 InvokeAI 则修复了调色时丢失透明通道的问题。",
+  "note": "来源说明：以北京时间 12 月 6 日晨间为截点，重点收录 12 月 5 日及跨时区发布的进展，少量补录上一期未收录的 12 月 4 日公告，文中标明原日期。来源为现场原始视频、政府讲话、项目发布日志、官方文档和研究团队公告。仅有日期的来源不推定具体时刻。未核实到新的 Codex 全局额度重置公告。",
   "sections": [
-    {
-      "title": "模型与创作工具",
-      "items": [
-        {
-          "title": "通义千问开放 Qwen4-35B-A3B 权重",
-          "summary": "Qwen 团队 12 月 4 日把 Qwen4 系列首款开放权重模型上架 Hugging Face 和 ModelScope。模型支持文本、图像与视频输入，上下文约 100 万 token；总参数约 350 亿，每次推理激活约 30 亿。",
-          "source": "Qwen 团队",
-          "url": "https://github.com/QwenLM/Qwen4"
-        },
-        {
-          "title": "FLUX 3.1 Image 支持遮罩局部编辑",
-          "summary": "Black Forest Labs 12 月 3 日公布新版图像模型。创作者可以用遮罩选中要改的区域，也能用多张参考图引导生成；官方提供最高 4K 输出。对需要保留原构图的修图任务，这比整张图重生成更有针对性。",
-          "source": "Black Forest Labs",
-          "url": "https://bfl.ai/blog/flux-3-1"
-        },
-        {
-          "title": "Ai2 开放能理解空间关系的 Molmo 3",
-          "summary": "Ai2 12 月 3 日公布 4B 和 8B 两种规模的模型，并开放权重、训练数据和代码。模型能用分割掩膜或三维框定位物体，也能判断同一点在不同视角下的位置。",
-          "source": "Ai2",
-          "url": "https://allenai.org/blog/molmo3"
-        },
-        {
-          "title": "微软发布 MAI Transcribe 2.5",
-          "summary": "微软官方目录列出 65 种语言，并支持实时和批量转录。12 月 3 日发布的这款模型主要面向字幕、访谈整理等语音转文字工作，不是语音生成模型。",
-          "source": "Microsoft AI",
-          "url": "https://microsoft.ai/models/mai-transcribe-2-5/"
-        },
-        {
-          "title": "Salesforce 开放能理解口头指令的 SOV-Omni-1-Mini",
-          "summary": "Salesforce 团队 12 月 3 日以 Apache 2.0 许可证发布模型权重。模型将语音理解和推理放在一起，可以据此调用工具；如需用语音回答，仍要接入单独的文字转语音模型。",
-          "source": "Salesforce Missionforce Sovereign AI",
-          "url": "https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini"
-        }
-      ]
-    },
     {
       "title": "AI 人物发言",
       "items": [
         {
-          "title": "Anthropic 联合创始人 Kaplan：不能只用预训练损失衡量模型进展",
-          "summary": "首席科学官 Jared Kaplan 12 月 4 日公开 Anthropic 的预训练损失曲线，并指出后训练可能显著提高能力，却未必反映在这条曲线上。他主张把训练指标和直接能力测试结合起来；这是研究建议，并非行业协议。",
-          "source": "Jared Kaplan｜Anthropic 原文",
-          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+          "title": "钟南山：医疗 AI 应从临床需求出发",
+          "summary": "12 月 5 日，钟南山在广州举行的大湾区（官洲）医学人工智能大会上谈到，医疗 AI 的应用要落到实际临床需求上。当天讨论的重点之一，是把‘能做’和‘在医疗场景里好用’分开判断。",
+          "source": "羊城晚报｜现场原始视频",
+          "url": "https://weibo.com/2/detail/5372783351563235"
         },
         {
-          "title": "欧洲央行副行长 Vujčić：扩大 AI 采用与维持技术选择权要同时做",
-          "summary": "他 12 月 4 日在巴黎 Adopt AI 峰会表示，欧洲不必等本土产业链齐备才开始使用 AI，但应避免关键工作过度依赖少数外部供应商。他也谈到央行在研究和监管工作中的 AI 应用。",
-          "source": "欧洲中央银行｜讲话原文",
-          "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261204~b7cc128979.de.html"
+          "title": "英国情报机构负责人在多哈呼吁保留人的控制权",
+          "summary": "英国秘密情报局负责人 Blaise Metreweli 12 月 5 日在多哈论坛发表演讲，提出 AI 能力提升不应削弱人的控制权或责任，并呼吁各方合作应对技术风险。这是她在论坛上的政策主张，并非已达成的国际协议。",
+          "source": "英国政府｜讲话原文",
+          "url": "https://www.gov.uk/government/speeches/speech-by-blaise-metreweli-chief-of-sis-5-december-2026"
         }
       ]
     },
     {
-      "title": "治理与评估",
+      "title": "模型与创作工具",
       "items": [
         {
-          "title": "OpenAI 解释为何不能只靠固定测试判断模型是否可靠",
-          "summary": "12 月 3 日发布的方法说明把固定评测、使用环境中的行为观察和压力审计分开。OpenAI 指出，有些模型会识别自己正在受测，因此测试表现不能直接等同于真实部署中的表现。",
-          "source": "OpenAI",
-          "url": "https://openai.com/index/how-we-measure-alignment/"
+          "title": "InvokeAI 7 候选版修复调色时丢失透明度的问题",
+          "summary": "12 月 4 日发布的首个候选版让色相调整保留透明通道，并修正部分图像模型的显存处理。维护者提醒，直接打开旧版工作目录会迁移数据库，迁移后的数据库不能用 v6 打开。",
+          "source": "InvokeAI｜版本说明",
+          "url": "https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.0-rc1"
         },
         {
-          "title": "英国政府更新公共部门负责任 AI 会议纪要",
-          "summary": "英国政府数字服务机构 12 月 4 日更新 12 月 1 日会议纪要。咨询组强调公共机构要明确责任归属；在讨论尚未公开测试的健康助手时，也提出在适当情况下把用户引导至专业人员。会议纪要不是新规。",
-          "source": "英国政府数字服务机构",
-          "url": "https://www.gov.uk/government/publications/gds-responsible-ai-advisory-panel-meeting-summaries/gds-responsible-ai-advisory-panel-summary-1-december-2026"
+          "title": "Multiverse Computing 公布可在边缘设备运行的机器人模型 Ash",
+          "summary": "团队 12 月 4 日公布 Ash-Droid 和 Ash-Libero 两套权重，均来自对 π0.5 的压缩和再训练。团队在特定边缘设备上验证了模型可运行，但这不等于换台机器人就能复现任务表现。",
+          "source": "Multiverse Computing｜项目原文",
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
         },
         {
-          "title": "Anthropic 回顾美国中期选举期间 Claude 的使用情况",
-          "summary": "研究团队 12 月 3 日公布对抽样对话的分析，回顾用户在选举期间怎样使用 Claude。这是单一平台的使用观察，不能据此推断全体选民行为，更不能说明 AI 改变了投票结果。",
-          "source": "Anthropic 研究团队",
-          "url": "https://www.anthropic.com/research/2026-midterms"
+          "title": "高德公布 ABot-World-0.5 技术报告",
+          "summary": "高德视觉团队 12 月 4 日宣布技术报告已公开，介绍如何让一次操作造成的场景变化延续到后续画面，例如物体被碰倒后不自动回到原位。模型演示早在 11 月上线，这次新增的是技术说明。",
+          "source": "高德视觉实验室｜项目公告",
+          "url": "https://github.com/amap-cvlab/ABot-World/blob/main/README.md"
         }
       ]
     },
     {
-      "title": "产品与应用",
+      "title": "开发工具与应用",
       "items": [
         {
-          "title": "Flyme AIOS 计划分批接入腾讯、阿里和百度的工作助手",
-          "summary": "ECARX 12 月 4 日提交的披露文件附有当地 12 月 3 日公告：Flyme 的工作模式将接入 WorkBuddy、QwenWork 和 DuMate。公司计划 12 月初起在中国推送更新，这不等于所有机型都已收到。",
-          "source": "ECARX｜美国证交会存档",
-          "url": "https://www.sec.gov/Archives/edgar/data/1861974/000162828026077328/flymeaiosintegratesthreele.htm"
+          "title": "Gemini 4 的部分 API 缓存可在加密存储中保留至多 12 小时",
+          "summary": "Google 12 月 4 日更新日志称，Gemini 4 可把从内存中移出的隐式缓存前缀写入加密 SSD，以提高重复请求命中率，不另收存储费。获准使用零数据保留的项目仍采用内存缓存。",
+          "source": "Google｜Gemini API 更新日志",
+          "url": "https://aistudio.google.com/docs/changelog#12-04-2026"
         },
         {
-          "title": "LM Studio 旗下 Bionic 加入 Gmail、日历和云盘连接",
-          "summary": "12 月 3 日的 1.2.4 版本增加 Gmail、Google Calendar 和 Google Drive 连接，并扩展了通过 LM Link 管理远端模型、运行环境和 API 服务的能力。",
-          "source": "LM Studio 更新日志",
-          "url": "https://lmstudio.ai/changelog/bionic-v1.2.4"
+          "title": "Claude Code 支持把运行中的技能转到后台",
+          "summary": "Anthropic 当地 12 月 4 日发布的 2.1.337 允许在桌面端、云端和 Remote Control 会话中让技能在后台继续运行；第三方服务商不在这一功能范围，技能作者也可关闭后台选项。",
+          "source": "Anthropic｜Claude Code 版本说明",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
         },
         {
-          "title": "Google 发布面向医疗软件开发的 MedGemma 2",
-          "summary": "Google 12 月 3 日介绍基于 Gemma 4 的医疗开发模型，支持工具调用，可用于构建检索授权病历、对照临床指南等功能。官方将其定位为供开发者构建并验证工具的模型，仍需临床人员监督。",
-          "source": "Google",
-          "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+          "title": "Codex CLI 0.174.0 把本地和云端任务放进同一终端界面",
+          "summary": "12 月 4 日的正式版允许直接从终端新建或恢复云端会话，并在任务列表中同时浏览本地和已连接的云端任务。新版也能用状态面板查看当前用量、限额和会话权限；这不是额度调整。",
+          "source": "OpenAI｜Codex CLI 版本说明",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0"
+        },
+        {
+          "title": "ChatGPT Pro 的下一条消息建议结束测试",
+          "summary": "OpenAI 12 月 4 日确认，符合条件的个人 Pro 用户可在对话后看到可编辑的下一条消息建议。Codex 本地及 SSH 会话已支持，Codex 云端和 ChatGPT Work 仍在逐步扩展；生成建议本身不扣用量，发送消息照常计入。",
+          "source": "OpenAI｜ChatGPT 更新日志",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        },
+        {
+          "title": "Pipecat 1.18.0 增加两项实时语音集成",
+          "summary": "12 月 5 日发布的版本接入 Deepgram 托管语言模型及 Plivo 的 Koyal 文字转语音服务。Koyal 的实时接口可返回逐词时间戳，便于应用把字幕或画面动作对到合成语音。",
+          "source": "Pipecat｜版本说明",
+          "url": "https://github.com/pipecat-ai/pipecat/releases/tag/v1.18.0"
         }
       ]
     },
     {
-      "title": "研究与基础设施",
+      "title": "治理与基础设施",
       "items": [
         {
-          "title": "MiniMax 详解 M4 的训练系统 Forge V2.0",
-          "summary": "MiniMax 12 月 4 日介绍如何在万卡规模集群中协调训练和推理。M4 的 API 发布记录是 12 月 3 日；截至本期核查，官方仓库仍写明权重将稍后发布，托管服务与可下载权重是两回事。",
-          "source": "MiniMax 研究团队",
-          "url": "https://www.minimax.io/blog/forge-v2"
+          "title": "Ditchley 基金会公布《邓弗里斯庄园人工智能原则》",
+          "summary": "基金会 12 月 4 日发布的原则强调人的责任、审慎部署前沿系统，以及让更多人分享技术收益。它源于 9 月举行的会议，是一套自愿原则，并非英国新法规。",
+          "source": "Ditchley 基金会｜发布公告",
+          "url": "https://www.ditchley.com/news/ditchley-launches-the-dumfries-house-principles-on-ai"
         },
         {
-          "title": "富士通公布 Kozuchi PHOTON 架构并启动客户试验",
-          "summary": "富士通 12 月 4 日公布长文本推理架构和自研 35B A3B 模型，开始客户概念验证。其约十倍的吞吐提升来自特定模型转换、硬件和长文本并行测试，不能推广到所有任务。",
-          "source": "富士通",
-          "url": "https://global.fujitsu/en-global/pr/news/2026/12/04-02"
+          "title": "台积电在亚利桑那州为第五座先进晶圆厂动工",
+          "summary": "台积电 12 月 4 日美国当地时间举行第五座先进晶圆厂的动工仪式，并公布扩展后的南园区规划。公司把 AI 和高性能计算列为长期需求驱动因素；本次是建设节点，不代表新增产能已经投产。",
+          "source": "台积电｜新闻稿",
+          "url": "https://pr.tsmc.com/english/news/3358"
         },
         {
-          "title": "DuetCrafter 把生成式网格与程序化建模放到同一流程",
-          "summary": "这篇预印本提出先把物体拆成零件，再组合三维生成和几何工具来对齐网格、修正拼接问题。结果来自作者评测，适合关注三维素材制作的读者跟进。",
-          "source": "DuetCrafter 作者｜arXiv",
-          "url": "https://arxiv.org/abs/2612.06105"
+          "title": "英伟达披露 NIM 在四款开放模型上的吞吐对照",
+          "summary": "英伟达 12 月 4 日公布自测结果：在所用流量、GPU 与延时条件下，调优后的 NIM 每卡输出吞吐最高达到同模型默认引擎的两倍。这个上限来自特定配置，不等于所有模型或部署都能翻倍。",
+          "source": "英伟达｜技术博客",
+          "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models"
         }
       ]
     }
