@@ -1,105 +1,105 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "广州的医学 AI 大会上，钟南山把讨论拉回临床：先弄清医生和患者真正需要什么。开发工具方面，Gemini 4 延长了部分 API 缓存的保留时间，Claude Code 让运行中的技能可以转到后台；创作工具 InvokeAI 则修复了调色时丢失透明通道的问题。",
-  "note": "来源说明：以北京时间 12 月 6 日晨间为截点，重点收录 12 月 5 日及跨时区发布的进展，少量补录上一期未收录的 12 月 4 日公告，文中标明原日期。来源为现场原始视频、政府讲话、项目发布日志、官方文档和研究团队公告。仅有日期的来源不推定具体时刻。未核实到新的 Codex 全局额度重置公告。",
+  "intro": "MiniMax Code 用 Bunny 把多个并行任务放到同一个对话里管理；卡塔尔为人道援助中的 AI 使用提出最低伦理标准。创作方面，香港 ifva 今天开始免费展映获奖短片，包括不到八分钟的 AI 作品《牡丹记》。",
+  "note": "来源说明：以北京时间 12 月 7 日晨间为截点，主要收录 12 月 6 日及跨时区公开的消息，另补录少数前几天未收录的项目，保留其原日期。来源为原始访谈、产品页面、项目文档、机构公告和现场报道。Antigravity 团队宣布的是其产品内的 Gemini 配额调整，不是 Codex 重置；本期未核实到新的 Codex 全局重置公告。",
   "sections": [
     {
       "title": "AI 人物发言",
       "items": [
         {
-          "title": "钟南山：医疗 AI 应从临床需求出发",
-          "summary": "12 月 5 日，钟南山在广州举行的大湾区（官洲）医学人工智能大会上谈到，医疗 AI 的应用要落到实际临床需求上。当天讨论的重点之一，是把‘能做’和‘在医疗场景里好用’分开判断。",
-          "source": "羊城晚报｜现场原始视频",
-          "url": "https://weibo.com/2/detail/5372783351563235"
+          "title": "Sam Altman：AI 能力越快变化，长期预测越难做",
+          "summary": "a16z 12 月 6 日发布访谈。Altman 谈到近期模型在数学方面的表现如何改变他对能力上限的看法，并主张讨论约束未来更强系统的方式。这是他的判断，访谈并未公布新模型或发布日程。",
+          "source": "a16z｜原始访谈",
+          "url": "https://www.youtube.com/watch?v=oXqDllZfe5g"
         },
         {
-          "title": "英国情报机构负责人在多哈呼吁保留人的控制权",
-          "summary": "英国秘密情报局负责人 Blaise Metreweli 12 月 5 日在多哈论坛发表演讲，提出 AI 能力提升不应削弱人的控制权或责任，并呼吁各方合作应对技术风险。这是她在论坛上的政策主张，并非已达成的国际协议。",
-          "source": "英国政府｜讲话原文",
-          "url": "https://www.gov.uk/government/speeches/speech-by-blaise-metreweli-chief-of-sis-5-december-2026"
+          "title": "英国商业大臣谈前沿模型的独立测试",
+          "summary": "英国商业大臣乔纳森·雷诺兹 12 月 6 日接受 BBC 采访时表示，他担心英国单方面要求前沿模型在发布前接受独立测试，可能反而失去使用这些模型的机会。他主张同伙伴合作、保留人的控制权。这不是已通过的法律。",
+          "source": "BBC｜原始采访报道",
+          "url": "https://www.bbc.co.uk/news/articles/cwm2j1j8j2g1o"
+        },
+        {
+          "title": "Antigravity 负责人称周活跃用户达 500 万，并宣布重置站内 Gemini 配额",
+          "summary": "Varun Mohan 在北京时间 12 月 6 日 06:05 发帖宣布这一数字及重置。周活跃是团队自报，未公开统计口径；这次调整指向 Antigravity 中的 Gemini，不代表 Gemini 全部产品或 Codex 的额度也重置。",
+          "source": "Varun Mohan｜X 原帖",
+          "url": "https://x.com/_mohansolo/status/2129336314948681895"
         }
       ]
     },
     {
-      "title": "模型与创作工具",
+      "title": "产品与开发工具",
       "items": [
         {
-          "title": "InvokeAI 7 候选版修复调色时丢失透明度的问题",
-          "summary": "12 月 4 日发布的首个候选版让色相调整保留透明通道，并修正部分图像模型的显存处理。维护者提醒，直接打开旧版工作目录会迁移数据库，迁移后的数据库不能用 v6 打开。",
-          "source": "InvokeAI｜版本说明",
-          "url": "https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.0-rc1"
+          "title": "MiniMax Code 加入多任务管家 Bunny",
+          "summary": "MiniMax Code 团队成员 12 月 6 日发帖介绍 Bunny。产品页面写明，它能在多项任务并行时集中分派任务、查看进度和检查结果。公开介绍未说明 Bunny 使用的模型或适用套餐。",
+          "source": "MiniMax Code｜产品说明",
+          "url": "https://code.minimax.io/about"
         },
         {
-          "title": "Multiverse Computing 公布可在边缘设备运行的机器人模型 Ash",
-          "summary": "团队 12 月 4 日公布 Ash-Droid 和 Ash-Libero 两套权重，均来自对 π0.5 的压缩和再训练。团队在特定边缘设备上验证了模型可运行，但这不等于换台机器人就能复现任务表现。",
-          "source": "Multiverse Computing｜项目原文",
-          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+          "title": "Datasette 作者示范用对话分析 SQLite 数据",
+          "summary": "Simon Willison 在北京时间 12 月 6 日发布教程，演示如何用 Datasette Agent 查询表格、绘图并为图表添加注释。这一期是现有功能的操作示范，不是新版发布。",
+          "source": "Simon Willison｜原始演示",
+          "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/"
         },
         {
-          "title": "高德公布 ABot-World-0.5 技术报告",
-          "summary": "高德视觉团队 12 月 4 日宣布技术报告已公开，介绍如何让一次操作造成的场景变化延续到后续画面，例如物体被碰倒后不自动回到原位。模型演示早在 11 月上线，这次新增的是技术说明。",
-          "source": "高德视觉实验室｜项目公告",
-          "url": "https://github.com/amap-cvlab/ABot-World/blob/main/README.md"
+          "title": "LocalAI 5.2.0 支持让新文件触发多步工作流",
+          "summary": "12 月 5 日发布的版本允许把文件到达设为触发条件，再把读取、处理和人工审批连起来。更新也加入了在不同负载下调整推理方式的选项，速度收益会随硬件和任务变化。",
+          "source": "LocalAI｜版本说明",
+          "url": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0"
+        },
+        {
+          "title": "Claude 测试在文件保存前执行组织上传规则",
+          "summary": "Anthropic 12 月 4 日更新称，适用组织可通过推理钩子的测试版，让自己的审核服务在 Claude 保存文件前决定是否允许受管上传。它不是面向所有个人账户的上传限制。",
+          "source": "Anthropic｜更新日志",
+          "url": "https://claude.com/changelog/inference-hooks-check-uploaded-files"
         }
       ]
     },
     {
-      "title": "开发工具与应用",
+      "title": "创作与应用",
       "items": [
         {
-          "title": "Gemini 4 的部分 API 缓存可在加密存储中保留至多 12 小时",
-          "summary": "Google 12 月 4 日更新日志称，Gemini 4 可把从内存中移出的隐式缓存前缀写入加密 SSD，以提高重复请求命中率，不另收存储费。获准使用零数据保留的项目仍采用内存缓存。",
-          "source": "Google｜Gemini API 更新日志",
-          "url": "https://aistudio.google.com/docs/changelog#12-04-2026"
+          "title": "香港 ifva 今日起免费展映获奖短片，《牡丹记》在列",
+          "summary": "香港艺术中心与 MovieBloc 的线上展映开放日期为 12 月 7 日至 20 日，精选六部作品。AI 创作组获奖短片《牡丹记》时长 7 分 57 秒，普通话对白，配简体中文及英文字幕；这次是展映，不是新一轮评奖。",
+          "source": "香港艺术中心｜官方节目单",
+          "url": "https://www.hkac.org.hk/sc/calendar_detail/?u=30ifvaawardsonline"
         },
         {
-          "title": "Claude Code 支持把运行中的技能转到后台",
-          "summary": "Anthropic 当地 12 月 4 日发布的 2.1.337 允许在桌面端、云端和 Remote Control 会话中让技能在后台继续运行；第三方服务商不在这一功能范围，技能作者也可关闭后台选项。",
-          "source": "Anthropic｜Claude Code 版本说明",
-          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+          "title": "咪咕音乐发布面向国风配乐的咕得音乐模型",
+          "summary": "咪咕音乐 12 月 5 日在成都演示 MGC Music，用西北山歌、唢呐和思乡等要求生成配乐。能否从 App 直接写歌、能否通过 API 调用仍待正式开放，不能把会上演示当作可用范围。",
+          "source": "川观新闻｜现场报道",
+          "url": "https://cbgc.scol.com.cn/news/8201017"
         },
         {
-          "title": "Codex CLI 0.174.0 把本地和云端任务放进同一终端界面",
-          "summary": "12 月 4 日的正式版允许直接从终端新建或恢复云端会话，并在任务列表中同时浏览本地和已连接的云端任务。新版也能用状态面板查看当前用量、限额和会话权限；这不是额度调整。",
-          "source": "OpenAI｜Codex CLI 版本说明",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0"
-        },
-        {
-          "title": "ChatGPT Pro 的下一条消息建议结束测试",
-          "summary": "OpenAI 12 月 4 日确认，符合条件的个人 Pro 用户可在对话后看到可编辑的下一条消息建议。Codex 本地及 SSH 会话已支持，Codex 云端和 ChatGPT Work 仍在逐步扩展；生成建议本身不扣用量，发送消息照常计入。",
-          "source": "OpenAI｜ChatGPT 更新日志",
-          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
-        },
-        {
-          "title": "Pipecat 1.18.0 增加两项实时语音集成",
-          "summary": "12 月 5 日发布的版本接入 Deepgram 托管语言模型及 Plivo 的 Koyal 文字转语音服务。Koyal 的实时接口可返回逐词时间戳，便于应用把字幕或画面动作对到合成语音。",
-          "source": "Pipecat｜版本说明",
-          "url": "https://github.com/pipecat-ai/pipecat/releases/tag/v1.18.0"
+          "title": "LTX Shot Edit 尝试把静帧修改延续到整段镜头",
+          "summary": "LTX 12 月 4 日的 API 日志介绍，给已有视频中的一帧或多帧做修改，再带着时间点提交，工具会尝试把同一处变化延续到镜头中。它并不保证其余画面逐帧不变。",
+          "source": "LTX｜API 更新日志",
+          "url": "https://docs.ltx.io/changelog/"
         }
       ]
     },
     {
-      "title": "治理与基础设施",
+      "title": "治理与研究",
       "items": [
         {
-          "title": "Ditchley 基金会公布《邓弗里斯庄园人工智能原则》",
-          "summary": "基金会 12 月 4 日发布的原则强调人的责任、审慎部署前沿系统，以及让更多人分享技术收益。它源于 9 月举行的会议，是一套自愿原则，并非英国新法规。",
-          "source": "Ditchley 基金会｜发布公告",
-          "url": "https://www.ditchley.com/news/ditchley-launches-the-dumfries-house-principles-on-ai"
+          "title": "卡塔尔发布人道援助领域 AI 伦理章程",
+          "summary": "卡塔尔 12 月 5 日当地时间在多哈论坛发布章程，提出人道援助中使用 AI 的最低伦理标准，涉及高风险决策的人为复核及受助者数据的保护。这是具体应用领域的框架，并非覆盖所有 AI 的新法。",
+          "source": "卡塔尔外交部｜发布公告",
+          "url": "https://mofa.gov.qa/en/qatar/latest-articles/latest-news/details/2026/12/05/doha-forum-2026--minister-of-state-for-international-cooperation-launches-ethical-charter-on-the-use-of-ai-in-humanitarian-action"
         },
         {
-          "title": "台积电在亚利桑那州为第五座先进晶圆厂动工",
-          "summary": "台积电 12 月 4 日美国当地时间举行第五座先进晶圆厂的动工仪式，并公布扩展后的南园区规划。公司把 AI 和高性能计算列为长期需求驱动因素；本次是建设节点，不代表新增产能已经投产。",
-          "source": "台积电｜新闻稿",
-          "url": "https://pr.tsmc.com/english/news/3358"
+          "title": "DeepMind 开放用 Lean 表达数学与计算机科学论文的资料库",
+          "summary": "这组 12 月上旬公开的项目把部分论文陈述和论证写成可供机器检查的 Lean 代码，并共享所用的基础库。团队提醒自动生成内容可能有误；通过检查也不意味着代码完全还原了原论文的定理、条件和证明。",
+          "source": "Google DeepMind｜项目说明",
+          "url": "https://github.com/google-deepmind/formal-papers/blob/main/README.md"
         },
         {
-          "title": "英伟达披露 NIM 在四款开放模型上的吞吐对照",
-          "summary": "英伟达 12 月 4 日公布自测结果：在所用流量、GPU 与延时条件下，调优后的 NIM 每卡输出吞吐最高达到同模型默认引擎的两倍。这个上限来自特定配置，不等于所有模型或部署都能翻倍。",
-          "source": "英伟达｜技术博客",
-          "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models"
+          "title": "YouTube 开始把完全由 AI 生成的曲目排除在订阅分成之外",
+          "summary": "YouTube 12 月 4 日宣布分批更新音乐订阅分成，同时为参与的歌手推出嗓音相似检测。发现模仿内容时，歌手可选择提出移除请求或保留。分成变化不等于所有视频广告收入规则都改变。",
+          "source": "YouTube｜官方公告",
+          "url": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"
         }
       ]
     }
