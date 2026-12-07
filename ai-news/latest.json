@@ -1,105 +1,105 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "MiniMax Code 用 Bunny 把多个并行任务放到同一个对话里管理；卡塔尔为人道援助中的 AI 使用提出最低伦理标准。创作方面，香港 ifva 今天开始免费展映获奖短片，包括不到八分钟的 AI 作品《牡丹记》。",
-  "note": "来源说明：以北京时间 12 月 7 日晨间为截点，主要收录 12 月 6 日及跨时区公开的消息，另补录少数前几天未收录的项目，保留其原日期。来源为原始访谈、产品页面、项目文档、机构公告和现场报道。Antigravity 团队宣布的是其产品内的 Gemini 配额调整，不是 Codex 重置；本期未核实到新的 Codex 全局重置公告。",
+  "intro": "今天两项更新和视频制作直接相关：Vidu 开放实时数字人和视频编辑模型的权重，Cohere 的转录模型可以输出逐词时间戳。另一边，Meta 把 Muse 推向欧盟，日本则提出先梳理 AI 智能体造成损失时由谁负责。",
+  "note": "来源说明：以北京时间 12 月 8 日晨间为截点，主要收录 12 月 7 日公开的消息，另补录少数较早且未收录的创作工具更新。来源包括本人社交原帖、演讲全文、主办方现场报道、产品文档、开发者仓库与政府文件。仅标日期的来源不推定具体发布时间。本期未核实到新的 Codex 全局额度重置公告。",
   "sections": [
+    {
+      "title": "模型与产品",
+      "items": [
+        {
+          "title": "Vidu S3 开放数字人与实时视频编辑模型权重",
+          "summary": "技术报告 12 月 3 日公开，团队 12 月 7 日开放数字人和视频编辑两类模型的推理代码与权重。它们可根据文字或参考图修改视频流。仓库的实时 1080p 示例配置需要多块显卡，不等于普通电脑用单卡就能跑。",
+          "source": "生数科技｜项目仓库",
+          "url": "https://github.com/shengshu-ai/Vidu-S3"
+        },
+        {
+          "title": "Cohere 开放两款语音转录模型权重",
+          "summary": "12 月 7 日发布的 Transcribe 2 和 Nano 都支持普通话在内的 14 种语言、自动识别语言和逐词时间戳。转录时可以选择保留口头停顿词和重复，或输出较干净的文本，两款模型权重均采用 Apache 2.0 许可。",
+          "source": "Cohere｜发布说明",
+          "url": "https://docs.cohere.com/v2/changelog/transcribe-2"
+        },
+        {
+          "title": "Meta 将个人智能体 Muse 推向欧盟",
+          "summary": "Meta 12 月 7 日宣布向欧盟成年用户开放 Muse，可在手机、网页或 WhatsApp 使用。用户选择连接哪些应用；Meta 表示，发邮件和购买等重要操作仍需用户批准。",
+          "source": "Meta｜欧盟上线公告",
+          "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/amp/"
+        }
+      ]
+    },
     {
       "title": "AI 人物发言",
       "items": [
         {
-          "title": "Sam Altman：AI 能力越快变化，长期预测越难做",
-          "summary": "a16z 12 月 6 日发布访谈。Altman 谈到近期模型在数学方面的表现如何改变他对能力上限的看法，并主张讨论约束未来更强系统的方式。这是他的判断，访谈并未公布新模型或发布日程。",
-          "source": "a16z｜原始访谈",
-          "url": "https://www.youtube.com/watch?v=oXqDllZfe5g"
+          "title": "Dario Amodei：只有各方参与且能核验的暂停，才值得支持",
+          "summary": "Anthropic 首席执行官北京时间 12 月 7 日 11:31 在 X 发帖。他表示，若前沿 AI 研发能在包括中国在内的全球范围内实现可核验的暂停，他会支持；他认为长期协议难以维持，各方放慢脚步更现实。这是个人主张，不是政策或停训公告。",
+          "source": "Dario Amodei｜X 原帖，路透交叉核对",
+          "url": "https://x.com/DarioAmodei/status/2129780817027379486"
         },
         {
-          "title": "英国商业大臣谈前沿模型的独立测试",
-          "summary": "英国商业大臣乔纳森·雷诺兹 12 月 6 日接受 BBC 采访时表示，他担心英国单方面要求前沿模型在发布前接受独立测试，可能反而失去使用这些模型的机会。他主张同伙伴合作、保留人的控制权。这不是已通过的法律。",
-          "source": "BBC｜原始采访报道",
-          "url": "https://www.bbc.co.uk/news/articles/cwm2j1j8j2g1o"
+          "title": "闫俊杰：视频生成将走向实时交互",
+          "summary": "MiniMax 12 月 7 日刊出演讲全文。闫俊杰在 12 月 6 日上海伙伴日把视频模型描述为智能的视觉表达层，并判断未来生成可以实时响应人的输入。这是他对方向的判断，不是新产品发布。",
+          "source": "MiniMax｜演讲全文",
+          "url": "https://www.minimax.io/news/dare-to-dream"
         },
         {
-          "title": "Antigravity 负责人称周活跃用户达 500 万，并宣布重置站内 Gemini 配额",
-          "summary": "Varun Mohan 在北京时间 12 月 6 日 06:05 发帖宣布这一数字及重置。周活跃是团队自报，未公开统计口径；这次调整指向 Antigravity 中的 Gemini，不代表 Gemini 全部产品或 Codex 的额度也重置。",
-          "source": "Varun Mohan｜X 原帖",
-          "url": "https://x.com/_mohansolo/status/2129336314948681895"
+          "title": "王子卓：大模型听懂业务问题，专业软件负责求解",
+          "summary": "杉数科技联合创始人 12 月 7 日在 T-EDGE 会上举出一种分工：业务人员用自然语言描述需求，大模型提炼问题，涉及物理规律或业务约束的计算仍交给优化求解器。主办方报道未给出性能数据。",
+          "source": "钛媒体 T-EDGE｜主办方现场报道",
+          "url": "https://www.tmtpost.com/nictation/8231294.html"
+        },
+        {
+          "title": "高阳：机器人的难点是换个场景还能做事",
+          "summary": "千寻智能联合创始人高阳在 12 月 7 日 T-EDGE 现场谈到，过去机器人学到的技能往往难以迁移到不同任务或场景。这是他对应用瓶颈的判断，不代表新系统已经解决了这个问题。",
+          "source": "钛媒体 T-EDGE｜主办方现场报道",
+          "url": "https://www.tmtpost.com/nictation/8231299.html"
         }
       ]
     },
     {
-      "title": "产品与开发工具",
+      "title": "创作工具",
       "items": [
         {
-          "title": "MiniMax Code 加入多任务管家 Bunny",
-          "summary": "MiniMax Code 团队成员 12 月 6 日发帖介绍 Bunny。产品页面写明，它能在多项任务并行时集中分派任务、查看进度和检查结果。公开介绍未说明 Bunny 使用的模型或适用套餐。",
-          "source": "MiniMax Code｜产品说明",
-          "url": "https://code.minimax.io/about"
+          "title": "ElevenLabs 给已有音轨加上设备与空间效果",
+          "summary": "12 月 7 日宣布的 Audio Effects 可模拟设备滤镜、环境底噪、房间声学和远近变化。Flows 可处理上传的音轨，不只处理新生成的语音。API 还支持左右声像。",
+          "source": "ElevenLabs｜官方公告",
+          "url": "https://elevenlabs.io/blog/introducing-audio-effects"
         },
         {
-          "title": "Datasette 作者示范用对话分析 SQLite 数据",
-          "summary": "Simon Willison 在北京时间 12 月 6 日发布教程，演示如何用 Datasette Agent 查询表格、绘图并为图表添加注释。这一期是现有功能的操作示范，不是新版发布。",
-          "source": "Simon Willison｜原始演示",
-          "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/"
+          "title": "InvokeAI 7 正式版可把工作状态打包带走",
+          "summary": "GitHub 发布页显示 12 月 6 日。正式版可把画布、工作流、生成设置和产出整理在项目中，并导出为 .invk 文件。旧库升级后 v6 无法读取；团队建议想先体验的人使用独立目录。",
+          "source": "InvokeAI｜正式版说明",
+          "url": "https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.0"
         },
         {
-          "title": "LocalAI 5.2.0 支持让新文件触发多步工作流",
-          "summary": "12 月 5 日发布的版本允许把文件到达设为触发条件，再把读取、处理和人工审批连起来。更新也加入了在不同负载下调整推理方式的选项，速度收益会随硬件和任务变化。",
-          "source": "LocalAI｜版本说明",
-          "url": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0"
-        },
-        {
-          "title": "Claude 测试在文件保存前执行组织上传规则",
-          "summary": "Anthropic 12 月 4 日更新称，适用组织可通过推理钩子的测试版，让自己的审核服务在 Claude 保存文件前决定是否允许受管上传。它不是面向所有个人账户的上传限制。",
-          "source": "Anthropic｜更新日志",
-          "url": "https://claude.com/changelog/inference-hooks-check-uploaded-files"
+          "title": "即梦画布增加 3D 导演台，可先排站位再生成",
+          "summary": "即梦官方 12 月 6 日介绍了画布入口。创作者可先在 3D 空间中安排角色、道具、姿势和机位，再用它们做分镜或生成参考。此次变化是进入画布，不是即梦第一次提供 3D 预演。",
+          "source": "即梦 AI｜官方微博",
+          "url": "https://www.sina.cn/news/detail/5373157340872823.html"
         }
       ]
     },
     {
-      "title": "创作与应用",
+      "title": "治理与产业",
       "items": [
         {
-          "title": "香港 ifva 今日起免费展映获奖短片，《牡丹记》在列",
-          "summary": "香港艺术中心与 MovieBloc 的线上展映开放日期为 12 月 7 日至 20 日，精选六部作品。AI 创作组获奖短片《牡丹记》时长 7 分 57 秒，普通话对白，配简体中文及英文字幕；这次是展映，不是新一轮评奖。",
-          "source": "香港艺术中心｜官方节目单",
-          "url": "https://www.hkac.org.hk/sc/calendar_detail/?u=30ifvaawardsonline"
+          "title": "日本设下研究 AI 智能体事故责任的时间表",
+          "summary": "日本数字厅 12 月 7 日公布的阶段性文件提出，在 2027 年 6 月前梳理智能体造成事故或损失时的法定责任问题，必要时采取立法措施。目前公布的是工作计划，不是新法。",
+          "source": "日本数字厅｜阶段性决定文件",
+          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/03da50b9-b871-4a47-bfd3-0ac2fc9b21a3/1ad561b4/20261207_meeting_ai-digital_decision-doc_01.pdf"
         },
         {
-          "title": "咪咕音乐发布面向国风配乐的咕得音乐模型",
-          "summary": "咪咕音乐 12 月 5 日在成都演示 MGC Music，用西北山歌、唢呐和思乡等要求生成配乐。能否从 App 直接写歌、能否通过 API 调用仍待正式开放，不能把会上演示当作可用范围。",
-          "source": "川观新闻｜现场报道",
-          "url": "https://cbgc.scol.com.cn/news/8201017"
+          "title": "WPP Media 预计 2027 年生成式搜索广告收入达 229 亿美元",
+          "summary": "WPP Media 12 月 7 日发布年末预测，把全球生成式搜索广告收入估在 2026 年 98 亿美元、2027 年 229 亿美元。两项都是机构估算或预测，不是已经结算的收入，也不等于全部搜索广告。",
+          "source": "WPP Media｜年末预测",
+          "url": "https://www.wppmedia.com/fr/news/report-this-year-next-year-end-of-year-2026"
         },
         {
-          "title": "LTX Shot Edit 尝试把静帧修改延续到整段镜头",
-          "summary": "LTX 12 月 4 日的 API 日志介绍，给已有视频中的一帧或多帧做修改，再带着时间点提交，工具会尝试把同一处变化延续到镜头中。它并不保证其余画面逐帧不变。",
-          "source": "LTX｜API 更新日志",
-          "url": "https://docs.ltx.io/changelog/"
-        }
-      ]
-    },
-    {
-      "title": "治理与研究",
-      "items": [
-        {
-          "title": "卡塔尔发布人道援助领域 AI 伦理章程",
-          "summary": "卡塔尔 12 月 5 日当地时间在多哈论坛发布章程，提出人道援助中使用 AI 的最低伦理标准，涉及高风险决策的人为复核及受助者数据的保护。这是具体应用领域的框架，并非覆盖所有 AI 的新法。",
-          "source": "卡塔尔外交部｜发布公告",
-          "url": "https://mofa.gov.qa/en/qatar/latest-articles/latest-news/details/2026/12/05/doha-forum-2026--minister-of-state-for-international-cooperation-launches-ethical-charter-on-the-use-of-ai-in-humanitarian-action"
-        },
-        {
-          "title": "DeepMind 开放用 Lean 表达数学与计算机科学论文的资料库",
-          "summary": "这组 12 月上旬公开的项目把部分论文陈述和论证写成可供机器检查的 Lean 代码，并共享所用的基础库。团队提醒自动生成内容可能有误；通过检查也不意味着代码完全还原了原论文的定理、条件和证明。",
-          "source": "Google DeepMind｜项目说明",
-          "url": "https://github.com/google-deepmind/formal-papers/blob/main/README.md"
-        },
-        {
-          "title": "YouTube 开始把完全由 AI 生成的曲目排除在订阅分成之外",
-          "summary": "YouTube 12 月 4 日宣布分批更新音乐订阅分成，同时为参与的歌手推出嗓音相似检测。发现模仿内容时，歌手可选择提出移除请求或保留。分成变化不等于所有视频广告收入规则都改变。",
-          "source": "YouTube｜官方公告",
-          "url": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"
+          "title": "训练数据筛选公司 DatologyAI 宣布融资 1 亿美元",
+          "summary": "DatologyAI 12 月 7 日宣布完成 B 轮融资，由 Bain Capital Ventures 和 NEA 共同领投。公司把资金投向训练数据筛选研发和客户部署；10 亿美元是该轮融资估值，不是营收。",
+          "source": "DatologyAI｜公司公告",
+          "url": "https://www.prnewswire.com/news-releases/datologyai-raises-100m-series-b-at-a-1b-valuation-to-help-every-business-build-and-own-intelligence-powered-by-its-own-data-302958381.html"
         }
       ]
     }
