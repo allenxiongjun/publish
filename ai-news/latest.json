@@ -1,30 +1,24 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "今天两项更新和视频制作直接相关：Vidu 开放实时数字人和视频编辑模型的权重，Cohere 的转录模型可以输出逐词时间戳。另一边，Meta 把 Muse 推向欧盟，日本则提出先梳理 AI 智能体造成损失时由谁负责。",
-  "note": "来源说明：以北京时间 12 月 8 日晨间为截点，主要收录 12 月 7 日公开的消息，另补录少数较早且未收录的创作工具更新。来源包括本人社交原帖、演讲全文、主办方现场报道、产品文档、开发者仓库与政府文件。仅标日期的来源不推定具体发布时间。本期未核实到新的 Codex 全局额度重置公告。",
+  "intro": "瑞安航空的视频团队把临时配音提到分镜之前，用语速和停顿决定镜头怎么拍；导演韦正则提醒，视效更容易做以后，表演和人物反而更能拉开差距。监管方面，英国就聊天机器人监管范围征求意见，欧盟首次把云计算服务纳入《数字市场法》守门人名录。",
+  "note": "来源说明：以北京时间 12 月 9 日晨间为截点，主要收录 12 月 8 日公开的动态，补录一项 12 月 7 日发表的研究。来源包括政府通报与征询文件、作者署名文章、活动主办方现场报道、产品公告和企业案例。来源只标日期的，不推定具体时间。截稿前未核实到新的 Codex 全局额度重置公告。",
   "sections": [
     {
-      "title": "模型与产品",
+      "title": "创作与智能体工具",
       "items": [
         {
-          "title": "Vidu S3 开放数字人与实时视频编辑模型权重",
-          "summary": "技术报告 12 月 3 日公开，团队 12 月 7 日开放数字人和视频编辑两类模型的推理代码与权重。它们可根据文字或参考图修改视频流。仓库的实时 1080p 示例配置需要多块显卡，不等于普通电脑用单卡就能跑。",
-          "source": "生数科技｜项目仓库",
-          "url": "https://github.com/shengshu-ai/Vidu-S3"
+          "title": "ElevenAgents 增加跨会话记忆和自动流程",
+          "summary": "ElevenLabs 12 月 8 日宣布，客服智能体可以把客户偏好等信息整理成跨会话记录，也可在对话前后触发预设流程，例如安排跟进。这是产品功能更新，不是新的语音模型。",
+          "source": "ElevenLabs｜产品公告",
+          "url": "https://elevenlabs.io/blog/memory-and-routines"
         },
         {
-          "title": "Cohere 开放两款语音转录模型权重",
-          "summary": "12 月 7 日发布的 Transcribe 2 和 Nano 都支持普通话在内的 14 种语言、自动识别语言和逐词时间戳。转录时可以选择保留口头停顿词和重复，或输出较干净的文本，两款模型权重均采用 Apache 2.0 许可。",
-          "source": "Cohere｜发布说明",
-          "url": "https://docs.cohere.com/v2/changelog/transcribe-2"
-        },
-        {
-          "title": "Meta 将个人智能体 Muse 推向欧盟",
-          "summary": "Meta 12 月 7 日宣布向欧盟成年用户开放 Muse，可在手机、网页或 WhatsApp 使用。用户选择连接哪些应用；Meta 表示，发邮件和购买等重要操作仍需用户批准。",
-          "source": "Meta｜欧盟上线公告",
-          "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/amp/"
+          "title": "Dramagic 把角色素材、分镜和生成镜头放进同一项目",
+          "summary": "KreatorFlow 12 月 8 日开放该短剧工具。创作者可以从剧本整理角色、场景和道具，再把参考素材用于各个镜头。视频仍由平台接入的模型生成；共享素材不等于每个镜头都能保持一致。",
+          "source": "KreatorFlow｜发布公告",
+          "url": "https://kreatorflow.ai/news/dramagic-ai-short-drama-maker-launch"
         }
       ]
     },
@@ -32,51 +26,22 @@
       "title": "AI 人物发言",
       "items": [
         {
-          "title": "Dario Amodei：只有各方参与且能核验的暂停，才值得支持",
-          "summary": "Anthropic 首席执行官北京时间 12 月 7 日 11:31 在 X 发帖。他表示，若前沿 AI 研发能在包括中国在内的全球范围内实现可核验的暂停，他会支持；他认为长期协议难以维持，各方放慢脚步更现实。这是个人主张，不是政策或停训公告。",
-          "source": "Dario Amodei｜X 原帖，路透交叉核对",
-          "url": "https://x.com/DarioAmodei/status/2129780817027379486"
-        },
-        {
-          "title": "闫俊杰：视频生成将走向实时交互",
-          "summary": "MiniMax 12 月 7 日刊出演讲全文。闫俊杰在 12 月 6 日上海伙伴日把视频模型描述为智能的视觉表达层，并判断未来生成可以实时响应人的输入。这是他对方向的判断，不是新产品发布。",
-          "source": "MiniMax｜演讲全文",
-          "url": "https://www.minimax.io/news/dare-to-dream"
-        },
-        {
-          "title": "王子卓：大模型听懂业务问题，专业软件负责求解",
-          "summary": "杉数科技联合创始人 12 月 7 日在 T-EDGE 会上举出一种分工：业务人员用自然语言描述需求，大模型提炼问题，涉及物理规律或业务约束的计算仍交给优化求解器。主办方报道未给出性能数据。",
+          "title": "韦正谈 AI 影视：视效更容易做，人物和表演反而更难得",
+          "summary": "12 月 8 日 T-EDGE 北京专场，导演韦正说，当视效制作门槛降低，观众的期待也会提高；能让一部作品脱颖而出的，仍是表演、人物和故事。这是他的创作判断，不是行业统计。",
           "source": "钛媒体 T-EDGE｜主办方现场报道",
-          "url": "https://www.tmtpost.com/nictation/8231294.html"
+          "url": "https://www.tmtpost.com/nictation/8233331.html"
         },
         {
-          "title": "高阳：机器人的难点是换个场景还能做事",
-          "summary": "千寻智能联合创始人高阳在 12 月 7 日 T-EDGE 现场谈到，过去机器人学到的技能往往难以迁移到不同任务或场景。这是他对应用瓶颈的判断，不代表新系统已经解决了这个问题。",
-          "source": "钛媒体 T-EDGE｜主办方现场报道",
-          "url": "https://www.tmtpost.com/nictation/8231299.html"
-        }
-      ]
-    },
-    {
-      "title": "创作工具",
-      "items": [
-        {
-          "title": "ElevenLabs 给已有音轨加上设备与空间效果",
-          "summary": "12 月 7 日宣布的 Audio Effects 可模拟设备滤镜、环境底噪、房间声学和远近变化。Flows 可处理上传的音轨，不只处理新生成的语音。API 还支持左右声像。",
-          "source": "ElevenLabs｜官方公告",
-          "url": "https://elevenlabs.io/blog/introducing-audio-effects"
+          "title": "微软总裁 Brad Smith 呼吁加强前沿模型发布前评估",
+          "summary": "Smith 在 12 月 8 日的署名文章中建议，为最高风险的 AI 能力设立法律限制，并由政府参与先进前沿模型的发布前评估。他呼吁美国国会在 2027 年上半年推进两党立法。这是微软的政策主张，并非已生效的规则。",
+          "source": "微软｜Brad Smith 署名原文",
+          "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
         },
         {
-          "title": "InvokeAI 7 正式版可把工作状态打包带走",
-          "summary": "GitHub 发布页显示 12 月 6 日。正式版可把画布、工作流、生成设置和产出整理在项目中，并导出为 .invk 文件。旧库升级后 v6 无法读取；团队建议想先体验的人使用独立目录。",
-          "source": "InvokeAI｜正式版说明",
-          "url": "https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.0"
-        },
-        {
-          "title": "即梦画布增加 3D 导演台，可先排站位再生成",
-          "summary": "即梦官方 12 月 6 日介绍了画布入口。创作者可先在 3D 空间中安排角色、道具、姿势和机位，再用它们做分镜或生成参考。此次变化是进入画布，不是即梦第一次提供 3D 预演。",
-          "source": "即梦 AI｜官方微博",
-          "url": "https://www.sina.cn/news/detail/5373157340872823.html"
+          "title": "英国首相与 Sam Altman 讨论国际 AI 安全规则",
+          "summary": "英国首相府 12 月 8 日通报，首相安迪·伯纳姆前一天与 OpenAI 首席执行官 Sam Altman 通话，讨论国际间就 AI 安全边界达成共识的必要性。通报没有宣布已经达成新的协议。",
+          "source": "英国首相府｜通话纪要",
+          "url": "https://www.gov.uk/government/news/pm-call-with-openai-ceo-sam-altman-8-december-2026"
         }
       ]
     },
@@ -84,22 +49,57 @@
       "title": "治理与产业",
       "items": [
         {
-          "title": "日本设下研究 AI 智能体事故责任的时间表",
-          "summary": "日本数字厅 12 月 7 日公布的阶段性文件提出，在 2027 年 6 月前梳理智能体造成事故或损失时的法定责任问题，必要时采取立法措施。目前公布的是工作计划，不是新法。",
-          "source": "日本数字厅｜阶段性决定文件",
-          "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/03da50b9-b871-4a47-bfd3-0ac2fc9b21a3/1ad561b4/20261207_meeting_ai-digital_decision-doc_01.pdf"
+          "title": "欧盟首次认定云计算服务守门人，AWS 和 Azure 被纳入",
+          "summary": "欧委会 12 月 8 日宣布，亚马逊和微软须在六个月内使相应云服务满足《数字市场法》的相关义务。此次认定针对 AWS 和 Azure，不针对两家公司的个别 AI 模型。",
+          "source": "欧盟委员会｜决定公告",
+          "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en?prefLang=pt"
         },
         {
-          "title": "WPP Media 预计 2027 年生成式搜索广告收入达 229 亿美元",
-          "summary": "WPP Media 12 月 7 日发布年末预测，把全球生成式搜索广告收入估在 2026 年 98 亿美元、2027 年 229 亿美元。两项都是机构估算或预测，不是已经结算的收入，也不等于全部搜索广告。",
-          "source": "WPP Media｜年末预测",
-          "url": "https://www.wppmedia.com/fr/news/report-this-year-next-year-end-of-year-2026"
+          "title": "英国就扩大 AI 聊天机器人的非法内容监管范围征求意见",
+          "summary": "英国政府 12 月 8 日发布咨询文件，讨论哪些尚未受相关义务约束的聊天机器人应被纳入，以及规则如何适用于嵌在其他产品里的 AI 功能。此次公布的是拟议范围和征询，不是新义务已全面生效。",
+          "source": "英国政府｜公开征询文件",
+          "url": "https://www.gov.uk/government/consultations/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties"
         },
         {
-          "title": "训练数据筛选公司 DatologyAI 宣布融资 1 亿美元",
-          "summary": "DatologyAI 12 月 7 日宣布完成 B 轮融资，由 Bain Capital Ventures 和 NEA 共同领投。公司把资金投向训练数据筛选研发和客户部署；10 亿美元是该轮融资估值，不是营收。",
-          "source": "DatologyAI｜公司公告",
-          "url": "https://www.prnewswire.com/news-releases/datologyai-raises-100m-series-b-at-a-1b-valuation-to-help-every-business-build-and-own-intelligence-powered-by-its-own-data-302958381.html"
+          "title": "英国公布 AI 硬件计划的半年投资进展",
+          "summary": "英国政府 12 月 8 日公布，先进计算硬件相关投资在过去六个月已落实逾 3 亿英镑，覆盖本土芯片公司、研发和人才培养。这是总规模 11 亿英镑的公私投资计划的一部分，不是同日新增 3 亿英镑拨款。",
+          "source": "英国政府｜硬件计划进展",
+          "url": "https://www.gov.uk/government/news/over-300-million-of-investment-delivered-in-six-months-to-reindustrialise-britain-through-advanced-computing-hardware"
+        }
+      ]
+    },
+    {
+      "title": "应用与研究",
+      "items": [
+        {
+          "title": "瑞安航空先做临时配音，再决定镜头怎么拍",
+          "summary": "在 ElevenLabs 12 月 8 日发布的案例中，瑞安航空视频负责人 Richard Walsh 说，团队先把脚本做成配音、加上音乐，借此定下镜头时长和节奏，再规划拍摄或动画。他提到的约十分钟是初版配音用时，不是广告的全流程工时。",
+          "source": "ElevenLabs｜客户访谈",
+          "url": "https://elevenlabs.io/blog/ryanair"
+        },
+        {
+          "title": "印度 TCS 将验证 Mistral 模型在汽车碰撞仿真中的表现",
+          "summary": "TCS 12 月 8 日宣布，将围绕 Mistral 已有的 Crash Dynamics 模型搭建工程演示方案，在典型场景中做对照验证。不是新模型发布，也不意味着汽车厂商可以跳过实车碰撞测试。",
+          "source": "TCS｜合作公告",
+          "url": "https://www.tcs.com/who-we-are/newsroom/press-release/tcs-selected-first-systems-integrator-bring-mistrals-crash-dynamics-model-global-auto-makers"
+        },
+        {
+          "title": "谷歌云公开 Gemini 4 的客户案例，互动叙事用上 Hydrogen",
+          "summary": "谷歌云 12 月 8 日介绍 Hydrogen 和 Neon 的实际用法。Latitude 表示正把 Hydrogen 用作 Voyage 的叙事模型，让故事随玩家选择继续发展。这是对既有模型的应用披露，不是新模型发布。",
+          "source": "Google Cloud｜客户案例",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-hydrogen-and-gemini-4-neon-on-google-cloud"
+        },
+        {
+          "title": "Millennium 扩大 ChatGPT 和 Codex 的企业使用范围",
+          "summary": "OpenAI 12 月 8 日宣布与投资管理机构 Millennium 达成多年合作协议，扩大员工使用 ChatGPT、Codex 和应用工程支持的范围。公告列举了研究分析和运营等场景，未披露投资业绩变化。",
+          "source": "OpenAI｜合作公告",
+          "url": "https://openai.com/index/millennium-expands-openai-access/"
+        },
+        {
+          "title": "Anthropic 随机试验：研究项目启动更多，半年内论文没有增加",
+          "summary": "12 月 7 日发表的研究给一组定量社会科学研究人员提供两个月 Claude Code 使用资格。与对照组相比，他们发起的实证项目多 14%，但六个月内提交或公开的论文没有更多。这个结果仅反映该样本和观察期。",
+          "source": "Anthropic｜研究原文",
+          "url": "https://www.anthropic.com/research/social-science-rct"
         }
       ]
     }
