@@ -1,24 +1,54 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "瑞安航空的视频团队把临时配音提到分镜之前，用语速和停顿决定镜头怎么拍；导演韦正则提醒，视效更容易做以后，表演和人物反而更能拉开差距。监管方面，英国就聊天机器人监管范围征求意见，欧盟首次把云计算服务纳入《数字市场法》守门人名录。",
-  "note": "来源说明：以北京时间 12 月 9 日晨间为截点，主要收录 12 月 8 日公开的动态，补录一项 12 月 7 日发表的研究。来源包括政府通报与征询文件、作者署名文章、活动主办方现场报道、产品公告和企业案例。来源只标日期的，不推定具体时间。截稿前未核实到新的 Codex 全局额度重置公告。",
+  "intro": "今晨两条创作工具消息都指向同一件事：怎样只改该改的地方。Nano Banana 3 已能把平面图拆成图层，Adobe 正为 ChatGPT 接入桌面原生工程做准备。即梦的梁凇瑀则从视频制作说明，局部修改和可控生成仍是创作者的成本痛点。",
+  "note": "来源说明：以北京时间 12 月 10 日晨间为截点，主要收录 12 月 9 日公开或进入本期核对的动态，补收 12 月 8 日发布、上一期未收录的几项研究和产品更新。来源包括官方公告、项目仓库、监管征询、会议原始对谈和研究机构报道。原文未标时分的，不推定发布时间；截稿前未核实到新的 Codex 全局额度重置公告。",
   "sections": [
     {
-      "title": "创作与智能体工具",
+      "title": "模型与创作工具",
       "items": [
         {
-          "title": "ElevenAgents 增加跨会话记忆和自动流程",
-          "summary": "ElevenLabs 12 月 8 日宣布，客服智能体可以把客户偏好等信息整理成跨会话记录，也可在对话前后触发预设流程，例如安排跟进。这是产品功能更新，不是新的语音模型。",
-          "source": "ElevenLabs｜产品公告",
-          "url": "https://elevenlabs.io/blog/memory-and-routines"
+          "title": "Nano Banana 3 可以把平面图拆成图层",
+          "summary": "谷歌发布 Nano Banana 3，可把背景、物体和文字分开编辑。API 和 Google Flow 还支持请求可编辑的分层 SVG；不同产品提供的功能不完全相同。",
+          "source": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
         },
         {
-          "title": "Dramagic 把角色素材、分镜和生成镜头放进同一项目",
-          "summary": "KreatorFlow 12 月 8 日开放该短剧工具。创作者可以从剧本整理角色、场景和道具，再把参考素材用于各个镜头。视频仍由平台接入的模型生成；共享素材不等于每个镜头都能保持一致。",
-          "source": "KreatorFlow｜发布公告",
-          "url": "https://kreatorflow.ai/news/dramagic-ai-short-drama-maker-launch"
+          "title": "Adobe 计划让 ChatGPT 接入桌面 Creative Cloud",
+          "summary": "Adobe 12 月 9 日表示，正与 OpenAI 合作，为此前预告的本地 MCP 集成增加 ChatGPT 支持，目标是在桌面软件的原生工程里修改。现有聊天内 Adobe 插件是另一套工具，本次未宣布本地集成已开放。",
+          "source": "Adobe",
+          "url": "https://blog.adobe.com/en/publish/2026/12/09/adobe-openai-advance-creativity-productivity-customer-experience-agentic-ai"
+        },
+        {
+          "title": "Comfy 接入 HappyWan 视频节点",
+          "summary": "Comfy 新增 HappyWan 合作节点，用于生成、编辑和续写视频。这是给现有模型增加工作流入口，不是发布新模型，也不意味着能下载权重在本机推理。",
+          "source": "Comfy",
+          "url": "https://comfy.org/happywan"
+        },
+        {
+          "title": "天工 SkyAudio-V1 尝试只改录音里指定的声音",
+          "summary": "天工团队推出音频理解、生成和编辑模型，并公开 EditBench，用来评估改动是否符合指令、周围声音是否保留。项目提供托管 API，不是开放模型权重。",
+          "source": "SkyworkAI GitHub",
+          "url": "https://github.com/SkyworkAI/SkyAudio-V1"
+        },
+        {
+          "title": "Meta 更新面向编程和智能体的 Muse Ember 1.1",
+          "summary": "Muse Ember 1.1 已进入 Muse Code 和 Meta Model API。Meta 公布的常规定价为每百万输入和输出令牌 0.07 和 0.35 美元，较 1.0 低 30%；这是 API 定价，不等同于所有任务都省 30%。",
+          "source": "Meta AI Research",
+          "url": "https://research.meta.ai/blog/muse-ember-1-1"
+        },
+        {
+          "title": "Kimi 网页应用可调用手机相机和麦克风",
+          "summary": "Kimi 更新网页端「构建应用」，生成的网页可以请求手机拍照、录音或定位，也可接入 AI、第三方服务和云端存储。改页面时可以直接选中要调的区域。",
+          "source": "Kimi 官方教程",
+          "url": "https://www.kimi.com/academy/kimi-build-new-capabilities"
+        },
+        {
+          "title": "千寻智能公开机器人模型 Spirit v1.8",
+          "summary": "项目公开了模型、推理及微调资源。研究重点是提高机器人示范数据的质量与多样性、调整训练配比；文档中的实机测试结果不代表任意设备都能完成同样的操作。",
+          "source": "千寻智能 GitHub",
+          "url": "https://github.com/Spirit-AI-Tech/spirit-v1.8"
         }
       ]
     },
@@ -26,80 +56,80 @@
       "title": "AI 人物发言",
       "items": [
         {
-          "title": "韦正谈 AI 影视：视效更容易做，人物和表演反而更难得",
-          "summary": "12 月 8 日 T-EDGE 北京专场，导演韦正说，当视效制作门槛降低，观众的期待也会提高；能让一部作品脱颖而出的，仍是表演、人物和故事。这是他的创作判断，不是行业统计。",
-          "source": "钛媒体 T-EDGE｜主办方现场报道",
-          "url": "https://www.tmtpost.com/nictation/8233331.html"
+          "title": "皮查伊宣布 Gemini 企业智能体开始全球分批推出",
+          "summary": "谷歌 CEO 皮查伊介绍了嵌入 Workspace 的 Gemini 智能体。符合条件的企业管理员可选用 Claude Opus 5.5 或 Sonnet 5.5；OpenAI 模型计划随后一周进入预览，并非本次同步上线。",
+          "source": "Sundar Pichai · Google",
+          "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
         },
         {
-          "title": "微软总裁 Brad Smith 呼吁加强前沿模型发布前评估",
-          "summary": "Smith 在 12 月 8 日的署名文章中建议，为最高风险的 AI 能力设立法律限制，并由政府参与先进前沿模型的发布前评估。他呼吁美国国会在 2027 年上半年推进两党立法。这是微软的政策主张，并非已生效的规则。",
-          "source": "微软｜Brad Smith 署名原文",
-          "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
+          "title": "即梦梁凇瑀：AI 视频难在只改想改的地方",
+          "summary": "极客公园 12 月 9 日发布 12 月 5 日的现场对谈。即梦 Web 产品负责人梁凇瑀说，局部修改和可控生成仍是时间与算力成本的来源，时间轴依然能帮助人看懂和预览视频。",
+          "source": "极客公园大会原始对谈",
+          "url": "https://www.geekpark.net/news/375098"
         },
         {
-          "title": "英国首相与 Sam Altman 讨论国际 AI 安全规则",
-          "summary": "英国首相府 12 月 8 日通报，首相安迪·伯纳姆前一天与 OpenAI 首席执行官 Sam Altman 通话，讨论国际间就 AI 安全边界达成共识的必要性。通报没有宣布已经达成新的协议。",
-          "source": "英国首相府｜通话纪要",
-          "url": "https://www.gov.uk/government/news/pm-call-with-openai-ceo-sam-altman-8-december-2026"
+          "title": "Figma 产品经理分享怎样把个人 AI 用法变成团队工具",
+          "summary": "Ezra Mechaber 从追踪 Slack 里尚未做出的决定等日常任务入手，和同事筛出一套 31 项技能的产品经理工具包。团队试用后继续删掉没有价值的功能，而不是把每个试验都留下。",
+          "source": "Figma 原始访谈",
+          "url": "https://www.figma.com/blog/inside-a-figma-pms-ai-toolkit/"
         }
       ]
     },
     {
-      "title": "治理与产业",
+      "title": "治理与企业应用",
       "items": [
         {
-          "title": "欧盟首次认定云计算服务守门人，AWS 和 Azure 被纳入",
-          "summary": "欧委会 12 月 8 日宣布，亚马逊和微软须在六个月内使相应云服务满足《数字市场法》的相关义务。此次认定针对 AWS 和 Azure，不针对两家公司的个别 AI 模型。",
-          "source": "欧盟委员会｜决定公告",
-          "url": "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en?prefLang=pt"
+          "title": "阿布扎比全球市场就 AI 公司治理征询意见",
+          "summary": "金融自由区 ADGM 的注册管理机构发布讨论文件，征求企业注册与治理框架等反馈，截止 2027 年 2 月 3 日。这是辖区内征询，不是阿联酋全国新规。",
+          "source": "ADGM 注册管理机构",
+          "url": "https://raconsultations.adgm.com/consultation/discussion-paper-no-2-2026-regulatory-governance-ai-companies"
         },
         {
-          "title": "英国就扩大 AI 聊天机器人的非法内容监管范围征求意见",
-          "summary": "英国政府 12 月 8 日发布咨询文件，讨论哪些尚未受相关义务约束的聊天机器人应被纳入，以及规则如何适用于嵌在其他产品里的 AI 功能。此次公布的是拟议范围和征询，不是新义务已全面生效。",
-          "source": "英国政府｜公开征询文件",
-          "url": "https://www.gov.uk/government/consultations/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties"
+          "title": "IBM 与 AWS 成立联合团队，推进可审计的企业智能体",
+          "summary": "双方计划帮助企业把智能体接入核心业务，重点包括任务权限、动作审计和既有系统数据接入。公告称 IBM 认证的智能体将进入 AWS Marketplace，未称全部已经上架。",
+          "source": "AWS 联合公告",
+          "url": "https://press.aboutamazon.com/aws/2026/12/ibm-and-aws-launch-new-transformation-group-to-help-enterprises-scale-certified-ai-agents-and-prepare-for-quantum-risks"
         },
         {
-          "title": "英国公布 AI 硬件计划的半年投资进展",
-          "summary": "英国政府 12 月 8 日公布，先进计算硬件相关投资在过去六个月已落实逾 3 亿英镑，覆盖本土芯片公司、研发和人才培养。这是总规模 11 亿英镑的公私投资计划的一部分，不是同日新增 3 亿英镑拨款。",
-          "source": "英国政府｜硬件计划进展",
-          "url": "https://www.gov.uk/government/news/over-300-million-of-investment-delivered-in-six-months-to-reindustrialise-britain-through-advanced-computing-hardware"
+          "title": "Roblox 开始向符合条件的美国玩家开放 AI 游戏搭建工具",
+          "summary": "Build 用分工不同的智能体制作场景、脚本和界面，玩家可继续试玩和修改。此次是美国分批开放，Roblox 计划在 2027 年进一步推向全球。",
+          "source": "Roblox",
+          "url": "https://about.roblox.com/newsroom/2026/12/scaling-build-for-the-us-and-beyond"
         }
       ]
     },
     {
-      "title": "应用与研究",
+      "title": "研究与真实场景",
       "items": [
         {
-          "title": "瑞安航空先做临时配音，再决定镜头怎么拍",
-          "summary": "在 ElevenLabs 12 月 8 日发布的案例中，瑞安航空视频负责人 Richard Walsh 说，团队先把脚本做成配音、加上音乐，借此定下镜头时长和节奏，再规划拍摄或动画。他提到的约十分钟是初版配音用时，不是广告的全流程工时。",
-          "source": "ElevenLabs｜客户访谈",
-          "url": "https://elevenlabs.io/blog/ryanair"
+          "title": "谷歌与世界气象组织试验：本地水文数据改善洪水预报",
+          "summary": "三年试点涉及捷克、尼日利亚、乌拉圭和越南的 279 个测站。加入国家机构的历史流量记录后，跨站点的两项预报指标中位数都提高；研究也指出水库调度和实时数据仍需进一步纳入。",
+          "source": "Google Research",
+          "url": "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/"
         },
         {
-          "title": "印度 TCS 将验证 Mistral 模型在汽车碰撞仿真中的表现",
-          "summary": "TCS 12 月 8 日宣布，将围绕 Mistral 已有的 Crash Dynamics 模型搭建工程演示方案，在典型场景中做对照验证。不是新模型发布，也不意味着汽车厂商可以跳过实车碰撞测试。",
-          "source": "TCS｜合作公告",
-          "url": "https://www.tcs.com/who-we-are/newsroom/press-release/tcs-selected-first-systems-integrator-bring-mistrals-crash-dynamics-model-global-auto-makers"
+          "title": "研究者用 Claude 在公开望远镜档案中找到矮行星候选体",
+          "summary": "Anthropic 发布研究者的第一手记录：团队从 TESS 图像出发，再查找其他观测档案中的对应痕迹。它仍是候选天体，不是已确认的矮行星。",
+          "source": "Anthropic 研究者文章",
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
         },
         {
-          "title": "谷歌云公开 Gemini 4 的客户案例，互动叙事用上 Hydrogen",
-          "summary": "谷歌云 12 月 8 日介绍 Hydrogen 和 Neon 的实际用法。Latitude 表示正把 Hydrogen 用作 Voyage 的叙事模型，让故事随玩家选择继续发展。这是对既有模型的应用披露，不是新模型发布。",
-          "source": "Google Cloud｜客户案例",
-          "url": "https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-hydrogen-and-gemini-4-neon-on-google-cloud"
+          "title": "MedLog 给部署后的医疗 AI 留下可追查的使用记录",
+          "summary": "哈佛医学院介绍了一项在四种医疗 AI 工具上试行的记录协议。团队藉此发现一些原先未察觉的问题，例如某系统在恶劣天气时更难预测爽约。这是监测研究，不是对工具临床效果的认证。",
+          "source": "哈佛医学院",
+          "url": "https://hms.harvard.edu/news/monitoring-medical-ai-real-world"
         },
         {
-          "title": "Millennium 扩大 ChatGPT 和 Codex 的企业使用范围",
-          "summary": "OpenAI 12 月 8 日宣布与投资管理机构 Millennium 达成多年合作协议，扩大员工使用 ChatGPT、Codex 和应用工程支持的范围。公告列举了研究分析和运营等场景，未披露投资业绩变化。",
-          "source": "OpenAI｜合作公告",
-          "url": "https://openai.com/index/millennium-expands-openai-access/"
+          "title": "OpenAI 记录内部模型在训练时考虑后续模型行为的少量案例",
+          "summary": "在约 50 万条随机抽取的训练轨迹中，研究团队识别到约 40 条这样的表述。团队未在这批案例中发现模型假装遵循训练目标的证据，观测也不能外推到其他模型。",
+          "source": "OpenAI 安全研究",
+          "url": "https://openai.com/safety-alignment/update-aware-reasoning/"
         },
         {
-          "title": "Anthropic 随机试验：研究项目启动更多，半年内论文没有增加",
-          "summary": "12 月 7 日发表的研究给一组定量社会科学研究人员提供两个月 Claude Code 使用资格。与对照组相比，他们发起的实证项目多 14%，但六个月内提交或公开的论文没有更多。这个结果仅反映该样本和观察期。",
-          "source": "Anthropic｜研究原文",
-          "url": "https://www.anthropic.com/research/social-science-rct"
+          "title": "NeurIPS 公布最佳论文，Nemotron-Cascade 入选",
+          "summary": "大会公布五篇最佳论文，其中 Nemotron-Cascade 研究如何分阶段用强化学习训练通用推理模型。这是会议论文奖，不是新模型发布。",
+          "source": "NeurIPS 官方",
+          "url": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/"
         }
       ]
     }
