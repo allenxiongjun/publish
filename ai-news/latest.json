@@ -1,54 +1,71 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "今晨两条创作工具消息都指向同一件事：怎样只改该改的地方。Nano Banana 3 已能把平面图拆成图层，Adobe 正为 ChatGPT 接入桌面原生工程做准备。即梦的梁凇瑀则从视频制作说明，局部修改和可控生成仍是创作者的成本痛点。",
-  "note": "来源说明：以北京时间 12 月 10 日晨间为截点，主要收录 12 月 9 日公开或进入本期核对的动态，补收 12 月 8 日发布、上一期未收录的几项研究和产品更新。来源包括官方公告、项目仓库、监管征询、会议原始对谈和研究机构报道。原文未标时分的，不推定发布时间；截稿前未核实到新的 Codex 全局额度重置公告。",
+  "intro": "今天先看几项创作工具的实际变化：Ideogram 有了本地改图版本，Midjourney 的生成和编辑仍用不同模型，腾讯混元可以为现有高模重新布线。另有 Gemini 转写、下一代 Olmo 的训练进展，以及英国对 WhatsApp 接入限制的调查。",
+  "note": "来源以 12 月 10 日公开的公司公告、技术文档、监管通知、学术会议资料和原始专访为主，补收少量未刊的 12 月 9 日动态。演讲日期与纪要发布日期分别标注；未披露具体发布时间的消息按原文日期记载。",
   "sections": [
     {
-      "title": "模型与创作工具",
+      "title": "创作工具",
       "items": [
         {
-          "title": "Nano Banana 3 可以把平面图拆成图层",
-          "summary": "谷歌发布 Nano Banana 3，可把背景、物体和文字分开编辑。API 和 Google Flow 还支持请求可编辑的分层 SVG；不同产品提供的功能不完全相同。",
-          "source": "Google",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+          "title": "Ideogram 4.6 Dev 开放权重，附 ComfyUI 改图工作流",
+          "summary": "12 月 9 日，Ideogram 发布可在本机运行的 4.6 Dev，并提供 ComfyUI 的文生图和图片编辑工作流。它与官网的 Precise Edit 不完全相同；商用有营收门槛，对外提供 API 或托管还需另行授权。",
+          "source": "Ideogram 官方模型卡",
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy"
         },
         {
-          "title": "Adobe 计划让 ChatGPT 接入桌面 Creative Cloud",
-          "summary": "Adobe 12 月 9 日表示，正与 OpenAI 合作，为此前预告的本地 MCP 集成增加 ChatGPT 支持，目标是在桌面软件的原生工程里修改。现有聊天内 Adobe 插件是另一套工具，本次未宣布本地集成已开放。",
-          "source": "Adobe",
-          "url": "https://blog.adobe.com/en/publish/2026/12/09/adobe-openai-advance-creativity-productivity-customer-experience-agentic-ai"
+          "title": "Midjourney 默认用 V9 生图，改图仍用 V8.2",
+          "summary": "Midjourney 12 月 9 日把 V9 设为默认生图版本。但把 V9 图片送进编辑器时，实际运行的是随本次更新调整过的 V8.2 Edit Model，输出也会标为 V8.2。",
+          "source": "Midjourney 官方文档",
+          "url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"
         },
         {
-          "title": "Comfy 接入 HappyWan 视频节点",
-          "summary": "Comfy 新增 HappyWan 合作节点，用于生成、编辑和续写视频。这是给现有模型增加工作流入口，不是发布新模型，也不意味着能下载权重在本机推理。",
-          "source": "Comfy",
-          "url": "https://comfy.org/happywan"
+          "title": "FLUX 3.1 Video 可在同一请求中混用图、声和视频",
+          "summary": "Black Forest Labs 12 月 9 日公布 FLUX 3.1 Video。可以用图片交代人物和场景、用视频参考动作，再用音频提供配乐或声音。跨镜头一致性是这次更新的重点，不代表每次生成都会保持一致。",
+          "source": "Black Forest Labs",
+          "url": "https://bfl.ai/blog/flux-3-1-video"
         },
         {
-          "title": "天工 SkyAudio-V1 尝试只改录音里指定的声音",
-          "summary": "天工团队推出音频理解、生成和编辑模型，并公开 EditBench，用来评估改动是否符合指令、周围声音是否保留。项目提供托管 API，不是开放模型权重。",
-          "source": "SkyworkAI GitHub",
-          "url": "https://github.com/SkyworkAI/SkyAudio-V1"
+          "title": "腾讯混元 PolyGen 3.0 推出低模生成和高模减面",
+          "summary": "腾讯混元 12 月 9 日推出旗舰版和快速版，既可从图片做低面数模型，也可为已有高模重新布线。腾讯云的高模减面接口默认输出三角面，需要四边面时应显式选择。",
+          "source": "腾讯云产品页",
+          "url": "https://cloud.tencent.com/act/pro/hy3d"
         },
         {
-          "title": "Meta 更新面向编程和智能体的 Muse Ember 1.1",
-          "summary": "Muse Ember 1.1 已进入 Muse Code 和 Meta Model API。Meta 公布的常规定价为每百万输入和输出令牌 0.07 和 0.35 美元，较 1.0 低 30%；这是 API 定价，不等同于所有任务都省 30%。",
-          "source": "Meta AI Research",
-          "url": "https://research.meta.ai/blog/muse-ember-1-1"
+          "title": "Google 在 NeurIPS 演示用代码搭建 3D 场景",
+          "summary": "12 月 10 日，Google 把 Astraverse 列入亚特兰大展台演示。研究系统让多个编码智能体根据文字、图像或视频构建 3D 场景，再通过视觉评价反复调整结构和动作；这是研究演示，不是面向所有用户开放的产品。",
+          "source": "Google Research 大会议程",
+          "url": "https://research.google/conferences-and-events/google-at-neurips-2026-atlanta/"
+        }
+      ]
+    },
+    {
+      "title": "模型与开发工具",
+      "items": [
+        {
+          "title": "Gemini 推出长录音转写和实时转写两款模型",
+          "summary": "Google DeepMind 12 月 10 日公布模型卡。Transcribe 1 面向批量转写，可处理最长 8 小时的音频并返回词级时间戳；Live 1 面向实时语音流和通话。两款模型的适用场景不同。",
+          "source": "Google DeepMind 模型卡",
+          "url": "https://deepmind.google/models/model-cards/gemini-transcribe-1/"
         },
         {
-          "title": "Kimi 网页应用可调用手机相机和麦克风",
-          "summary": "Kimi 更新网页端「构建应用」，生成的网页可以请求手机拍照、录音或定位，也可接入 AI、第三方服务和云端存储。改页面时可以直接选中要调的区域。",
-          "source": "Kimi 官方教程",
-          "url": "https://www.kimi.com/academy/kimi-build-new-capabilities"
+          "title": "Codex CLI 0.175.0 增加脚本调用云任务",
+          "summary": "OpenAI 12 月 9 日发布 0.175.0，支持从脚本运行和续接 Codex 云端任务并读取 JSON 结果；从子目录查看差异时也能看到整个工作区的变更。这是 CLI 更新，不是使用额度重置。",
+          "source": "OpenAI Codex 官方发布页",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
         },
         {
-          "title": "千寻智能公开机器人模型 Spirit v1.8",
-          "summary": "项目公开了模型、推理及微调资源。研究重点是提高机器人示范数据的质量与多样性、调整训练配比；文档中的实机测试结果不代表任意设备都能完成同样的操作。",
-          "source": "千寻智能 GitHub",
-          "url": "https://github.com/Spirit-AI-Tech/spirit-v1.8"
+          "title": "Ai2 预览下一代 Olmo 的训练结果，权重尚未公开",
+          "summary": "Ai2 12 月 10 日在 NeurIPS 介绍使用 Google Cloud TPU 训练的新模型：总参数约 726 亿，每次激活约 41 亿。团队公布的是预训练阶段的结果，公开发布仍以 2027 年初为目标。",
+          "source": "Ai2 研究团队",
+          "url": "https://huggingface.co/blog/allenai/google-cloud-neurips"
+        },
+        {
+          "title": "ChatGPT 网页和 Codex Web 的报错已恢复",
+          "summary": "OpenAI 状态页记录了 12 月 10 日发生的网页对话与 Codex Web 报错，随后宣布恢复。这是服务可用性事件，不代表个人额度有变。",
+          "source": "OpenAI Status",
+          "url": "https://status.openai.com/incidents/c2mx5gsw"
         }
       ]
     },
@@ -56,80 +73,62 @@
       "title": "AI 人物发言",
       "items": [
         {
-          "title": "皮查伊宣布 Gemini 企业智能体开始全球分批推出",
-          "summary": "谷歌 CEO 皮查伊介绍了嵌入 Workspace 的 Gemini 智能体。符合条件的企业管理员可选用 Claude Opus 5.5 或 Sonnet 5.5；OpenAI 模型计划随后一周进入预览，并非本次同步上线。",
-          "source": "Sundar Pichai · Google",
-          "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+          "title": "Dario Amodei 谈为什么安全事故反而会拖慢 AI 行业",
+          "summary": "《时代》12 月 10 日公布年度人物并刊出对 Anthropic 首席执行官 Amodei 的专访。他说，发展过快若导致事故，反而可能拖慢整个行业；他主张对前沿研发设定约束。这是他的政策主张，不是已生效的规定。",
+          "source": "TIME 原始专访",
+          "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/"
         },
         {
-          "title": "即梦梁凇瑀：AI 视频难在只改想改的地方",
-          "summary": "极客公园 12 月 9 日发布 12 月 5 日的现场对谈。即梦 Web 产品负责人梁凇瑀说，局部修改和可控生成仍是时间与算力成本的来源，时间轴依然能帮助人看懂和预览视频。",
-          "source": "极客公园大会原始对谈",
-          "url": "https://www.geekpark.net/news/375098"
+          "title": "Shane Legg 预测，具备基本通用能力的 AI 最早可能在 2027 年出现",
+          "summary": "奥克兰大学 12 月 10 日发布 12 月 4 日演讲纪要。DeepMind 联合创始人 Legg 区分了他称为「最低限度 AGI」的系统与更进一步的超级智能，前者最早可能在 2027 年出现。这是个人预测，不是 Google 的发布时间表。",
+          "source": "奥克兰大学演讲纪要",
+          "url": "https://www.auckland.ac.nz/en/news/2026/12/10/shane-legg-google-ai.html"
         },
         {
-          "title": "Figma 产品经理分享怎样把个人 AI 用法变成团队工具",
-          "summary": "Ezra Mechaber 从追踪 Slack 里尚未做出的决定等日常任务入手，和同事筛出一套 31 项技能的产品经理工具包。团队试用后继续删掉没有价值的功能，而不是把每个试验都留下。",
-          "source": "Figma 原始访谈",
-          "url": "https://www.figma.com/blog/inside-a-figma-pms-ai-toolkit/"
+          "title": "张亚勤谈智能体可能改变人们使用软件的方式",
+          "summary": "清华大学人工智能国际治理研究院 12 月 10 日分享了张亚勤 12 月 5 日在腾冲科学家论坛的主旨演讲。他将前沿大模型比作 AI 时代的操作系统，并预测智能体会承担不少原由 SaaS 和 App 完成的工作。这是对技术演进的判断。",
+          "source": "清华大学人工智能国际治理研究院｜智源社区",
+          "url": "https://hub.baai.ac.cn/view/60505"
         }
       ]
     },
     {
-      "title": "治理与企业应用",
+      "title": "治理与产业",
       "items": [
         {
-          "title": "阿布扎比全球市场就 AI 公司治理征询意见",
-          "summary": "金融自由区 ADGM 的注册管理机构发布讨论文件，征求企业注册与治理框架等反馈，截止 2027 年 2 月 3 日。这是辖区内征询，不是阿联酋全国新规。",
-          "source": "ADGM 注册管理机构",
-          "url": "https://raconsultations.adgm.com/consultation/discussion-paper-no-2-2026-regulatory-governance-ai-companies"
+          "title": "英国调查 Meta 是否限制第三方 AI 助手接入 WhatsApp",
+          "summary": "英国竞争与市场管理局 12 月 9 日立案，调查 Meta 是否在推广自家 Muse 的同时限制竞争对手使用 WhatsApp。监管方正考虑临时措施，尚未作出违法认定。",
+          "source": "英国竞争与市场管理局",
+          "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp"
         },
         {
-          "title": "IBM 与 AWS 成立联合团队，推进可审计的企业智能体",
-          "summary": "双方计划帮助企业把智能体接入核心业务，重点包括任务权限、动作审计和既有系统数据接入。公告称 IBM 认证的智能体将进入 AWS Marketplace，未称全部已经上架。",
-          "source": "AWS 联合公告",
-          "url": "https://press.aboutamazon.com/aws/2026/12/ibm-and-aws-launch-new-transformation-group-to-help-enterprises-scale-certified-ai-agents-and-prepare-for-quantum-risks"
+          "title": "Google 把水印和内容凭证放进同一检测入口",
+          "summary": "Google 12 月 10 日宣布，SynthID Detector 可同时检查图片、视频和音频中的 SynthID 水印与 C2PA 内容凭证；面向图片的 Verify AI API 同日正式开放。没有检出标记，不等于确认内容由人制作。",
+          "source": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
         },
         {
-          "title": "Roblox 开始向符合条件的美国玩家开放 AI 游戏搭建工具",
-          "summary": "Build 用分工不同的智能体制作场景、脚本和界面，玩家可继续试玩和修改。此次是美国分批开放，Roblox 计划在 2027 年进一步推向全球。",
-          "source": "Roblox",
-          "url": "https://about.roblox.com/newsroom/2026/12/scaling-build-for-the-us-and-beyond"
+          "title": "大湾区人工智能与机器人产业大会在深圳前海举行",
+          "summary": "XAIR 2026 于 12 月 10 日至 12 日在深圳前海举行，议程围绕具身智能的应用与产业合作。广东方面预告了政策汇编、行业指数和场景合作计划；这些议程不等于项目已经落地。",
+          "source": "广东省委港澳工作办公室",
+          "url": "https://www.gdhmo.gov.cn/ygadwqdt/content/post_124967.html"
         }
       ]
     },
     {
-      "title": "研究与真实场景",
+      "title": "研究与实际应用",
       "items": [
         {
-          "title": "谷歌与世界气象组织试验：本地水文数据改善洪水预报",
-          "summary": "三年试点涉及捷克、尼日利亚、乌拉圭和越南的 279 个测站。加入国家机构的历史流量记录后，跨站点的两项预报指标中位数都提高；研究也指出水库调度和实时数据仍需进一步纳入。",
-          "source": "Google Research",
-          "url": "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/"
+          "title": "Anthropic 公布近 49 万次 Claude 用户访谈分析",
+          "summary": "Anthropic Institute 12 月 10 日发表分析，涉及 490,074 次主动参加的访谈，其中 187,098 份经同意后公开。报告呈现了参与者对 AI 机会与冲击的不同体验；样本来自 Claude 用户，不能当作各国的代表性民调。",
+          "source": "Anthropic Institute",
+          "url": "https://institute.anthropic.com/your-thoughts-on-ai/analysis/"
         },
         {
-          "title": "研究者用 Claude 在公开望远镜档案中找到矮行星候选体",
-          "summary": "Anthropic 发布研究者的第一手记录：团队从 TESS 图像出发，再查找其他观测档案中的对应痕迹。它仍是候选天体，不是已确认的矮行星。",
-          "source": "Anthropic 研究者文章",
-          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
-        },
-        {
-          "title": "MedLog 给部署后的医疗 AI 留下可追查的使用记录",
-          "summary": "哈佛医学院介绍了一项在四种医疗 AI 工具上试行的记录协议。团队藉此发现一些原先未察觉的问题，例如某系统在恶劣天气时更难预测爽约。这是监测研究，不是对工具临床效果的认证。",
-          "source": "哈佛医学院",
-          "url": "https://hms.harvard.edu/news/monitoring-medical-ai-real-world"
-        },
-        {
-          "title": "OpenAI 记录内部模型在训练时考虑后续模型行为的少量案例",
-          "summary": "在约 50 万条随机抽取的训练轨迹中，研究团队识别到约 40 条这样的表述。团队未在这批案例中发现模型假装遵循训练目标的证据，观测也不能外推到其他模型。",
-          "source": "OpenAI 安全研究",
-          "url": "https://openai.com/safety-alignment/update-aware-reasoning/"
-        },
-        {
-          "title": "NeurIPS 公布最佳论文，Nemotron-Cascade 入选",
-          "summary": "大会公布五篇最佳论文，其中 Nemotron-Cascade 研究如何分阶段用强化学习训练通用推理模型。这是会议论文奖，不是新模型发布。",
-          "source": "NeurIPS 官方",
-          "url": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/"
+          "title": "DeepMind 展示亚太 16 个环境与农业项目",
+          "summary": "12 月 10 日，新加坡展示日集中介绍了首期 AI for the Planet 项目，包括用卫星数据绘制土地覆盖地图、用语音或作物照片给农户提供咨询。现场展示的是各团队的应用进展，不代表同样效果已在其他地区验证。",
+          "source": "Google DeepMind 项目团队",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/ai-planet-accelerator-demo-day-2026/"
         }
       ]
     }
