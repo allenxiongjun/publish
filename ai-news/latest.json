@@ -1,71 +1,89 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "今天先看几项创作工具的实际变化：Ideogram 有了本地改图版本，Midjourney 的生成和编辑仍用不同模型，腾讯混元可以为现有高模重新布线。另有 Gemini 转写、下一代 Olmo 的训练进展，以及英国对 WhatsApp 接入限制的调查。",
-  "note": "来源以 12 月 10 日公开的公司公告、技术文档、监管通知、学术会议资料和原始专访为主，补收少量未刊的 12 月 9 日动态。演讲日期与纪要发布日期分别标注；未披露具体发布时间的消息按原文日期记载。",
+  "intro": "OpenAI 开始推出能直接理解音视频的 GPT‑6.3 Astra，并为需要长时间打磨的任务增加 Persistent 模式。创作工具这边，FLORA 尝试让 AI 直接操作设计软件并交回可编辑文件；通义千问则展示了用同一份代码描述文字、画面和声音的研究原型。本期也关注欧盟如何公开模型评估，以及国内数字人身份标识标准目前走到了哪一步。",
+  "note": "本期以 12 月 10 日至北京时间 12 月 12 日清晨可核实的官方公告、开发文档和原始访谈为主，补收个别 12 月 9 日前后首次公开的资料。论文提交日期、标准立项状态和未来截止日分别注明；原文未给出具体时刻的，保留其日期，不推算发布时间。",
   "sections": [
-    {
-      "title": "创作工具",
-      "items": [
-        {
-          "title": "Ideogram 4.6 Dev 开放权重，附 ComfyUI 改图工作流",
-          "summary": "12 月 9 日，Ideogram 发布可在本机运行的 4.6 Dev，并提供 ComfyUI 的文生图和图片编辑工作流。它与官网的 Precise Edit 不完全相同；商用有营收门槛，对外提供 API 或托管还需另行授权。",
-          "source": "Ideogram 官方模型卡",
-          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy"
-        },
-        {
-          "title": "Midjourney 默认用 V9 生图，改图仍用 V8.2",
-          "summary": "Midjourney 12 月 9 日把 V9 设为默认生图版本。但把 V9 图片送进编辑器时，实际运行的是随本次更新调整过的 V8.2 Edit Model，输出也会标为 V8.2。",
-          "source": "Midjourney 官方文档",
-          "url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"
-        },
-        {
-          "title": "FLUX 3.1 Video 可在同一请求中混用图、声和视频",
-          "summary": "Black Forest Labs 12 月 9 日公布 FLUX 3.1 Video。可以用图片交代人物和场景、用视频参考动作，再用音频提供配乐或声音。跨镜头一致性是这次更新的重点，不代表每次生成都会保持一致。",
-          "source": "Black Forest Labs",
-          "url": "https://bfl.ai/blog/flux-3-1-video"
-        },
-        {
-          "title": "腾讯混元 PolyGen 3.0 推出低模生成和高模减面",
-          "summary": "腾讯混元 12 月 9 日推出旗舰版和快速版，既可从图片做低面数模型，也可为已有高模重新布线。腾讯云的高模减面接口默认输出三角面，需要四边面时应显式选择。",
-          "source": "腾讯云产品页",
-          "url": "https://cloud.tencent.com/act/pro/hy3d"
-        },
-        {
-          "title": "Google 在 NeurIPS 演示用代码搭建 3D 场景",
-          "summary": "12 月 10 日，Google 把 Astraverse 列入亚特兰大展台演示。研究系统让多个编码智能体根据文字、图像或视频构建 3D 场景，再通过视觉评价反复调整结构和动作；这是研究演示，不是面向所有用户开放的产品。",
-          "source": "Google Research 大会议程",
-          "url": "https://research.google/conferences-and-events/google-at-neurips-2026-atlanta/"
-        }
-      ]
-    },
     {
       "title": "模型与开发工具",
       "items": [
         {
-          "title": "Gemini 推出长录音转写和实时转写两款模型",
-          "summary": "Google DeepMind 12 月 10 日公布模型卡。Transcribe 1 面向批量转写，可处理最长 8 小时的音频并返回词级时间戳；Live 1 面向实时语音流和通话。两款模型的适用场景不同。",
-          "source": "Google DeepMind 模型卡",
-          "url": "https://deepmind.google/models/model-cards/gemini-transcribe-1/"
+          "title": "GPT‑6.3 Astra 能直接理解音视频，Codex 新增长时推理模式",
+          "summary": "OpenAI 12 月 11 日宣布，GPT‑6.3 Astra 开始向 ChatGPT、Codex 和 API 用户推出，可把上传的声音、动作和画面结合起来理解。Codex 和 Responses API 新增 Persistent 模式，可针对同一项任务工作数小时。官方称 Plus、Pro、Business 在相同套餐下使用该模型的额度为 GPT‑6.2 Astra 的 3 倍，不等于其他模型配额翻倍或全站重置。",
+          "source": "OpenAI 发布公告",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
         },
         {
-          "title": "Codex CLI 0.175.0 增加脚本调用云任务",
-          "summary": "OpenAI 12 月 9 日发布 0.175.0，支持从脚本运行和续接 Codex 云端任务并读取 JSON 结果；从子目录查看差异时也能看到整个工作区的变更。这是 CLI 更新，不是使用额度重置。",
-          "source": "OpenAI Codex 官方发布页",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+          "title": "初代 GPT‑5 系列与 o3、o3-pro 到达 API 停用日",
+          "summary": "OpenAI 的弃用表将 12 月 11 日列为初代 GPT‑5、GPT‑5 mini、nano、pro 以及 o3 和 o3-pro 的 API 停用日。仍写死旧模型 ID 的服务需要迁移；这是 API 的时间表，不是当天移除全部 ChatGPT 模型。",
+          "source": "OpenAI 开发者文档",
+          "url": "https://developers.openai.com/api/docs/deprecations"
         },
         {
-          "title": "Ai2 预览下一代 Olmo 的训练结果，权重尚未公开",
-          "summary": "Ai2 12 月 10 日在 NeurIPS 介绍使用 Google Cloud TPU 训练的新模型：总参数约 726 亿，每次激活约 41 亿。团队公布的是预训练阶段的结果，公开发布仍以 2027 年初为目标。",
-          "source": "Ai2 研究团队",
-          "url": "https://huggingface.co/blog/allenai/google-cloud-neurips"
+          "title": "Claude Duet 结束研究预览，四种付费套餐不用再排队",
+          "summary": "Anthropic 12 月 10 日宣布，Duet 向 150 多个受支持国家的 Pro、Max、Ultra 和 Team 用户开放。它能从已连接的工具里收集信息和准备待审核的结果，用量与 Claude、Claude Code 共享。欧洲经济区、英国和瑞士仍待推出。",
+          "source": "Anthropic 产品公告",
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
         },
         {
-          "title": "ChatGPT 网页和 Codex Web 的报错已恢复",
-          "summary": "OpenAI 状态页记录了 12 月 10 日发生的网页对话与 Codex Web 报错，随后宣布恢复。这是服务可用性事件，不代表个人额度有变。",
-          "source": "OpenAI Status",
-          "url": "https://status.openai.com/incidents/c2mx5gsw"
+          "title": "QVAC 开放两款离线语音转写模型",
+          "summary": "Tether AI Research 12 月 10 日发布 TranscribePsy2：0.6B 版覆盖 25 种欧洲语言，较小版本覆盖 8 种，两者提供可用于手机或电脑的 GGUF 权重。这次发布面向非实时转写，语言列表不含中文。",
+          "source": "Tether AI Research",
+          "url": "https://huggingface.co/blog/qvac/transcribepsy2"
+        },
+        {
+          "title": "Google 试点让 AI Ultra 用户在第三方编程工具里用 Gemini",
+          "summary": "Google 12 月 9 日宣布，个人 AI Ultra 订阅者可在 OpenCode、Amp、Pi 等七款工具里使用受支持的 Gemini 模型，试点至 2027 年 1 月 9 日。该试点配额独立于 Gemini 应用等产品；接入模型不等于开放用户的 Gmail 或 Drive 数据。",
+          "source": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+        }
+      ]
+    },
+    {
+      "title": "创作与实际应用",
+      "items": [
+        {
+          "title": "FLORA 推出 Ivy，完成的设计仍能在原软件里编辑",
+          "summary": "FLORA 12 月 10 日发布创作助手 Ivy，可在 Photoshop、Figma、After Effects、DaVinci Resolve 等软件中协同工作，并保留可编辑的图层。首发仅支持搭载 Apple 芯片的 Mac，Windows 版未推出。",
+          "source": "FLORA 发布公告",
+          "url": "https://flora.ai/blog/introducing-ivy"
+        },
+        {
+          "title": "Google 无代码游戏工具 Playground 扩至 30 多个新国家",
+          "summary": "Google 12 月 10 日公布，浏览器里的 Playground 新增 30 多个市场，并支持 40 多种语言。用户可以描述玩法，生成能直接在浏览器里玩和分享的游戏；开放范围以官方名单为准。",
+          "source": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/"
+        },
+        {
+          "title": "小米 AI 眼镜 Pro 上架，支持眼动交互与 4K 第一视角录制",
+          "summary": "小米中国商城列出的新款 AI 眼镜 Pro 支持眼动追踪交互、AI 实时问答和 4K 第一人称拍摄，商城标价为人民币 2,799 元。",
+          "source": "小米中国官方商城",
+          "url": "https://www.mi.com/shop/buy/detail?product_id=25988"
+        },
+        {
+          "title": "Phonon 离线朗读新增日语、韩语等十种语言",
+          "summary": "Phonon 团队 12 月 10 日把端侧文字转语音模型扩展到 15 种语言，新增日语、韩语、阿拉伯语、印地语等。模型可在设备端离线运行，这批语言仍不含中文。",
+          "source": "Phonon 团队",
+          "url": "https://huggingface.co/blog/phonon-15-languages"
+        },
+        {
+          "title": "Claude Design 独立站 12 月 14 日关闭",
+          "summary": "Anthropic 提醒，Design 功能移到 Claude 的 Artifacts。原项目所有者可在截止日前下载 ZIP，或把符合条件的项目迁入 Claude；两种方式都不会保留原项目的聊天和评论，迁移也不可撤销。",
+          "source": "Claude 更新日志",
+          "url": "https://claude.com/changelog/claude-design-has-moved-into-claude"
+        },
+        {
+          "title": "Meta 在澳大利亚推出小企业版 Muse",
+          "summary": "Meta 12 月 10 日宣布在澳大利亚推出小企业版 Muse，可汇集所连接的业务工具和 Meta 账号数据，先准备营销内容、回复等草稿。Adobe、HubSpot、Zendesk 等被列为新增连接，具体可用性因市场与账号而异。",
+          "source": "Meta 新闻中心",
+          "url": "https://about.fb.com/news/2026/12/muse-for-small-business-launches-in-australia/"
+        },
+        {
+          "title": "Databricks 推出面向银行和保险机构的 Genie",
+          "summary": "Databricks 12 月 10 日发布金融服务版 Genie，覆盖信贷、财务与资金管理、客户身份核验与反洗钱、承保和投资研究等场景。系统按机构自己的数据口径和访问权限处理问题，而不是用一套通用答案替代业务判断。",
+          "source": "Databricks 新闻中心",
+          "url": "https://www.databricks.com/company/newsroom/press-releases/databricks-launches-genie-financial-services"
         }
       ]
     },
@@ -73,62 +91,57 @@
       "title": "AI 人物发言",
       "items": [
         {
-          "title": "Dario Amodei 谈为什么安全事故反而会拖慢 AI 行业",
-          "summary": "《时代》12 月 10 日公布年度人物并刊出对 Anthropic 首席执行官 Amodei 的专访。他说，发展过快若导致事故，反而可能拖慢整个行业；他主张对前沿研发设定约束。这是他的政策主张，不是已生效的规定。",
-          "source": "TIME 原始专访",
-          "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/"
+          "title": "Dario Amodei 在《时代》专访谈 AI 对就业的冲击",
+          "summary": "《时代》12 月 10 日公布 2026 年度人物为 Anthropic 联合创始人兼 CEO Dario Amodei。同日上线的原始访谈中，他谈到先进 AI 的机会、风险和可能造成的岗位替代；这些是他的判断，不是已发生的就业结果。",
+          "source": "TIME 原始视频专访",
+          "url": "https://www.youtube.com/watch?v=owfR2IAV-dk"
         },
         {
-          "title": "Shane Legg 预测，具备基本通用能力的 AI 最早可能在 2027 年出现",
-          "summary": "奥克兰大学 12 月 10 日发布 12 月 4 日演讲纪要。DeepMind 联合创始人 Legg 区分了他称为「最低限度 AGI」的系统与更进一步的超级智能，前者最早可能在 2027 年出现。这是个人预测，不是 Google 的发布时间表。",
-          "source": "奥克兰大学演讲纪要",
-          "url": "https://www.auckland.ac.nz/en/news/2026/12/10/shane-legg-google-ai.html"
-        },
-        {
-          "title": "张亚勤谈智能体可能改变人们使用软件的方式",
-          "summary": "清华大学人工智能国际治理研究院 12 月 10 日分享了张亚勤 12 月 5 日在腾冲科学家论坛的主旨演讲。他将前沿大模型比作 AI 时代的操作系统，并预测智能体会承担不少原由 SaaS 和 App 完成的工作。这是对技术演进的判断。",
-          "source": "清华大学人工智能国际治理研究院｜智源社区",
-          "url": "https://hub.baai.ac.cn/view/60505"
+          "title": "Jack Clark 谈为什么模型评估不能只看原定用途",
+          "summary": "Anthropic 12 月 11 日上线的首期播客公开了联合创始人 Jack Clark 的入职演讲。他指出，模型整体变强时，可能同时获得团队没有专门优化的能力，因此研究者要主动识别和公开风险，而不能只展示预期用途。",
+          "source": "Inside Anthropic 播客原声与逐字稿",
+          "url": "https://www.anthropic.com/podcast/welcome-to-anthropic"
         }
       ]
     },
     {
-      "title": "治理与产业",
+      "title": "治理与研究",
       "items": [
         {
-          "title": "英国调查 Meta 是否限制第三方 AI 助手接入 WhatsApp",
-          "summary": "英国竞争与市场管理局 12 月 9 日立案，调查 Meta 是否在推广自家 Muse 的同时限制竞争对手使用 WhatsApp。监管方正考虑临时措施，尚未作出违法认定。",
-          "source": "英国竞争与市场管理局",
-          "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp"
+          "title": "数字人身份标识国家标准计划仍在起草",
+          "summary": "全国标准信息公共服务平台显示，《元宇宙 分类与标识 数字人身份标识要求》于 11 月 30 日下达，编号 20266011-Q-339，拟制定为强制性国家标准，当前仍在起草。立项不等于已正式发布或实施，也不等于所有合成视频已经适用。",
+          "source": "全国标准信息公共服务平台",
+          "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=61B57DE26D1836BAE06397BE0A0AC607"
         },
         {
-          "title": "Google 把水印和内容凭证放进同一检测入口",
-          "summary": "Google 12 月 10 日宣布，SynthID Detector 可同时检查图片、视频和音频中的 SynthID 水印与 C2PA 内容凭证；面向图片的 Verify AI API 同日正式开放。没有检出标记，不等于确认内容由人制作。",
-          "source": "Google 官方博客",
-          "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
+          "title": "欧盟公布 AI 模型有害操纵风险评估，研究团队共享部分测试记录",
+          "summary": "欧委会 12 月 9 日公开委托评估报告。评估参与者次日披露，首批 16 项评估以统一格式共享结果和运行细节，便于读者核对测试条件和可复现性；这不是对相关模型作合规认证。",
+          "source": "评估参与团队联合说明",
+          "url": "https://huggingface.co/blog/evaleval-eu-ai-office"
         },
         {
-          "title": "大湾区人工智能与机器人产业大会在深圳前海举行",
-          "summary": "XAIR 2026 于 12 月 10 日至 12 日在深圳前海举行，议程围绕具身智能的应用与产业合作。广东方面预告了政策汇编、行业指数和场景合作计划；这些议程不等于项目已经落地。",
-          "source": "广东省委港澳工作办公室",
-          "url": "https://www.gdhmo.gov.cn/ygadwqdt/content/post_124967.html"
-        }
-      ]
-    },
-    {
-      "title": "研究与实际应用",
-      "items": [
-        {
-          "title": "Anthropic 公布近 49 万次 Claude 用户访谈分析",
-          "summary": "Anthropic Institute 12 月 10 日发表分析，涉及 490,074 次主动参加的访谈，其中 187,098 份经同意后公开。报告呈现了参与者对 AI 机会与冲击的不同体验；样本来自 Claude 用户，不能当作各国的代表性民调。",
-          "source": "Anthropic Institute",
-          "url": "https://institute.anthropic.com/your-thoughts-on-ai/analysis/"
+          "title": "Anthropic 把自动化 AI 研发的灾难性风险判断改为「不确定」",
+          "summary": "Anthropic 12 月 10 日更新八月风险报告。对新内部模型的评估不再支持把自动化 AI 研发风险有把握地归为「低」，但团队也认为直接定为「中」或「高」会夸大现有证据。这是公司的风险判断，不代表已发生事故。",
+          "source": "Anthropic 风险更新",
+          "url": "https://www.anthropic.com/news/risk-report-updates"
         },
         {
-          "title": "DeepMind 展示亚太 16 个环境与农业项目",
-          "summary": "12 月 10 日，新加坡展示日集中介绍了首期 AI for the Planet 项目，包括用卫星数据绘制土地覆盖地图、用语音或作物照片给农户提供咨询。现场展示的是各团队的应用进展，不代表同样效果已在其他地区验证。",
-          "source": "Google DeepMind 项目团队",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/ai-planet-accelerator-demo-day-2026/"
+          "title": "Qwen‑SVG 尝试用一份代码描述文字、画面与声音",
+          "summary": "通义千问团队 12 月 9 日提交的预印本演示了如何用可渲染代码统一表达文字、静态画面、动画和声音，使部分生成元素可以直接改参数。这是研究原型，不是千问现有产品全量上线的新功能。",
+          "source": "作者预印本",
+          "url": "https://arxiv.org/abs/2612.15631"
+        },
+        {
+          "title": "Hugging Face 发布工具，可把大型训练数据从 S3 直接搬到云存储桶",
+          "summary": "Hugging Face 12 月 11 日介绍开源工具 hf-s3ream。分片复制在云端并行运行，数据不经过本地电脑；作者以自有的约 1 PB 数据评估，默认设置下整个任务约耗时 5 小时 40 分，并校验了目标文件。",
+          "source": "Hugging Face 工程博客",
+          "url": "https://huggingface.co/blog/hf-s3ream"
+        },
+        {
+          "title": "英伟达梳理已公开的 Nemotron 训练数据及其用途",
+          "summary": "英伟达 12 月 10 日发布说明，把已公开的 Nemotron 3 和 3.5 训练数据与使用它们的模型、训练阶段对应起来。开发者可沿数据卡追溯哪些材料用于预训练或后训练，但不能把这份清单当作整套训练数据已公开。",
+          "source": "NVIDIA 技术团队",
+          "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models"
         }
       ]
     }
