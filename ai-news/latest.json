@@ -91,12 +91,6 @@
       "title": "AI 人物发言",
       "items": [
         {
-          "title": "Dario Amodei 在《时代》专访谈 AI 对就业的冲击",
-          "summary": "《时代》12 月 10 日公布 2026 年度人物为 Anthropic 联合创始人兼 CEO Dario Amodei。同日上线的原始访谈中，他谈到先进 AI 的机会、风险和可能造成的岗位替代；这些是他的判断，不是已发生的就业结果。",
-          "source": "TIME 原始视频专访",
-          "url": "https://www.youtube.com/watch?v=owfR2IAV-dk"
-        },
-        {
           "title": "Jack Clark 谈为什么模型评估不能只看原定用途",
           "summary": "Anthropic 12 月 11 日上线的首期播客公开了联合创始人 Jack Clark 的入职演讲。他指出，模型整体变强时，可能同时获得团队没有专门优化的能力，因此研究者要主动识别和公开风险，而不能只展示预期用途。",
           "source": "Inside Anthropic 播客原声与逐字稿",
@@ -118,6 +112,12 @@
           "summary": "欧委会 12 月 9 日公开委托评估报告。评估参与者次日披露，首批 16 项评估以统一格式共享结果和运行细节，便于读者核对测试条件和可复现性；这不是对相关模型作合规认证。",
           "source": "评估参与团队联合说明",
           "url": "https://huggingface.co/blog/evaleval-eu-ai-office"
+        },
+        {
+          "title": "谷歌与南非总统府试验用 AI 辅助公共政策研究",
+          "summary": "Google Research 12 月 9 日介绍 Policy Compass：团队与南非总统府、斯泰伦博斯大学开展两年合作，研究如何用可追溯的公开数据检验政策草案并评估潜在影响。它仍是研究试点，只提供分析，决策由人作出。",
+          "source": "Google Research 项目公告",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa/"
         },
         {
           "title": "Anthropic 把自动化 AI 研发的灾难性风险判断改为「不确定」",
