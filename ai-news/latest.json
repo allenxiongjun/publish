@@ -1,93 +1,57 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "生成中的数字人能不能换动作，反复改图会不会把没要求改的地方也改掉？今天两项创作工具更新分别回应了这两个问题。另一边，DeepMind 把机器学习用到电网调度仿真，欧盟则公布了软件安全竞赛的预算安排。",
-  "note": "来源说明：本期重点核对 12 月 12 日前后的企业公告、开源仓库、监管机构原文和研究预印本；少量 12 月 10–11 日来源为补录。仅标日期的原文不推定具体发布时间。榜单随更新变化，仿真和预印本结果不等于生产部署。",
+  "intro": "今天从一批数学手稿说起：机器能检查形式化证明，但证明里的命题是否准确对应原问题，还得单独核对。这个区别在软件开发里也有对应：智能体说测试通过，不代表它通过了独立验收。",
+  "note": "来源为 OpenAI 数学仓库、MIT 研究者复核页、Google Cloud 技术博客、阿里云官方文档、南方日报主办方发布及澳大利亚总理府实录。以北京时间 12 月 13 日至 14 日清晨为主要采集窗口，补录部分 12 月 12 日发布的材料及当日生效提醒；仅有日期的来源按原文标注，不推定具体时刻。",
   "sections": [
-    {
-      "title": "模型与创作工具",
-      "items": [
-        {
-          "title": "商汤发布 Realita 数字人 API，生成时也能切换动作",
-          "summary": "商汤在 12 月 11 日公布企业 API 及开放资源。约 0.71 秒指 24 帧/秒下动作提示词最快可切换的间隔，不是端到端对话延迟。公开的 24 帧/秒以上测试在 544p 用 4 张 RTX 5090、在 768p 用 8 张；代码与模型权重适用不同许可。",
-          "source": "商汤科技",
-          "url": "https://sensetime.com/cn/news/sensenova-realita-open-source-api-20261211-1238"
-        },
-        {
-          "title": "商汤多轮改图项目补上 ComfyUI 工作流",
-          "summary": "MT Forcing 想解决的是同一张图来回改时，主体或背景逐渐偏离原图的问题。项目合入 10 轮和 100 轮的示例工作流，分别提供原指令与提示词增强版本；提交记录明确，这次工作流验证没有跑完整的 GPU 图像采样。",
-          "source": "SenseNova 项目仓库",
-          "url": "https://huggingface.co/sensenova/MT-Forcing/discussions/1"
-        },
-        {
-          "title": "Agnes Video 3.0 预览版可生成带声音的 1080p 短片",
-          "summary": "Agnes AI 在 12 月 11 日发布的公告称，预览版已可通过 API 使用，单条最长 15 秒。公告所附的 Artificial Analysis 盲测榜单快照中，它按点估计排第一，但公布的名次区间是第一至第三，不能把这次领先当作固定排名。",
-          "source": "Agnes AI 公司公告",
-          "url": "https://www.globenewswire.com/de/news-release/2026/12/11/3419996/0/en/agnes-video-3-0-preview-ranks-no-1-on-the-artificial-analysis-text-to-video-leaderboard.html"
-        }
-      ]
-    },
-    {
-      "title": "开发与应用",
-      "items": [
-        {
-          "title": "Cloudflare 开源用 Rust 写的推理引擎 Infire",
-          "summary": "Cloudflare 工程师 Sven Sauleau 介绍了团队在请求合批、显存和 GPU 算子上的实验。Infire 以 Apache 2.0 许可开放，但团队明确把它定位为供参考的研究实现，并不建议直接当成生产推理引擎。",
-          "source": "Cloudflare 工程博客",
-          "url": "https://blog.cloudflare.com/open-sourcing-infire/"
-        },
-        {
-          "title": "DeepMind 尝试用 AI 更快给拥堵电网找调度方案",
-          "summary": "CANOS-PST 和 CANOS-Switch 分别寻找移相变压器设置和改变线路连接的方案。团队在以现实电网为基础的仿真里报告了毫秒级求解；这说明它可能给调度人员多提供一些候选方案，并不表示已在真实电网上线。",
-          "source": "Google DeepMind",
-          "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
-        }
-      ]
-    },
     {
       "title": "研究与评测",
       "items": [
         {
-          "title": "PhAIL 用真实机械臂比较不同控制策略",
-          "summary": "这份预印本用共享桌面布置评价快速控制策略、语言模型驱动的策略和人工遥操作。它试图拆分任务难度、场次差异和控制策略本身的影响，并给完成率附上不确定区间，而不只给一个名次。",
-          "source": "PhAIL 研究团队 · arXiv",
-          "url": "https://arxiv.org/abs/2612.16633"
-        },
-        {
-          "title": "Mini-Frontier-Lab 测试智能体能否接力完成模型研发",
-          "summary": "研究团队设计了 29 项开放式任务，部分任务要求把上一步产出直接带到下一步。在八个受测前沿模型中，单次尝试达到专家设定门槛的比例最高为 3.4%。这是特定基准的结果，不代表对所有研发工作的测量。",
-          "source": "Mini-Frontier-Lab 研究团队 · arXiv",
-          "url": "https://arxiv.org/abs/2612.17333"
-        },
-        {
-          "title": "CellOS 用数字电路测试哪种练习策略更有效",
-          "summary": "FINAL-Bench 在 12 月 12 日介绍了这项挑战：同一赛道的参与者拿到相同的数字电路和训练预算，决定如何分配练习、什么时候复习错误。标题里的 1,024 个神经元是计算机里的模拟单元，不是真实脑组织。",
-          "source": "FINAL-Bench 项目组",
-          "url": "https://huggingface.co/blog/FINAL-Bench/the-brain-teaching-challenge-how-would-you-teach-1"
+          "title": "OpenAI 公开 12 篇数学手稿，部分 Lean 证明已有独立复核",
+          "summary": "仓库 12 月 12 日增补手稿，涉及沙努尔猜想、abc 猜想和戴德金 ζ 函数的广义黎曼猜想。MIT 数学家 Andrew Sutherland 独立重跑了后者所在题组的检查，相关形式化命题通过了他报告的检查。他也指出，代码里的命题是否准确对应论文所声称的结论，是另一项需要核对的工作。",
+          "source": "OpenAI 数学仓库；MIT 复核：math.mit.edu/~drew/erh/",
+          "url": "https://github.com/openai/math/blob/main/history.md#december-12-2026"
         }
       ]
     },
     {
-      "title": "治理与行业",
+      "title": "开发者动态",
       "items": [
         {
-          "title": "欧盟启动 AI 辅助软件修复竞赛，计划支持 1,500 万欧元",
-          "summary": "欧盟委员会 12 月 11 日公布竞赛，重点是能部署到实际场景的软件漏洞修复方案。Mistral AI、奥地利技术研究院和瑞典皇家理工学院等参与组织。1,500 万欧元是相关工作计划安排的支持预算，不是已经发出的奖金。",
-          "source": "欧盟委员会",
-          "url": "https://digital-strategy.ec.europa.eu/en/news/commission-launches-challenge-ai-powered-cybersecurity"
+          "title": "Google Cloud：智能体自己写的测试通过，独立验收仍可能失败",
+          "summary": "12 月 12 日的技术报告基于 1,300 多次评分实验。在其中一组实验里，37 次通过智能体自写测试的运行，有 27 次没过独立评分。这个比例属于该组实验，不是所有代码智能体的失败率。",
+          "source": "Google Cloud 技术博客",
+          "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding"
         },
         {
-          "title": "欧盟 AI 办公室确认收到 Anthropic 和 OpenAI 回函",
-          "summary": "欧委会发言人 12 月 11 日在例行简报中确认，两家公司均已回复第二轮信息请求，AI 办公室正在评估。简报没有公布评估结论，也没有宣布处罚或合规认定。",
-          "source": "欧盟委员会例行简报",
-          "url": "https://audiovisual.ec.europa.eu/en/media/video/I-299439"
-        },
+          "title": "阿里云百炼决策模型预览版列入 12 月 14 日下线计划",
+          "summary": "官方文档列出的下线对象是 decision-model-preview。仍在调用这个模型 ID 的应用，可以提前排查依赖并测试替换。这个日期针对指定预览版本，不是整个百炼平台停服。",
+          "source": "阿里云百炼官方文档",
+          "url": "https://help.aliyun.com/zh/model-studio/decision-model-preview"
+        }
+      ]
+    },
+    {
+      "title": "产业应用",
+      "items": [
         {
-          "title": "英国 AI 安全研究所公布三份自愿性最佳实践草案",
-          "summary": "12 月 10 日公开的草案分别讨论如何监测前沿 AI、如何披露 AI 加速研发的程度，以及如何记录和独立复核高风险活动。文件是讨论稿，不是已生效的强制规则，也不是安全认证。",
-          "source": "英国 AI 安全研究所",
-          "url": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices"
+          "title": "广东公布 30 个 AI 应用案例，覆盖地铁与制造场景",
+          "summary": "12 月 12 日，大湾区人工智能与机器人产业大会公布评选结果。名单里的项目包括结合开源鸿蒙的智慧地铁车站、柔性分拣工作站等。名单是应用案例评选，不等于每个案例的效果都经过独立测评。",
+          "source": "南方日报（联合发布方）",
+          "url": "https://m.sohu.com/a/1113835768_100116740"
+        }
+      ]
+    },
+    {
+      "title": "AI 人物发言",
+      "items": [
+        {
+          "title": "澳大利亚总理赴迈阿密谈 AI，拟与企业讨论网络安全",
+          "summary": "阿尔巴尼斯在迈阿密当地 12 月 12 日的媒体问答中表示，他将在与主要 AI 企业负责人会面时，要求企业帮助防范网络攻击，而不是放大风险。这是他会前公开说明的议题，不是企业已经同意的措施。",
+          "source": "澳大利亚总理府实录",
+          "url": "https://www.pm.gov.au/media/doorstop-miami"
         }
       ]
     }
