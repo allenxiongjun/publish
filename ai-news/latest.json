@@ -1,46 +1,64 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "今天从一批数学手稿说起：机器能检查形式化证明，但证明里的命题是否准确对应原问题，还得单独核对。这个区别在软件开发里也有对应：智能体说测试通过，不代表它通过了独立验收。",
-  "note": "来源为 OpenAI 数学仓库、MIT 研究者复核页、Google Cloud 技术博客、阿里云官方文档、南方日报主办方发布及澳大利亚总理府实录。以北京时间 12 月 13 日至 14 日清晨为主要采集窗口，补录部分 12 月 12 日发布的材料及当日生效提醒；仅有日期的来源按原文标注，不推定具体时刻。",
+  "intro": "DeepSeek 更新了面向多步骤任务的 Flash 模型，韩国则把 AI 服务接进了电话、短信和电视。今天也看两种具体的能力检验：让智能体操作虚拟实验仪器，以及让模型写代码、调用工具完成动画。",
+  "note": "主要采集北京时间 12 月 14 日清晨至 15 日清晨的消息，补录即将生效的产品安排和相关预印本。来源为厂商公告和技术文档、韩欧政府发布、作者预印本及实测、CBS 原始访谈。仅注明日期的来源不推定具体发布时间。",
   "sections": [
     {
-      "title": "研究与评测",
+      "title": "模型与开发工具",
       "items": [
         {
-          "title": "OpenAI 公开 12 篇数学手稿，部分 Lean 证明已有独立复核",
-          "summary": "仓库 12 月 12 日增补手稿，涉及沙努尔猜想、abc 猜想和戴德金 ζ 函数的广义黎曼猜想。MIT 数学家 Andrew Sutherland 独立重跑了后者所在题组的检查，相关形式化命题通过了他报告的检查。他也指出，代码里的命题是否准确对应论文所声称的结论，是另一项需要核对的工作。",
-          "source": "OpenAI 数学仓库；MIT 复核：math.mit.edu/~drew/erh/",
-          "url": "https://github.com/openai/math/blob/main/history.md#december-12-2026"
-        }
-      ]
-    },
-    {
-      "title": "开发者动态",
-      "items": [
-        {
-          "title": "Google Cloud：智能体自己写的测试通过，独立验收仍可能失败",
-          "summary": "12 月 12 日的技术报告基于 1,300 多次评分实验。在其中一组实验里，37 次通过智能体自写测试的运行，有 27 次没过独立评分。这个比例属于该组实验，不是所有代码智能体的失败率。",
-          "source": "Google Cloud 技术博客",
-          "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding"
+          "title": "DeepSeek 更新 V4.1 Flash，网页、App 和 API 同步上线",
+          "summary": "DeepSeek 12 月 14 日发布 V4.1-Flash-1214，原 API 调用方式不变。官方称新版能并行调用工具，缩短多步骤任务的完成时间；实际效果仍取决于任务和工具配置。模型权重也已公开。",
+          "source": "DeepSeek 官方发布",
+          "url": "https://api-docs.deepseek.com/news/news261214/"
         },
         {
-          "title": "阿里云百炼决策模型预览版列入 12 月 14 日下线计划",
-          "summary": "官方文档列出的下线对象是 decision-model-preview。仍在调用这个模型 ID 的应用，可以提前排查依赖并测试替换。这个日期针对指定预览版本，不是整个百炼平台停服。",
-          "source": "阿里云百炼官方文档",
-          "url": "https://help.aliyun.com/zh/model-studio/decision-model-preview"
+          "title": "Claude Design 独立站到期，设计功能迁入 Claude",
+          "summary": "Anthropic 公告将 12 月 14 日列为独立站的关闭日期。新设计、设计系统和幻灯片改在 Claude 内以 Artifacts 形式创建；团队项目的迁移与访问受组织设置影响。",
+          "source": "Anthropic 官方更新日志",
+          "url": "https://claude.com/changelog/claude-design-has-moved-into-claude"
+        },
+        {
+          "title": "OpenAI 12 月 15 日停止接受新的自助微调任务",
+          "summary": "官方将新任务截止日从 2027 年 1 月 6 日提前到 12 月 15 日，控制台微调入口及相关任务查询接口也将停用。已微调模型仍可用于推理，直至相应的基础模型下线。这不是 Codex 额度调整。",
+          "source": "OpenAI API 官方文档",
+          "url": "https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning"
         }
       ]
     },
     {
-      "title": "产业应用",
+      "title": "产业与公共服务",
       "items": [
         {
-          "title": "广东公布 30 个 AI 应用案例，覆盖地铁与制造场景",
-          "summary": "12 月 12 日，大湾区人工智能与机器人产业大会公布评选结果。名单里的项目包括结合开源鸿蒙的智慧地铁车站、柔性分拣工作站等。名单是应用案例评选，不等于每个案例的效果都经过独立测评。",
-          "source": "南方日报（联合发布方）",
-          "url": "https://m.sohu.com/a/1113835768_100116740"
+          "title": "韩国计划 12 月 15 日推出三项面向公众的 AI 服务",
+          "summary": "韩国政府 12 月 14 日发布消息：SKT、Kakao 和 KT 计划于韩国时间 15 日上午 10 点（北京时间上午 9 点）开放服务。除网页和 App，部分服务还可通过电话、短信、聊天软件或电视使用。",
+          "source": "韩国政府政策简报",
+          "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977912"
+        },
+        {
+          "title": "欧盟研发报告：信息通信行业贡献全球样本研发增量的 81%",
+          "summary": "欧委会联合研究中心 12 月 14 日发布报告。全球研发投入最高的 2,500 家企业在 2025 年增加投入 880 亿欧元，信息通信软硬件行业贡献其中约 81%。报告将其与 AI 带动的算力、软件和芯片需求联系起来，但这不是 AI 专项支出的占比。",
+          "source": "欧盟委员会联合研究中心",
+          "url": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/health-energy-and-software-keep-eu-corporate-rd-growing-2026-12-14_en"
+        }
+      ]
+    },
+    {
+      "title": "研究与创作",
+      "items": [
+        {
+          "title": "研究者用 110 个虚拟物理实验测试 AI 智能体",
+          "summary": "《Physics First Exam》把五个领域的 110 项基础实验重建成可交互的 3D 实验室。智能体只能通过视觉界面操作并读取仪器。这篇 12 月 10 日提交的预印本测试的是模拟实验表现，不代表能独立操作真实实验室。",
+          "source": "作者预印本 · arXiv",
+          "url": "https://arxiv.org/abs/2612.17605"
+        },
+        {
+          "title": "开发者实测 Astra：动画背后是代码和渲染工具",
+          "summary": "Simon Willison 在 12 月 13 日发表实测，展示 GPT-6.3 Astra 如何编写渲染代码做动画、用 Blender 搭建镜头所需的 3D 场景。这是特定任务的创作记录，不是原生视频生成能力或同类模型排名。",
+          "source": "Simon Willison 本人实测",
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
         }
       ]
     },
@@ -48,10 +66,10 @@
       "title": "AI 人物发言",
       "items": [
         {
-          "title": "澳大利亚总理赴迈阿密谈 AI，拟与企业讨论网络安全",
-          "summary": "阿尔巴尼斯在迈阿密当地 12 月 12 日的媒体问答中表示，他将在与主要 AI 企业负责人会面时，要求企业帮助防范网络攻击，而不是放大风险。这是他会前公开说明的议题，不是企业已经同意的措施。",
-          "source": "澳大利亚总理府实录",
-          "url": "https://www.pm.gov.au/media/doorstop-miami"
+          "title": "Anthropic CEO 在 CBS 访谈中谈 AI 风险与用户自主权",
+          "summary": "当地时间 12 月 13 日播出的《60 Minutes》访谈中，Dario Amodei 表示，不应把 Claude 训练成替用户作决定的工具。他也说，自己对 AI 导致人类灭绝的概率判断远低于同事引用的 10%。这是个人风险判断，不是实测数据。",
+          "source": "CBS《60 Minutes》原始访谈",
+          "url": "https://www.cbsnews.com/video/dario-amodei-anthropic-ai-60-minutes-video-2026-12-13/"
         }
       ]
     }
