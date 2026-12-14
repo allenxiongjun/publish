@@ -1,5 +1,8 @@
 /* Shared finish for the chapter homepage and the project archive. */
 :root {
+  --mw-surface: 0 1px 3px rgb(27 21 44 / .055), 0 10px 26px -15px rgb(27 21 44 / .16);
+  --mw-float: 0 2px 5px -2px rgb(22 18 33 / .14), 0 12px 24px -10px rgb(22 18 33 / .18);
+  --mw-modal: 0 4px 12px rgb(15 11 27 / .09), 0 22px 60px -20px rgb(15 11 27 / .26);
   --studio-violet: #4b3798;
   --studio-deep: #272047;
   --studio-paper: #f9f7f3;
@@ -7,6 +10,67 @@
   --studio-title: "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
   --studio-ease: cubic-bezier(.22, .65, .27, 1);
 }
+
+html[data-studio-mode="moon"] {
+  --mw-surface: 0 1px 3px rgb(3 2 11 / .16), 0 12px 30px -16px rgb(3 2 11 / .34);
+  --mw-float: 0 2px 6px -2px rgb(3 2 11 / .23), 0 10px 22px -8px rgb(3 2 11 / .33);
+  --mw-modal: 0 4px 12px rgb(3 2 11 / .2), 0 24px 64px -20px rgb(3 2 11 / .46);
+}
+
+/* The glass tip and the lower left rim sit closest to the ground. */
+#home .home-orbit-space .home-ground {
+  --shade: 31 24 51;
+  --density: .13;
+  background:
+    radial-gradient(ellipse 12% 3% at 39% 92%, rgb(var(--shade) / var(--density)), transparent 100%),
+    radial-gradient(ellipse 17% 4% at 26% 89%, rgb(var(--shade) / var(--density)), transparent 100%),
+    radial-gradient(ellipse 40% 9% at 47% 90%, rgb(var(--shade) / var(--density)), transparent 100%);
+}
+html[data-studio-mode="moon"] #home .home-orbit-space .home-ground {
+  background:
+    radial-gradient(ellipse 13% 2.7% at 39% 92.2%, #03010cf2, transparent),
+    radial-gradient(ellipse 18% 4% at 23% 89.6%, #020213df, transparent),
+    radial-gradient(ellipse 31% 6% at 46% 92%, #040312bf, transparent),
+    radial-gradient(ellipse 30% 10% at 60% 89%, #9366eb50, transparent),
+    radial-gradient(ellipse 26% 9% at 27% 90%, #525bff42, transparent);
+}
+#home .hero-stage .home-ground .ground-reflection {
+  display: none;
+}
+html[data-studio-mode="moon"] #home .hero-stage .home-ground .ground-reflection {
+  display: block;
+  position: absolute;
+  inset: 91% 0 auto;
+  width: 100%;
+  height: 29%;
+  aspect-ratio: auto;
+  object-fit: fill;
+  transform: scaleY(-1);
+  filter: blur(clamp(4px, .55vw, 9px));
+  opacity: .38;
+  mask-image: linear-gradient(to top, #000 0%, #0009 19%, transparent 48%);
+}
+#home .home-orbit-links .home-orbit-card {
+  box-shadow: var(--mw-surface);
+  border-color: rgb(255 255 255 / .48);
+}
+#home .home-orbit-links .home-orbit-card:is([data-plane="front"], :hover, :focus-visible) {
+  box-shadow: var(--mw-float);
+}
+#chapters #moon .moon-letter,
+#chapters #cut .edit-suite,
+#chapters #dream .dream-room,
+html[data-studio-mode] #chapters #weave #sphere-preview {
+  box-shadow: var(--mw-surface);
+}
+#chapters #cut .edit-preview .preview-frame,
+#chapters #dream .dream-lens { box-shadow: none; }
+#chapters #dream .lens-boundary {
+  box-shadow: 0 0 0 1px rgb(14 10 26 / .23), inset 0 0 9px rgb(255 255 255 / .15);
+}
+#chapters dialog.work-panel, #paper-dialog, dialog#ai-news-reader,
+body.studio-site .qr-modal .qr-card { box-shadow: var(--mw-modal) !important; }
+body.studio-site :is(.toast, .to-top, .drawer.open) { box-shadow: var(--mw-float) !important; }
 
 body:has(#chapters) { background: var(--studio-paper); }
 #sticky-head { background: var(--studio-paper); }

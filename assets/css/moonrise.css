@@ -1,0 +1,118 @@
+#studio-outro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: clamp(350px, 39vw, 560px);
+  padding: 88px 0 112px;
+  color: #f8f4ee;
+  background: radial-gradient(ellipse 65% 75% at 50% 83%, #8872a3, #363057 48%, #18182e 77%, #0e101e);
+}
+.lunar-sky, .lunar-stars { position: absolute; inset: 0; pointer-events: none; }
+.lunar-sky { z-index: -1; }
+.lunar-stars i {
+  position: absolute;
+  width: 1.4px;
+  height: 1.4px;
+  background: #fff;
+  border-radius: 50%;
+}
+.lunar-stars i:nth-child(7n) { box-shadow: 0 0 6px 1px #ffe2bc99; width: 2px; height: 2px; }
+.lunar-horizon {
+  position: absolute;
+  top: 72%;
+  left: 50%;
+  width: max(175%, 880px);
+  height: clamp(400px, 53vw, 850px);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side, #0a0b15 76%, #101022 91%, #292541 98%, #564766 99.6%, #e7c4a2);
+  box-shadow: 0 -1px 1px #f5ddcf, 0 -6px 22px #ffd6a94d, 0 -25px 64px #ad8cfc47;
+}
+.lunar-horizon::before {
+  content: "";
+  position: absolute;
+  width: 30%;
+  height: 60px;
+  left: 35%;
+  top: -31px;
+  background: radial-gradient(ellipse 50% 6%, #fffce9, transparent),
+              radial-gradient(ellipse 34% 47%, #ffdfb699, transparent);
+}
+#outro-lockup { text-align: center; max-width: 90vw; }
+#studio-outro .outro-title {
+  display: flex;
+  justify-content: center;
+  gap: .23em;
+  font: 400 min(calc(clamp(44px,6vw,90px) * var(--studio-outro-width,1)), calc(66vw / var(--letters))) / 1.25 var(--studio-title);
+}
+.lunar-name {
+  margin-top: 18px;
+  font: 400 clamp(12px, 1.15vw, 18px)/1.5 Georgia, serif;
+  letter-spacing: .54em;
+  padding-left: .54em;
+  color: #e1d4cc;
+}
+#studio-outro .studio-outro-copy { white-space: pre-line; margin: 12px auto 0; max-width: 38em; }
+.lunar-links {
+  position: absolute;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#studio-outro .lunar-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+  font-size: 14px;
+  color: #dedbea;
+}
+.lunar-links a::after { content: "↗"; font-size: 18px; }
+.lunar-links .outro-top::after { content: "↑"; }
+#studio-outro .lunar-links a:hover { color: #ffdeb9; }
+#studio-outro a:focus-visible { outline: 2px solid #ffe4cb; outline-offset: 3px; }
+/* The same horizon catches the first light in day mode. */
+html:not([data-studio-mode="moon"]) #studio-outro {
+  color: #302c50;
+  background:
+    radial-gradient(ellipse 49% 35% at 50% 75%, #fffadf, #ffe6ce88 52%, transparent 100%),
+    linear-gradient(#cbd8ef, #e7e5f4 40%, #f9e2db 73%, #fff2df);
+}
+html:not([data-studio-mode="moon"]) .lunar-stars { display: none; }
+html:not([data-studio-mode="moon"]) .lunar-horizon {
+  background: radial-gradient(ellipse closest-side, #eeeefa 60%, #daddec 88%, #eee4e6 97%, #ffefda 99.6%, #fffdf6);
+  box-shadow: 0 -1px 1px #fff, 0 -5px 15px #fff9e3, 0 -20px 45px #ffcb8666;
+}
+html:not([data-studio-mode="moon"]) .lunar-horizon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  width: clamp(60px, 6.5vw, 108px);
+  aspect-ratio: 2;
+  border-radius: 100% 100% 0 0 / 200% 200% 0 0;
+  background: linear-gradient(#fffefa, #fff9d9);
+  box-shadow: 0 -5px 26px #fff6c6, 0 -10px 48px #ffc572a6;
+}
+html:not([data-studio-mode="moon"]) .lunar-name { color: #66536a; }
+html:not([data-studio-mode="moon"]) #studio-outro .lunar-links a { color: #373551; }
+html:not([data-studio-mode="moon"]) #studio-outro .lunar-links a:hover { color: #67459a; }
+html:not([data-studio-mode="moon"]) #studio-outro a:focus-visible { outline-color: #50378c; }
+@media (max-width: 600px) {
+  .lunar-links { bottom: 10px; }
+  .lunar-stars i:nth-child(even) { display: none; }
+  .lunar-horizon { top: 69%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .moon-risen .lunar-horizon { animation: horizon-rise calc(1.45 * var(--rise)) cubic-bezier(.2,.7,.25,1) backwards; }
+  .moon-risen .outro-title span { animation: moon-sign var(--rise) cubic-bezier(.2,.65,.2,1) calc(var(--rise) * var(--delay) * .52) backwards; }
+  .moon-risen .lunar-name { animation: moon-sign calc(var(--rise) * .7) ease-out calc(var(--rise) * .42) backwards; }
+  .lunar-links a::after { transition: transform .25s ease; }
+  .lunar-links a:hover::after { transform: translateY(-3px); }
+}
+@keyframes horizon-rise { from { translate: 0 38px; opacity: .5; } }
+@keyframes moon-sign { from { translate: 0 14px; opacity: 0; filter: blur(5px); } }
