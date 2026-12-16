@@ -1,129 +1,88 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "今天重点看两类变化：聊天助手开始在后台或桌面替人执行任务，视频和 3D 工具则在尝试让更长的镜头和局部精修进入日常工作。另有两份企业研究，值得区分用量变化和生产率变化。",
-  "note": "主要采集北京时间 12 月 15 日清晨至 16 日清晨可核实的动态，补入部分仅标注当地 12 月 14 日的首发公告。来源为产品团队公告和帮助文档、企业研究、技术博客及梵蒂冈记者会原文；未标时分的页面不推定具体发布时间。",
+  "intro": "今天值得看的是 AI 怎么进入具体工作：视频插件把分镜、生成和基础编辑接在一起，办公工具让修改更容易逐项审核，英国政府也公布了办公助手的实际使用评估。",
+  "note": "主要采集北京时间 12 月 16 日清晨至 17 日清晨可核实的动态，补入部分仅标注当地 12 月 15 日的原始发布。来源为厂商公告、开发者更新日志、研究团队博客和英国政府报告；未注明时分的来源不推定具体发布时间。",
   "sections": [
     {
-      "title": "产品与开发工具",
+      "title": "模型与创作工具",
       "items": [
         {
-          "title": "OpenAI 推出 Skydive，先让 Mac 用户用语音操作桌面",
-          "summary": "OpenAI 12 月 14 日公布 Skydive：用户可用语音或文字指挥 ChatGPT 点击、输入和切换应用，也可随时接管。首批覆盖部分地区的 Pro 用户及全球 Business Premium 用户，Windows 尚未开放。",
-          "source": "OpenAI 官方公告",
-          "url": "https://openai.com/index/meet-skydive/"
+          "title": "火山方舟发布 Seed 2.2 Turbo，交互世界模型开始邀测",
+          "summary": "火山方舟上架 Seed 2.2 Turbo 和面向编程的 Coze 2.2 Turbo。同期公布的 Seed-World 1.0 Preview 支持用键鼠、文字和拖拽轨迹改变实时生成的场景；其 API 仍需申请邀测。",
+          "source": "火山方舟",
+          "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement"
         },
         {
-          "title": "新版 Gemini 智能体先在四国上线，任务可在后台继续",
-          "summary": "Google 公布，新版智能体先向美国、加拿大、澳大利亚和韩国的合资格用户推出。它把聊天、日程和后台任务放进同一对话，发送消息或完成购买等重要操作仍需用户确认；具体功能的地区范围各不相同。",
-          "source": "Google 官方博客 · Josh Woodward",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+          "title": "Gemini Decision 2 为图片、音视频和文档直接打分",
+          "summary": "新版模型对预设选项返回概率，而不是生成一段答案，可用于评价视频画面或按规则审阅文档。Google 称新版比上一代更快，输入单价不变；企业端为公开预览。",
+          "source": "Google DeepMind",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
         },
         {
-          "title": "ChatGPT 逐步合并 Chat 和 Work，Codex 仍有独立入口",
-          "summary": "OpenAI 说明，合并界面 12 月 14 日先从 Pro 开始，计划 15 日扩至符合条件的自助 Business 工作区及更多 Plus 用户。共享额度随方案和开通状态而异，不能把这次界面更新等同于所有账户重置。",
-          "source": "OpenAI 帮助中心",
-          "url": "https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-chatgpt-and-codex"
+          "title": "PixVerse 把 V7 和基础视频编辑接入 ChatGPT 插件",
+          "summary": "继 V7 发布后，PixVerse 12 月 16 日升级插件。连接插件后，可以在同一对话里整理分镜、生成视频，再做背景移除或画面缩放等基础处理。",
+          "source": "PixVerse",
+          "url": "https://pixverse.ai/en/blog/pixverse-upgrades-chatgpt-plugin-with-v7"
         },
         {
-          "title": "苹果在中国大陆开放多项 Apple Intelligence 功能",
-          "summary": "苹果支持文档显示，升级到 iOS、iPadOS 或 macOS 27.3 后，符合条件的中国大陆用户可使用多项功能，并可自愿为 Siri、写作工具和视觉智能接入通义千问。",
-          "source": "Apple 官方支持",
-          "url": "https://support.apple.com/en-ke/127035"
-        },
-        {
-          "title": "Claude 支持用一句描述创建手机桌面小组件",
-          "summary": "Anthropic 12 月 14 日公布测试功能：可在 Claude 手机应用里描述想要的小组件，再加到主屏幕，例如项目截止日倒计时。测试版面向 Pro、Max 和 Ultra 用户。",
-          "source": "Anthropic 官方公告",
-          "url": "https://claude.com/resources/articles/make-widgets"
-        },
-        {
-          "title": "Claude Enterprise 开始测试自动选模型",
-          "summary": "符合条件的企业可由管理员开启 Auto。系统根据新对话的第一条消息选择 Haiku、Sonnet 或 Opus 及推理强度；路由本身不另收费，对话按所选模型的标准费率计费。",
-          "source": "Anthropic 官方公告",
-          "url": "https://claude.com/resources/articles/auto-model-router"
-        },
-        {
-          "title": "日本 Sakana AI 发布 Sakana Code 和 Fugu Max v2",
-          "summary": "团队将编程工具与模型组合发布，并分别评估模型和工具配置。官方公布了每项任务的成本及成功率，也明确部分试验条件不一致，未纳入对比表。",
-          "source": "Sakana AI 官方技术博客",
-          "url": "https://sakana.ai/sakana-code-release/"
+          "title": "Diffusers.js 让浏览器用本机显卡生成图片、短视频和音乐",
+          "summary": "Hugging Face 发布开源预览版。它通过 WebGPU 在本机运行部分扩散模型，不需要推理服务器；首次使用仍须下载模型权重，能否运行取决于浏览器和显卡。",
+          "source": "Hugging Face",
+          "url": "https://huggingface.co/blog/diffusersjs"
         }
       ]
     },
     {
-      "title": "视频与三维创作",
+      "title": "办公与开发工具",
       "items": [
         {
-          "title": "可灵 4.5 预览版：单次最长生成 45 秒",
-          "summary": "可灵官方页面显示，4.5 预览版支持以文字或图片为输入，一次生成最长 45 秒的视频。这里说的是单次生成上限，不是每条视频都能稳定保持同等质量。",
-          "source": "Kling AI 官方功能页",
-          "url": "https://kling.ai/feature/kling-4-5-preview"
+          "title": "Codex CLI 0.178.0 给 Windows 加上云端对话入口",
+          "summary": "Windows 用户可通过实验性的 /agents 打开 Codex 云端对话，在云端对话中可以用 $ 选择可用技能。这是 CLI 功能更新，不是账户用量重置。",
+          "source": "OpenAI Codex 发布说明",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
         },
         {
-          "title": "PixVerse 发布 V7，面向规模化视频制作",
-          "summary": "PixVerse 12 月 15 日发布新旗舰模型 V7，重点是提高生成效率与可控性。官方引用 Artificial Analysis 的人类偏好榜单；偏好排名不等于每种素材或镜头都更适合这个模型。",
-          "source": "PixVerse 官方公告",
-          "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7"
+          "title": "腾讯 CodeBuddy 更名为 WorkBuddy Code，企业账单名称同步切换",
+          "summary": "北京时间 12 月 16 日起，账单上的相关计费项统一为 Tencent WorkBuddy Enterprise。此次更名不改变计费规则、单价或产品功能。",
+          "source": "腾讯云",
+          "url": "https://cloud.tencent.com/announce/detail/2609"
         },
         {
-          "title": "字节 Seed3D 3.0 支持多视角参考和局部精修",
-          "summary": "字节 Seed 团队 12 月 14 日公布新版 3D 生成模型。用户可选几何细节档位、提供不同视角的参考图，也能对拆分后的单个部件单独调整。",
-          "source": "字节跳动 Seed 官方博客",
-          "url": "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control"
+          "title": "Claude Code 开始测试语音对话",
+          "summary": "Anthropic 的 12 月 15 日更新显示，Claude Code 网页和桌面端加入语音对话测试，覆盖 Pro、Max、Ultra 和 Team 方案。",
+          "source": "Anthropic 更新日志",
+          "url": "https://claude.com/changelog/voice-conversations-in-claude-code"
+        },
+        {
+          "title": "Claude 在 PowerPoint 并行生成多页，在 Word 集中显示修订",
+          "summary": "Anthropic 12 月 16 日更新了两项办公功能：PowerPoint 可同时生成多页幻灯片，Word 可把对带修订文档的修改汇总起来，供用户逐条接受或拒绝。",
+          "source": "Anthropic 更新日志",
+          "url": "https://claude.com/changelog"
+        },
+        {
+          "title": "Hugging Face 分词库发布 1.0，迁移仍需检查结果",
+          "summary": "新版分词库支持 Python、Rust 和 JavaScript。团队报告，特定测试下速度最高可达旧版的 50 倍，约 99.99% 的编码结果保留相同词元编号；这不代表每种输入或工作负载都一样。",
+          "source": "Hugging Face",
+          "url": "https://huggingface.co/blog/tokenizers-v1-release"
         }
       ]
     },
     {
-      "title": "产业与研究",
+      "title": "研究与应用评估",
       "items": [
         {
-          "title": "Cloudflare 公布逾 86 亿美元的七年 AI 基础设施协议",
-          "summary": "Cloudflare 12 月 14 日称，协议约 79 亿美元用于 CPU 算力基础设施，另含超过 7.5 亿美元的云服务承诺。公告未披露这家美国 AI 客户的名称。",
-          "source": "Cloudflare 官方新闻稿",
-          "url": "https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-86-billion-agreement-with-leading-ai-company/"
+          "title": "NVIDIA 与 Kumo 发布结合表格和文字说明的预测模型",
+          "summary": "该研究模型同时读取数据表、列名含义和预测任务说明。团队的实验显示，相关说明可减少获得准确预测所需的示例行数；权重和模型代码已公开。",
+          "source": "NVIDIA 研究团队",
+          "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"
         },
         {
-          "title": "OpenAI 企业报告：样本中智能体类产品用量占比上升",
-          "summary": "OpenAI 12 月 15 日发布报告称，截至 11 月底，ChatGPT Work、Codex 和 Dots 等产品占其企业样本输出 token 的 76%，半年前为 38%。这是平台自身样本的输出用量，不是企业采用率。",
-          "source": "OpenAI 企业研究报告",
-          "url": "https://openai.com/index/enterprise-ai-in-2027/"
-        },
-        {
-          "title": "Anthropic 研究发现高 AI 暴露行业的生产率增长更快",
-          "summary": "Anthropic 12 月 15 日发布《Undercurrents》。报告在美国行业数据中发现，更易受 AI 影响的行业劳动生产率增长较快，但远程工作、利率和贸易变化等因素同时存在，不能据此把增幅归因于 AI。",
-          "source": "Anthropic Economic Index",
-          "url": "https://www.anthropic.com/research/economic-index-december-2026-report"
-        },
-        {
-          "title": "Google、DeepMind 和 MIT 团队观察科研人员怎样用 AI",
-          "summary": "12 月 15 日公布的研究涵盖逾 100 万条去标识的 Gemini 科学交互、18.5 万次 Antigravity 科研工作流，以及对逾 1,600 名科学家的调查。它描述了样本中的用法，不代表所有科研人员。",
-          "source": "Google 官方研究博客",
-          "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
-        },
-        {
-          "title": "Meta 推出辅助证明代码性质的工具",
-          "summary": "Meta 研究团队 12 月 14 日介绍把程序验证方法引入 Lean 的研究，并发布辅助生成证明的 code-proof。形式验证可以检查一条明确写出的性质，但不等于证明整个软件没有漏洞。",
-          "source": "Meta AI 官方研究博客",
-          "url": "https://research.meta.ai/blog/code-proof-for-everybody"
-        }
-      ]
-    },
-    {
-      "title": "AI 人物发言",
-      "items": [
-        {
-          "title": "玛丽亚·雷萨呼吁为高风险 AI 用途设定有约束力的红线",
-          "summary": "菲律宾记者、诺贝尔和平奖得主玛丽亚·雷萨 12 月 15 日在梵蒂冈记者会上呼吁，让高风险人工智能用途受到有约束力的规则和人类监督。这是她在发布会上的倡议，不是已经生效的国际规则。",
-          "source": "梵蒂冈新闻办公室 · 发布会原文",
-          "url": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/12/15/261215c.html"
-        },
-        {
-          "title": "OpenAI 研究文章：模型可以辅助实验，人仍须能解释和审核结果",
-          "summary": "OpenAI 12 月 14 日发表署名文章，称公司不追求完全递归自我改进。文章主张，在把新方法用于大规模训练前，应由负责人解释证据，并由研究人员审查安全论证。这是公司公布的研究方针。",
-          "source": "OpenAI 官方研究文章",
-          "url": "https://openai.com/index/preserving-human-understanding/"
+          "title": "英国内政部公布约 9800 人参与的 Copilot 评估",
+          "summary": "报告于 12 月 15 日公布。研究于 2025 年 5 至 12 月开展，结合受控测试、使用数据、问卷和访谈，分别考察办公助手对工作效率、工作质量及无障碍体验的影响。",
+          "source": "英国政府 · 内政部",
+          "url": "https://www.gov.uk/government/publications/m365-copilot-evaluation-report"
         }
       ]
     }
