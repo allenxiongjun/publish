@@ -1,42 +1,24 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "今天看三件事：Mistral 发布两款开放权重模型，Gemini 的实时对话能边看边听边说，视频创作工具则从生成单个镜头走向续接和多场景编辑。另附儿童 AI 隐私监管进展，以及一则 Kimi Code 模型迁移提醒。",
-  "note": "本期主要收录北京时间 12 月 17 日至 18 日清晨核验的动态，补录原站标注 12 月 16 日、上期未收录的公告。来源为产品公告、官方文档、研究报告、大会实录和监管机构文件；原文仅标日期时不推算发布时间。",
+  "intro": "实时 AI 有两项新进展：OpenAI 把双工视频带进 API，Thinking Machines Lab 开放了实时互动模型的体验入口。另一边，开发者工具在改善代码审查和数据分析，研究团队开始量化一个更难的问题：AI 做了哪些决定，人还能不能说清楚？",
+  "note": "本期主要收录北京时间 12 月 18 日至 19 日清晨核验的动态，补录部分原站标注 12 月 17 日、上期未收录的发布。来源为厂商公告、官方版本记录、研究团队博客和高校公告；原文仅标日期时不推算具体时间。",
   "sections": [
     {
-      "title": "模型与创作",
+      "title": "实时交互",
       "items": [
         {
-          "title": "Mistral 5 发布 Flash 和 Nano 两个开放权重版本",
-          "summary": "Mistral 于 12 月 17 日发布两款模型。Flash 面向编程和智能体工作流，Nano 针对高频、低延迟任务；两者均采用 Mistral 自家的开放权重许可，不等同于无条件商用。",
-          "source": "Mistral",
-          "url": "https://mistral.ai/news/mistral-5/"
+          "title": "OpenAI 发布支持双工视频的 GPT‑Live‑1.2",
+          "summary": "12 月 18 日，OpenAI 宣布开发者可在 API 中使用 GPT‑Live‑1.2。模型能同时听、说并接收实时视频；此次另新增 10 款 API 语音，涉及普通话、西班牙语等六种语言或口音。",
+          "source": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/"
         },
         {
-          "title": "Gemini Live 新模型可边看边听边说",
-          "summary": "Google 公布 Gemini Live 1 和 Live Duplex 1。Duplex 1 可在实时画面中同时听、看、说，也能处理用户插话；Live 1 则面向多语言语音应用。两者均提供开发者入口，移动端功能分批推出。",
-          "source": "Google 官方博客",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
-        },
-        {
-          "title": "火山引擎发布 Seedance 2.6 旗舰版和 Flash 版",
-          "summary": "火山引擎在 12 月 16 日的 FORCE 大会上发布新一代豆包视频模型。官方展示了参考素材生成、视频编辑和片段延长，披露有两个版本；大会发布不等于所有用户已经能调用。",
-          "source": "火山引擎大会实录",
-          "url": "https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh"
-        },
-        {
-          "title": "Meta 的 Muse Video 2 可生成带同步声音的片段",
-          "summary": "Meta 发布 Muse Video 2 和 Muse Image 2。新视频模型单段最长 30 秒，可生成同步声音，也可参考画面续接片段；新图像模型支持继续修改已有画面。",
-          "source": "Meta Newsroom",
-          "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
-        },
-        {
-          "title": "阿里云 HappyWan Prime 文档新增 4K HDR 输出说明",
-          "summary": "阿里云 12 月 17 日更新模型规格：HappyWan Prime 支持 4K HDR，也支持首尾帧控制、参考素材生成和视频续接。文档所列最长时长为 45 秒，具体分辨率和时长仍要看任务设置。",
-          "source": "阿里云百炼",
-          "url": "https://www.alibabacloud.com/help/en/model-studio/happywan-prime"
+          "title": "Inkling Interaction 开放实时互动体验",
+          "summary": "Thinking Machines Lab 于 12 月 17 日发布 Inkling Interaction。模型可在同一会话中听、说、看视频，并处理工具返回的信息；体验入口与开发者 API 分开，API 先向一批设计合作伙伴开放，其他开发者可加入候补名单。",
+          "source": "Thinking Machines Lab",
+          "url": "https://thinkingmachines.ai/news/inkling-interaction/"
         }
       ]
     },
@@ -44,79 +26,57 @@
       "title": "开发工具与应用",
       "items": [
         {
-          "title": "Dify Cloud 加入实时协作和外部智能体公测",
-          "summary": "Dify Cloud 1.21.0 支持团队成员编辑同一画布，并可在工作流中调用外部智能体；还新增筛选后导出 CSV 日志。协作功能受套餐限制，外部智能体仍在公测。",
-          "source": "Dify 官方博客",
-          "url": "https://www.dify.ai/blog/dify-cloud-1-21-0"
+          "title": "Claude Code 新版可一次审查多层分支",
+          "summary": "Claude Code v2.1.352 支持一次审查当前分支及其所依赖的分支，并按分支整理发现；多仓库会话的差异视图也新增了标签页。",
+          "source": "Anthropic · GitHub",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
         },
         {
-          "title": "Claude API 开始测试用 Claude 账号登录第三方应用",
-          "summary": "Anthropic 的平台更新说明显示，开发者可给连接器、网站或应用加入 Claude 账号登录，让用户用已有账号注册或登录。功能仍为测试版。",
-          "source": "Claude Platform Docs",
-          "url": "https://platform.claude.com/docs/en/release-notes/overview#december-16-2026"
+          "title": "NVIDIA Auto-Ontology 让分析智能体共用业务定义",
+          "summary": "NVIDIA 于 12 月 17 日介绍 Auto-Ontology：把业务概念映射到底层数据，让不同分析应用沿用同一套口径。例如，团队可以为「未结发票」统一定义，而不必每次提问都重新解释。",
+          "source": "NVIDIA 技术博客",
+          "url": "https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology"
         },
         {
-          "title": "Kimi Code 将于今晚 20:00 下线两个旧模型入口",
-          "summary": "Kimi Code 文档列明，K3 与 K3 256K 将于北京时间 12 月 18 日 20:00 从 Kimi Code Plan 下线。仍在配置中指定 k3 或 k3-256k 的用户可切换到 K3.1 Pro 或其他可用模型；这不是 Kimi 全平台下线通知。",
-          "source": "Kimi Code 官方文档",
-          "url": "https://www.kimi.com/code/docs/"
+          "title": "IBM 更新 Granite Switch 的任务路由能力",
+          "summary": "IBM 发布 Granite Switch 4.1.2，更新了判断请求该直接回答还是转交专门智能体的适配器，并提供澄清问题、检查答案能否由资料支持等可独立调用的功能。",
+          "source": "IBM Granite · Hugging Face",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+        },
+        {
+          "title": "Ai2 将 Molmo 3 的图像分割带进 vLLM",
+          "summary": "Ai2 于 12 月 17 日说明如何用插件在 vLLM 中支持 Molmo 3。模型除了回答图像问题，还能直接指出目标的位置，或输出目标区域的遮罩，不必把坐标先写成一串文字。",
+          "source": "Ai2 · Hugging Face",
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm"
         }
       ]
     },
     {
-      "title": "科研与机器人",
+      "title": "研究与评估",
       "items": [
         {
-          "title": "Anthropic 开放科学假设目录，拟提供最高 1 亿美元资助",
-          "summary": "Claude Conjectures 从模型辅助提出的候选假设中选了数百项供研究人员审查。Anthropic 宣布拟提供最高 1 亿美元研究资助；目录中的条目是待检验的假设，不是已经证实的发现。",
-          "source": "Anthropic",
-          "url": "https://www.anthropic.com/conjectures"
-        },
-        {
-          "title": "Physical Intelligence 发布面向长任务的机器人模型 π₁",
-          "summary": "研究团队公布 π₁ 的报告和演示。模型在训练中把高层任务理解与机器人动作结合，用来完成由多个步骤组成的操作；演示结果不等于在任意设备或环境中都能复现。",
-          "source": "Physical Intelligence",
-          "url": "https://www.pi.website/blog/pi1"
-        },
-        {
-          "title": "Perplexity 开放多智能体研究模型 Hydra 1 Flash 的权重",
-          "summary": "Perplexity 公布 Hydra 研究及 Hydra 1 Flash 权重，探索让多个智能体协作完成资料研究。公开权重的是 Flash 版本，不是 Hydra 系列全部模型。",
-          "source": "Perplexity Frontier Research",
-          "url": "https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research"
-        }
-      ]
-    },
-    {
-      "title": "AI 人物发言",
-      "items": [
-        {
-          "title": "梁汝波谈字节 AI 投入：长期做企业服务",
-          "summary": "字节跳动 CEO 梁汝波在 12 月 16 日的 FORCE 大会上表示，企业服务是核心业务，未来将继续投入，并披露了豆包工作和飞书的经营数字。相关数据为公司口径，不是第三方审计结论。",
-          "source": "火山引擎演讲实录",
-          "url": "https://docs.volcengine.com/docs/force/01-ai-inspires-creation?lang=zh"
-        }
-      ]
-    },
-    {
-      "title": "治理与公共应用",
-      "items": [
-        {
-          "title": "美国 FTC 就儿童默认启用 Gemini 宣布 10 亿美元拟议和解",
-          "summary": "FTC 指控 Google 未充分告知家长便默认启用部分面向儿童的 Gemini 功能。拟议命令要求提供不含相关 AI 对话功能的搜索选项和家长控制，须经联邦法院批准签署后才生效。",
-          "source": "美国联邦贸易委员会",
-          "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law"
-        },
-        {
-          "title": "欧盟科学专家组建议协商限制 AI 研发自动化",
-          "summary": "独立专家组于 12 月 17 日发表意见，建议寻求国际共识，在验证安全性前对高度自动化的 AI 研发和递归自我改进设置限制。这是专家建议，不是欧盟委员会立场或已生效的规定。",
-          "source": "欧盟委员会数字战略网站",
-          "url": "https://digital-strategy.ec.europa.eu/en/library/eu-ai-scientific-panel-publishes-opinion-ai-rd-automation-and-recursive-self-improvement"
-        },
-        {
-          "title": "OpenAI 发布 2026 年全球选举复盘",
-          "summary": "报告总结了该公司在多地选举期间提供投票信息、应对滥用和与新闻机构合作的做法。它是平台对自身工作与观察的回顾，不代表对选举整体影响的独立评估。",
+          "title": "OpenAI 研究：人能否识别 Codex 替自己做的研究决定",
+          "summary": "OpenAI 分析了约 15 万个内部会话上下文，并请研究人员辨认 Codex 在近期工作中做过的实验设计决定。这项研究衡量的是内部使用中的人工监督，不能直接推及其他团队或任务。",
           "source": "OpenAI",
-          "url": "https://openai.com/index/global-post-election-report/"
+          "url": "https://openai.com/index/human-oversight-of-ai-research/"
+        },
+        {
+          "title": "Hugging Face 梳理 72 家第三方 AI 评估机构",
+          "summary": "研究团队公布了互动名录，并区分发布前测试和驻场评估等参与方式。按可查公开资料，72 家中有 31 家获得过发布前或驻场接触机会，其中 25 家总部位于美国或英国。",
+          "source": "Hugging Face 研究团队",
+          "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem"
+        },
+        {
+          "title": "SmolSwarm 研究如何让小模型更有效地协作",
+          "summary": "研究团队用小模型组队解决问题，再让模型学习成功协作的过程。作者报告，在他们的实验设置下，训练后的团队可用更少的推理文本达到更大团队的表现；这不是所有任务的通用结论。",
+          "source": "SmolSwarm 研究团队 · Hugging Face",
+          "url": "https://huggingface.co/blog/smolswarm"
+        },
+        {
+          "title": "清华与蚂蚁集团成立可信人机协同联合研究中心",
+          "summary": "清华计算机系于 12 月 18 日发布消息：双方已于 12 月 16 日为中心揭牌，拟围绕通用人工智能基础设施、AI 与智能体安全、人机交互开展研究。",
+          "source": "清华大学计算机科学与技术系",
+          "url": "https://www.cs.tsinghua.edu.cn/info/1088/7445.htm"
         }
       ]
     }
