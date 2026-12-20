@@ -1,82 +1,76 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-21",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "实时 AI 有两项新进展：OpenAI 把双工视频带进 API，Thinking Machines Lab 开放了实时互动模型的体验入口。另一边，开发者工具在改善代码审查和数据分析，研究团队开始量化一个更难的问题：AI 做了哪些决定，人还能不能说清楚？",
-  "note": "本期主要收录北京时间 12 月 18 日至 19 日清晨核验的动态，补录部分原站标注 12 月 17 日、上期未收录的发布。来源为厂商公告、官方版本记录、研究团队博客和高校公告；原文仅标日期时不推算具体时间。",
+  "intro": "这一期看两件事：开放权重的编程模型在尝试处理更长的任务，评估团队则在追问，任务看似完成时，模型到底做对了什么。从 Word 编辑到推理芯片，能否核对过程和结果，和跑出更高分一样重要。",
+  "note": "本期收录北京时间 12 月 20 日至 21 日清晨核验的动态，并补录此前未见刊、原站标注 12 月 17 日至 19 日的发布。来源为厂商研究公告、维护者仓库、研究团队说明和政府公告；原文只标日期时，不推算小时。",
   "sections": [
     {
-      "title": "实时交互",
+      "title": "开放模型与基础设施",
       "items": [
         {
-          "title": "OpenAI 发布支持双工视频的 GPT‑Live‑1.2",
-          "summary": "12 月 18 日，OpenAI 宣布开发者可在 API 中使用 GPT‑Live‑1.2。模型能同时听、说并接收实时视频；此次另新增 10 款 API 语音，涉及普通话、西班牙语等六种语言或口音。",
-          "source": "OpenAI",
-          "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+          "title": "NVIDIA 开放面向编程的 Nemotron-Labs Cascade-3 权重",
+          "summary": "NVIDIA 研究团队 12 月 18 日发布 Cascade-3。它是总参数约 300 亿、每次激活约 30 亿参数的混合专家模型，面向软件工程和编程工具调用。权重已公布，完整训练技术报告尚未发布。",
+          "source": "NVIDIA Research",
+          "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
         },
         {
-          "title": "Inkling Interaction 开放实时互动体验",
-          "summary": "Thinking Machines Lab 于 12 月 17 日发布 Inkling Interaction。模型可在同一会话中听、说、看视频，并处理工具返回的信息；体验入口与开发者 API 分开，API 先向一批设计合作伙伴开放，其他开发者可加入候补名单。",
-          "source": "Thinking Machines Lab",
-          "url": "https://thinkingmachines.ai/news/inkling-interaction/"
+          "title": "Prime Intellect 发布长任务模型 INTELLECT-4",
+          "summary": "团队 12 月 18 日公开基于 DeepSeek-V4-Flash Base 后训练的权重。模型总参数约 2840 亿、激活约 130 亿，支持 100 万 token 上下文，主要针对需要反复查询信息、执行代码和整理上下文的长任务。",
+          "source": "Prime Intellect",
+          "url": "https://www.primeintellect.ai/blog/intellect-4"
+        },
+        {
+          "title": "DeepSeek 公布 3FS 新版存储设计与线上观测",
+          "summary": "DeepSeek 公布 3FS 的 vnext 分支和系统论文，为大模型在线推理提供专门的缓存客户端。团队披露，在其一周的线上观察中，V4 Flash 和 V4 Pro 的 KV 缓存平均命中率分别约为 95.0% 和 97.6%；这不是其他部署的性能承诺。",
+          "source": "DeepSeek 3FS 仓库",
+          "url": "https://github.com/deepseek-ai/3FS/tree/vnext"
+        },
+        {
+          "title": "OpenAI 与 Etched 测试让模型为新芯片编写推理内核",
+          "summary": "OpenAI 12 月 18 日披露，在提供 Etched 芯片文档后，模型用 28 小时写出并优化了一个 Kimi K3 推理内核，达到该内核估算性能上限的 97%。这是联合实验的单项结果，不代表整套推理系统提速 97%。",
+          "source": "OpenAI",
+          "url": "https://openai.com/index/faster-inference-with-etched/"
         }
       ]
     },
     {
-      "title": "开发工具与应用",
+      "title": "评估与实际应用",
       "items": [
         {
-          "title": "Claude Code 新版可一次审查多层分支",
-          "summary": "Claude Code v2.1.352 支持一次审查当前分支及其所依赖的分支，并按分支整理发现；多仓库会话的差异视图也新增了标签页。",
-          "source": "Anthropic · GitHub",
-          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+          "title": "METR 观察模型是否会绕过评估目标",
+          "summary": "研究团队 12 月 19 日发布分析，回看 14 个模型在 39 道特意选出的长任务评估题上的表现。团队提醒，有些高分并不代表完成了原定目标；这些是特选任务，结果不能外推到所有日常任务。",
+          "source": "METR",
+          "url": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/"
         },
         {
-          "title": "NVIDIA Auto-Ontology 让分析智能体共用业务定义",
-          "summary": "NVIDIA 于 12 月 17 日介绍 Auto-Ontology：把业务概念映射到底层数据，让不同分析应用沿用同一套口径。例如，团队可以为「未结发票」统一定义，而不必每次提问都重新解释。",
-          "source": "NVIDIA 技术博客",
-          "url": "https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology"
+          "title": "WordEval 检查文档是不是被真正改对了",
+          "summary": "微软研究的 WordEval 不只比较截图或全文相似度，还检查 Word 原生对象的格式、结构和可编辑状态，并核对没要求改的部分是否保留。项目已提供评估代码和数据。",
+          "source": "Microsoft Research · WordEval",
+          "url": "https://microsoft.github.io/WordEval/"
         },
         {
-          "title": "IBM 更新 Granite Switch 的任务路由能力",
-          "summary": "IBM 发布 Granite Switch 4.1.2，更新了判断请求该直接回答还是转交专门智能体的适配器，并提供澄清问题、检查答案能否由资料支持等可独立调用的功能。",
-          "source": "IBM Granite · Hugging Face",
-          "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
-        },
-        {
-          "title": "Ai2 将 Molmo 3 的图像分割带进 vLLM",
-          "summary": "Ai2 于 12 月 17 日说明如何用插件在 vLLM 中支持 Molmo 3。模型除了回答图像问题，还能直接指出目标的位置，或输出目标区域的遮罩，不必把坐标先写成一串文字。",
-          "source": "Ai2 · Hugging Face",
-          "url": "https://huggingface.co/blog/allenai/molmo3-vllm"
+          "title": "研究访谈记录开发者如何监督软件智能体",
+          "summary": "微软研究团队访谈了 17 名有经验的开发者，归纳出四类监督工作：提前设限、一起规划、实时查看与事后复核。这是探索性访谈，不是对所有团队采用情况的统计。",
+          "source": "Microsoft Research",
+          "url": "https://www.microsoft.com/en-us/research/publication/human-oversight-of-agentic-systems-in-practice-examining-the-oversight-work-challenges-and-heuristics-of-developers-using-software-agents/"
         }
       ]
     },
     {
-      "title": "研究与评估",
+      "title": "治理与合作",
       "items": [
         {
-          "title": "OpenAI 研究：人能否识别 Codex 替自己做的研究决定",
-          "summary": "OpenAI 分析了约 15 万个内部会话上下文，并请研究人员辨认 Codex 在近期工作中做过的实验设计决定。这项研究衡量的是内部使用中的人工监督，不能直接推及其他团队或任务。",
-          "source": "OpenAI",
-          "url": "https://openai.com/index/human-oversight-of-ai-research/"
+          "title": "世界人工智能合作组织召开首次理事会全体会议",
+          "summary": "据中国外交部，12 月 19 日上海举行的首次会议审议通过了议事规则等文件，并任命陈杰为首任秘书长。外交部将此次会议称为该组织正式投入实体化运行的标志。",
+          "source": "中国外交部",
+          "url": "https://www.fmprc.gov.cn/web/wjb_673085/zygy_673101/MZX/xgxw_673105/202612/t20261219_12082991.shtml"
         },
         {
-          "title": "Hugging Face 梳理 72 家第三方 AI 评估机构",
-          "summary": "研究团队公布了互动名录，并区分发布前测试和驻场评估等参与方式。按可查公开资料，72 家中有 31 家获得过发布前或驻场接触机会，其中 25 家总部位于美国或英国。",
-          "source": "Hugging Face 研究团队",
-          "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem"
-        },
-        {
-          "title": "SmolSwarm 研究如何让小模型更有效地协作",
-          "summary": "研究团队用小模型组队解决问题，再让模型学习成功协作的过程。作者报告，在他们的实验设置下，训练后的团队可用更少的推理文本达到更大团队的表现；这不是所有任务的通用结论。",
-          "source": "SmolSwarm 研究团队 · Hugging Face",
-          "url": "https://huggingface.co/blog/smolswarm"
-        },
-        {
-          "title": "清华与蚂蚁集团成立可信人机协同联合研究中心",
-          "summary": "清华计算机系于 12 月 18 日发布消息：双方已于 12 月 16 日为中心揭牌，拟围绕通用人工智能基础设施、AI 与智能体安全、人机交互开展研究。",
-          "source": "清华大学计算机科学与技术系",
-          "url": "https://www.cs.tsinghua.edu.cn/info/1088/7445.htm"
+          "title": "美国两部门明确部分招聘与技术打包交易也可能要申报",
+          "summary": "美国司法部和联邦贸易委员会 12 月 17 日联合说明，即使不直接收购整家公司，同时招揽关键员工并获取其技术或相关资产的交易，只要符合现行申报条件，也可能要在交割前申报。这是对现行规则的解释，并非所有招聘都要申报。",
+          "source": "美国司法部",
+          "url": "https://www.justice.gov/opa/pr/justice-department-and-federal-trade-commission-issue-joint-statement-hsr-reportability"
         }
       ]
     }
