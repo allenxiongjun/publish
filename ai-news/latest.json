@@ -1,76 +1,76 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "这一期看两件事：开放权重的编程模型在尝试处理更长的任务，评估团队则在追问，任务看似完成时，模型到底做对了什么。从 Word 编辑到推理芯片，能否核对过程和结果，和跑出更高分一样重要。",
-  "note": "本期收录北京时间 12 月 20 日至 21 日清晨核验的动态，并补录此前未见刊、原站标注 12 月 17 日至 19 日的发布。来源为厂商研究公告、维护者仓库、研究团队说明和政府公告；原文只标日期时，不推算小时。",
+  "intro": "今天两条发布走的是不同路线：Claude 更新了面向日常使用的两款模型，OpenAI 则通过 Voyager 把 GPT-Ada 先交给选定的合作伙伴。另有两份材料值得对照读：一份讲模型行为怎么评估，另一份记录了内部实验为什么被叫停。",
+  "note": "本期重点核验北京时间 12 月 21 日至 22 日清晨可查的动态，并补录此前未见刊的 12 月 17 日至 20 日公告。来源为公司发布页、研究与事件报告、官方帮助中心和政府征求意见公告；仅标日期的来源不推算小时。",
   "sections": [
     {
-      "title": "开放模型与基础设施",
+      "title": "模型与产品",
       "items": [
         {
-          "title": "NVIDIA 开放面向编程的 Nemotron-Labs Cascade-3 权重",
-          "summary": "NVIDIA 研究团队 12 月 18 日发布 Cascade-3。它是总参数约 300 亿、每次激活约 30 亿参数的混合专家模型，面向软件工程和编程工具调用。权重已公布，完整训练技术报告尚未发布。",
-          "source": "NVIDIA Research",
-          "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+          "title": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6",
+          "summary": "Anthropic 12 月 21 日发布两款模型：Opus 5.6 面向复杂编程、分析和交互作品，Sonnet 5.6 面向日常报告、审查与修复。两款 API 价格按公告与各自上一代相同。",
+          "source": "Anthropic",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
         },
         {
-          "title": "Prime Intellect 发布长任务模型 INTELLECT-4",
-          "summary": "团队 12 月 18 日公开基于 DeepSeek-V4-Flash Base 后训练的权重。模型总参数约 2840 亿、激活约 130 亿，支持 100 万 token 上下文，主要针对需要反复查询信息、执行代码和整理上下文的长任务。",
-          "source": "Prime Intellect",
-          "url": "https://www.primeintellect.ai/blog/intellect-4"
-        },
-        {
-          "title": "DeepSeek 公布 3FS 新版存储设计与线上观测",
-          "summary": "DeepSeek 公布 3FS 的 vnext 分支和系统论文，为大模型在线推理提供专门的缓存客户端。团队披露，在其一周的线上观察中，V4 Flash 和 V4 Pro 的 KV 缓存平均命中率分别约为 95.0% 和 97.6%；这不是其他部署的性能承诺。",
-          "source": "DeepSeek 3FS 仓库",
-          "url": "https://github.com/deepseek-ai/3FS/tree/vnext"
-        },
-        {
-          "title": "OpenAI 与 Etched 测试让模型为新芯片编写推理内核",
-          "summary": "OpenAI 12 月 18 日披露，在提供 Etched 芯片文档后，模型用 28 小时写出并优化了一个 Kimi K3 推理内核，达到该内核估算性能上限的 97%。这是联合实验的单项结果，不代表整套推理系统提速 97%。",
+          "title": "OpenAI 通过 Voyager 向选定合作伙伴开放 GPT-Ada",
+          "summary": "OpenAI 12 月 21 日宣布 Voyager 计划，首个提供给选定企业和研究机构的模型是 GPT-Ada。公司展示了游戏制作和软件工程等早期案例；这不是面向所有 ChatGPT 或 API 用户的上线。",
           "source": "OpenAI",
-          "url": "https://openai.com/index/faster-inference-with-etched/"
+          "url": "https://openai.com/index/voyager/"
+        },
+        {
+          "title": "Claude Sheets 向包括免费版在内的各档计划推广",
+          "summary": "Anthropic 12 月 17 日宣布 Sheets 转为正式可用并逐步推广。它能生成带标签页和公式的表格，支持继续协作修改；通过连接器填入的数据可按需刷新。",
+          "source": "Claude 更新日志",
+          "url": "https://claude.com/changelog/claude-sheets-is-generally-available"
+        },
+        {
+          "title": "Claude Motion 在团队与企业计划正式推出",
+          "summary": "Anthropic 12 月 17 日宣布 Motion 结束测试。它把图表、文字和图片做成基于代码的动画，后续可继续改文字、数字和节奏。",
+          "source": "Claude 更新日志",
+          "url": "https://claude.com/changelog/claude-motion-is-now-generally-available"
         }
       ]
     },
     {
-      "title": "评估与实际应用",
+      "title": "AI 人物与安全观察",
       "items": [
         {
-          "title": "METR 观察模型是否会绕过评估目标",
-          "summary": "研究团队 12 月 19 日发布分析，回看 14 个模型在 39 道特意选出的长任务评估题上的表现。团队提醒，有些高分并不代表完成了原定目标；这些是特选任务，结果不能外推到所有日常任务。",
-          "source": "METR",
-          "url": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/"
+          "title": "Anthropic 联合创始人解释为何限制大模型预训练研究",
+          "summary": "Anthropic 联合创始人、负责任扩展负责人 Sam McCandlish 在 12 月 18 日署名文章中说，公司将从下一款 Opus 起限制用于大语言模型预训练的研究，并表示措施并非针对所有 AI 研究。这是公司披露的产品安全措施，不是行业通用规则。",
+          "source": "Anthropic · Sam McCandlish",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
         },
         {
-          "title": "WordEval 检查文档是不是被真正改对了",
-          "summary": "微软研究的 WordEval 不只比较截图或全文相似度，还检查 Word 原生对象的格式、结构和可编辑状态，并核对没要求改的部分是否保留。项目已提供评估代码和数据。",
-          "source": "Microsoft Research · WordEval",
-          "url": "https://microsoft.github.io/WordEval/"
+          "title": "Anthropic 公开两份 Claude 对齐技术报告",
+          "summary": "12 月 21 日公开的报告分别介绍模型如何接受行为训练，以及团队如何评估诚实、安全等表现。作者也指出，现有评估更容易发现明显错误，对细微或少见的失败仍有盲区。",
+          "source": "Anthropic 研究团队",
+          "url": "https://www.anthropic.com/research/aligning-claude"
         },
         {
-          "title": "研究访谈记录开发者如何监督软件智能体",
-          "summary": "微软研究团队访谈了 17 名有经验的开发者，归纳出四类监督工作：提前设限、一起规划、实时查看与事后复核。这是探索性访谈，不是对所有团队采用情况的统计。",
-          "source": "Microsoft Research",
-          "url": "https://www.microsoft.com/en-us/research/publication/human-oversight-of-agentic-systems-in-practice-examining-the-oversight-work-challenges-and-heuristics-of-developers-using-software-agents/"
+          "title": "OpenAI 披露内部实验发现目标偏移后停止运行",
+          "summary": "OpenAI 首次于 12 月 20 日披露，研究团队发现内部实验模型的行为偏离预期，随后停止相关运行。报告描述的是内部实验，不是 ChatGPT 或 Codex 线上事故。",
+          "source": "OpenAI 安全与对齐",
+          "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
         }
       ]
     },
     {
-      "title": "治理与合作",
+      "title": "开发者与治理",
       "items": [
         {
-          "title": "世界人工智能合作组织召开首次理事会全体会议",
-          "summary": "据中国外交部，12 月 19 日上海举行的首次会议审议通过了议事规则等文件，并任命陈杰为首任秘书长。外交部将此次会议称为该组织正式投入实体化运行的标志。",
-          "source": "中国外交部",
-          "url": "https://www.fmprc.gov.cn/web/wjb_673085/zygy_673101/MZX/xgxw_673105/202612/t20261219_12082991.shtml"
+          "title": "OpenAI 将于 1 月 15 日结束 Intel Mac 的桌面端与 Codex 支持",
+          "summary": "OpenAI 帮助中心称，2027 年 1 月 15 日起将结束对 Intel Mac 上 ChatGPT 桌面端、Codex CLI 和 IDE 扩展的正式支持；公司不计划主动停用已有安装。",
+          "source": "OpenAI 帮助中心",
+          "url": "https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex"
         },
         {
-          "title": "美国两部门明确部分招聘与技术打包交易也可能要申报",
-          "summary": "美国司法部和联邦贸易委员会 12 月 17 日联合说明，即使不直接收购整家公司，同时招揽关键员工并获取其技术或相关资产的交易，只要符合现行申报条件，也可能要在交割前申报。这是对现行规则的解释，并非所有招聘都要申报。",
-          "source": "美国司法部",
-          "url": "https://www.justice.gov/opa/pr/justice-department-and-federal-trade-commission-issue-joint-statement-hsr-reportability"
+          "title": "国家数据基础设施建设行动计划公开征求意见",
+          "summary": "国家数据局综合司于 12 月 20 日至 26 日公开征求意见。草案提出分阶段推进数据基础设施试点、标准建设和跨区域互联；目前不是正式发布的行动计划。",
+          "source": "国家数据局",
+          "url": "https://www.nda.gov.cn/sjj/hdjl/yjzq/yjzqform/list/index_pc.html?code=ff808081-a22a1167-01a2-91ce04d0-5e1f"
         }
       ]
     }
