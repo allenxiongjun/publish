@@ -963,6 +963,19 @@ html[data-studio-mode="moon"] #cut .reel-window .edit-scroller{background:#23223
 #cut .reel-cycle .a-clip svg path{stroke:currentColor;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <link rel="stylesheet" href="assets/css/moonrise.css?v=2">
+<style id="cut-search-preview-style">
+#cut .cut-find{width:100%;margin:16px 0 0;font-size:.9rem;color:var(--quiet)}
+#cut .cut-find summary{width:max-content;max-width:100%;min-height:44px;align-content:center;cursor:pointer;color:var(--ink)}
+#cut .cut-find .cut-search{display:grid;gap:7px;margin:6px 0 10px;width:min(100%,30rem)}
+#cut .cut-search label{font-weight:600}
+#cut .cut-search input{box-sizing:border-box;width:100%;height:44px;padding:0 12px;font:inherit;font-size:16px;border:1px solid currentColor;border-radius:9px;background:transparent;color:inherit}
+#cut .cut-find :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#cut .cut-find nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+#cut .cut-find nav a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;color:inherit;text-underline-offset:.23em}
+#cut .cut-find nav a:hover{text-decoration:underline}
+#cut .cut-find [hidden]{display:none!important}
+#cut #cut-search-count,#cut #cut-search-empty{margin:0;font-size:.82rem}
+</style>
 </head><body>
 <a id="studio-skip" href="#chapters">跳到正文</a>
 <div class="flag" id="top">月裁织梦</div>
@@ -1019,7 +1032,7 @@ M 421 687 C 466 652 510 624 543 604 C 571 589 591 588 606 594 C 630 610 639 639 
 <div class="reel-dock"><div class="track-legend" aria-hidden="true"><span>时间</span><span>V1</span><span>A1</span></div><div class="reel-window"><div class="edit-scroller" id="reel-scroll" aria-label="剪辑展映轨道，点击可移动红线"><div class="reel-rail" id="reel-rail"><div class="reel-cycle" id="reel-cycle"><div class="ruler" id="ruler" aria-hidden="true"></div><div class="t-area" id="t-area"><div class="v-track" id="clips" aria-label="视频片段"></div><div class="a-track" id="audio" aria-hidden="true"></div></div></div></div></div><i class="reel-center-line" aria-hidden="true"></i></div></div>
 <div class="reel-transport"><button type="button" id="loop-toggle" aria-controls="reel-scroll" aria-label="暂停滚动" title="暂停滚动"><svg class="reel-symbol" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="reel-play" d="M6 3.75 16 10 6 16.25Z"/><rect class="reel-stop" x="4.5" y="4.5" width="11" height="11" rx="0.5"/></svg><svg class="reel-comet" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="reel-comet-trail" pathLength="100" d="M32 .65H8A7.35 7.35 0 0 0 .65 8V32A7.35 7.35 0 0 0 8 39.35H32A7.35 7.35 0 0 0 39.35 32V8A7.35 7.35 0 0 0 32 .65Z"/><path class="reel-comet-core" pathLength="100" d="M32 .65H8A7.35 7.35 0 0 0 .65 8V32A7.35 7.35 0 0 0 8 39.35H32A7.35 7.35 0 0 0 39.35 32V8A7.35 7.35 0 0 0 32 .65Z"/><path class="reel-comet-tip" pathLength="100" d="M32 .65H8A7.35 7.35 0 0 0 .65 8V32A7.35 7.35 0 0 0 8 39.35H32A7.35 7.35 0 0 0 39.35 32V8A7.35 7.35 0 0 0 32 .65Z"/></svg></button></div>
 <div class="cycle-progress"><span id="cycle-progress-label">本轮进度</span><div class="cycle-seek" id="cycle-seek" role="slider" tabindex="0" aria-labelledby="cycle-progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="cycle-meter"><span></span></span></div><span id="scrub-time" aria-hidden="true">0%</span></div></div>
-<nav class="cut-works" id="cut-works" hidden aria-hidden="true"></nav><p class="cut-insight" id="cut-insight" hidden></p>
+<details class="cut-find" id="cut-find" hidden><summary>按名单找作品</summary><div class="cut-search" role="search" aria-label="搜索视觉设计作品"><label for="cut-search-input">搜索作品</label><input type="search" id="cut-search-input" autocomplete="off" placeholder="输入一个字或作品名" aria-controls="cut-full-list"><p id="cut-search-count" role="status"></p></div><nav id="cut-full-list" aria-label="全部展映作品"></nav><p id="cut-search-empty" hidden>没找到匹配作品，试试换个字。</p></details><nav class="cut-works" id="cut-works" hidden aria-hidden="true"></nav><p class="cut-insight" id="cut-insight" hidden></p>
 <details class="full" hidden><summary>AI 怎么帮，人怎么裁？</summary><p><b>AI：</b>先从转写和素材标签里找候选镜头，给出两种叙事节奏。</p><p><b>人：</b>在切点回看原声和画面，决定哪些该留、哪些该拿掉。</p></details></section>
 <section id="weave" class="view"><div class="weave-index"><header><span class="chapter-glyph" aria-hidden="true">织</span><p class="eyebrow">织 · 文案编辑与策划</p><h1 tabindex="-1">字字相连，<br><em>织成作品。</em></h1><p class="chapter-deck">让散落的想法，在字里相遇。</p></header><div><div id="type-sphere" class="type-sphere" tabindex="0" aria-label="字球作品入口：拖动或按方向键转动，双击空白处或按 Home 复位">
 <svg id="sphere-grid" hidden viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true"></svg><svg id="weave-rays" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="comet-tail" gradientUnits="userSpaceOnUse"><stop stop-color="#df863f" stop-opacity="0"/><stop offset=".65" stop-color="#e79757" stop-opacity=".64"/><stop offset="1" stop-color="#aa6124"/></linearGradient></defs><g class="weave-mesh"/><g class="ray-threads"/><g class="weave-drag-rays"/><line class="weave-comet" stroke="url(#comet-tail)" opacity="0"/><circle class="weave-head" r=".42" fill="#aa6124" opacity="0"/><circle cx="50" cy="49" r=".61" fill="#675387"/></svg><div class="weave-touch-plane" aria-hidden="true"></div><div class="sphere-shell"><div id="sphere-surface" class="sphere-surface"></div></div></div><p class="sphere-tip weave-visually-hidden" id="sphere-tip" aria-live="polite">选一个字，打开对应作品</p><div class="sphere-control"><button type="button" id="sphere-toggle" aria-controls="type-sphere" aria-label="暂停旋转" title="暂停旋转"><svg class="reel-symbol" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="reel-play" d="M6 3.75 16 10 6 16.25Z"/><rect class="reel-stop" x="4.5" y="4.5" width="11" height="11" rx="0.5"/></svg><svg class="reel-comet" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="reel-comet-trail" pathLength="100" d="M20 .65A19.35 19.35 0 1 1 20 39.35A19.35 19.35 0 1 1 20 .65Z"/><path class="reel-comet-core" pathLength="100" d="M20 .65A19.35 19.35 0 1 1 20 39.35A19.35 19.35 0 1 1 20 .65Z"/><path class="reel-comet-tip" pathLength="100" d="M20 .65A19.35 19.35 0 1 1 20 39.35A19.35 19.35 0 1 1 20 .65Z"/></svg></button></div></div></div>
@@ -1532,6 +1545,35 @@ reel.addEventListener('focusout',e=>{if(!reel.contains(e.relatedTarget)){reelFoc
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(reel.clientWidth&&reel.clientWidth!==reelViewportWidth)renderReel()}).observe(reel);
 loopControl.addEventListener('click',()=>{if(cutSession){resumeCutBrowse();return}manualReel=autoReelActive(performance.now());syncLoop()});reelMotion.addEventListener('change',e=>{manualReel=e.matches;syncLoop()});
 renderReel();syncLoop();
+(()=>{
+const panel=id('cut-find'),list=id('cut-full-list'),input=id('cut-search-input'),count=id('cut-search-count'),empty=id('cut-search-empty');
+if(!panel||!clipsData.length)return;
+const normalize=s=>s.normalize('NFKC').toLocaleLowerCase().trim();
+let composing=false;
+const items=clipsData.map((clip,i)=>{
+ const link=document.createElement('a');link.href='#cut-'+encodeURIComponent(clip.key);link.textContent=clip.title;
+ link.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();
+  if(cutSession)stopCutPlayback();
+  manualReel=true;syncLoop();seekClip(i,false);syncCutPlayer();
+  if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+  const target=id('clip-title');target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
+  id('cut').scrollIntoView();
+ });list.append(link);return [link,normalize(clip.title)];
+});
+function filter(){
+ const terms=normalize(input.value).split(/\s+/).filter(Boolean);let hits=0;
+ for(const [link,title] of items){link.hidden=!terms.every(term=>title.includes(term));if(!link.hidden)hits++;}
+ count.textContent=terms.length?'找到 '+hits+' 件作品':'共 '+hits+' 件作品';empty.hidden=hits!==0;
+}
+input.addEventListener('compositionstart',()=>{composing=true;});
+input.addEventListener('compositionend',()=>{composing=false;filter();});
+input.addEventListener('input',e=>{if(!composing&&!e.isComposing)filter();});
+input.addEventListener('search',()=>{if(!composing)filter();});
+input.addEventListener('keydown',e=>{if(e.key==='Escape'&&input.value&&!e.isComposing&&!composing){e.preventDefault();input.value='';filter();}});
+filter();panel.hidden=false;
+})();
 const groups=[
  ['时刻',['周六下午','下一次见面时']],
  ['动作',['带一本书来','聊一页喜欢的文字','听一个阅读故事']],
