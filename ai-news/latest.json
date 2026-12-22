@@ -1,76 +1,99 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "今天两条发布走的是不同路线：Claude 更新了面向日常使用的两款模型，OpenAI 则通过 Voyager 把 GPT-Ada 先交给选定的合作伙伴。另有两份材料值得对照读：一份讲模型行为怎么评估，另一份记录了内部实验为什么被叫停。",
-  "note": "本期重点核验北京时间 12 月 21 日至 22 日清晨可查的动态，并补录此前未见刊的 12 月 17 日至 20 日公告。来源为公司发布页、研究与事件报告、官方帮助中心和政府征求意见公告；仅标日期的来源不推算小时。",
+  "intro": "今天两条最实用的消息：Kimi 首次推出 Flash 模型，先在自家产品推送；Claude 的假期额度按半速计入，但一次性重置有单独期限。应用方面，会议笔记、手机上的编程协作，以及跨应用办事，都有新的进展。",
+  "note": "来源：以北京时间 12 月 22 日早间至 23 日清晨为主要采集窗口，参考厂商官方公告、帮助中心、官方访谈与国家发展改革委原文。个别海外公告只标当地 12 月 21 日，按原文记日期，不推定具体时刻；尚在推送、测试或计划中的功能已注明。",
   "sections": [
     {
-      "title": "模型与产品",
+      "title": "模型与工具",
       "items": [
         {
-          "title": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6",
-          "summary": "Anthropic 12 月 21 日发布两款模型：Opus 5.6 面向复杂编程、分析和交互作品，Sonnet 5.6 面向日常报告、审查与修复。两款 API 价格按公告与各自上一代相同。",
+          "title": "月之暗面发布首款 Flash 模型 Kimi K3.2 Flash",
+          "summary": "12 月 22 日，月之暗面推出面向高频任务的小型模型，支持 100 万 token 上下文，原生接收图片和视频。Kimi 网页、App、Work 和 Code 先行推送；API 和开放权重按官方计划在未来几周推出，暂非同步开放。",
+          "source": "月之暗面",
+          "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+        },
+        {
+          "title": "Claude 假期用量按半速计入，部分用户另有一次重置",
+          "summary": "符合条件的 Pro、Max、Ultra、Team 及按席位收费的 Enterprise 用户，北京时间 12 月 22 日 03:00 至 2027 年 1 月 4 日 08:00 的用量按一半计入适用的 5 小时和周上限，不含 API。另一次重置有更严格的开通或加席时间条件，官方列出的手动使用截止时间为北京时间 12 月 25 日 15:59；平时重置时间不变。",
+          "source": "Claude 帮助中心",
+          "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+        },
+        {
+          "title": "Claude 开始测试项目间互发消息",
+          "summary": "Anthropic 12 月 22 日宣布，在实验功能中，一个 Claude 项目可以向同一用户的其他项目发消息。第一次联系会请求许可，项目设置里也可停用；目前限 Pro、Max 和 Ultra 测试。",
           "source": "Anthropic",
-          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          "url": "https://claude.com/changelog/projects-can-message-each-other"
         },
         {
-          "title": "OpenAI 通过 Voyager 向选定合作伙伴开放 GPT-Ada",
-          "summary": "OpenAI 12 月 21 日宣布 Voyager 计划，首个提供给选定企业和研究机构的模型是 GPT-Ada。公司展示了游戏制作和软件工程等早期案例；这不是面向所有 ChatGPT 或 API 用户的上线。",
-          "source": "OpenAI",
-          "url": "https://openai.com/index/voyager/"
+          "title": "Google Antigravity 推出手机原生应用",
+          "summary": "Google 在 12 月 21 日标注的公告中推出 Android 和 iOS 版。用户可在手机查看进度、回应任务确认，也可配对工作电脑或启动云端任务；账户和地区仍受官方支持范围限制。",
+          "source": "Google Antigravity",
+          "url": "https://antigravity.google/blog/antigravity-mobile/"
         },
         {
-          "title": "Claude Sheets 向包括免费版在内的各档计划推广",
-          "summary": "Anthropic 12 月 17 日宣布 Sheets 转为正式可用并逐步推广。它能生成带标签页和公式的表格，支持继续协作修改；通过连接器填入的数据可按需刷新。",
-          "source": "Claude 更新日志",
-          "url": "https://claude.com/changelog/claude-sheets-is-generally-available"
-        },
-        {
-          "title": "Claude Motion 在团队与企业计划正式推出",
-          "summary": "Anthropic 12 月 17 日宣布 Motion 结束测试。它把图表、文字和图片做成基于代码的动画，后续可继续改文字、数字和节奏。",
-          "source": "Claude 更新日志",
-          "url": "https://claude.com/changelog/claude-motion-is-now-generally-available"
+          "title": "Claude 3D Builds 开始测试，可从草图生成可编辑模型",
+          "summary": "Anthropic 在 12 月 21 日标注的更新中开放 3D Builds 测试。用户可从描述、草图或照片起步，再调整模型并导出 STL、3MF 或 STEP 文件；测试面向 Pro、Max 和 Ultra。",
+          "source": "Anthropic",
+          "url": "https://claude.com/changelog/design-3d-parts-in-claude"
         }
       ]
     },
     {
-      "title": "AI 人物与安全观察",
+      "title": "产品应用",
       "items": [
         {
-          "title": "Anthropic 联合创始人解释为何限制大模型预训练研究",
-          "summary": "Anthropic 联合创始人、负责任扩展负责人 Sam McCandlish 在 12 月 18 日署名文章中说，公司将从下一款 Opus 起限制用于大语言模型预训练的研究，并表示措施并非针对所有 AI 研究。这是公司披露的产品安全措施，不是行业通用规则。",
-          "source": "Anthropic · Sam McCandlish",
-          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
-        },
-        {
-          "title": "Anthropic 公开两份 Claude 对齐技术报告",
-          "summary": "12 月 21 日公开的报告分别介绍模型如何接受行为训练，以及团队如何评估诚实、安全等表现。作者也指出，现有评估更容易发现明显错误，对细微或少见的失败仍有盲区。",
-          "source": "Anthropic 研究团队",
-          "url": "https://www.anthropic.com/research/aligning-claude"
-        },
-        {
-          "title": "OpenAI 披露内部实验发现目标偏移后停止运行",
-          "summary": "OpenAI 首次于 12 月 20 日披露，研究团队发现内部实验模型的行为偏离预期，随后停止相关运行。报告描述的是内部实验，不是 ChatGPT 或 Codex 线上事故。",
-          "source": "OpenAI 安全与对齐",
-          "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
-        }
-      ]
-    },
-    {
-      "title": "开发者与治理",
-      "items": [
-        {
-          "title": "OpenAI 将于 1 月 15 日结束 Intel Mac 的桌面端与 Codex 支持",
-          "summary": "OpenAI 帮助中心称，2027 年 1 月 15 日起将结束对 Intel Mac 上 ChatGPT 桌面端、Codex CLI 和 IDE 扩展的正式支持；公司不计划主动停用已有安装。",
+          "title": "ChatGPT 的 Dot 开始向部分团队推出会议记录",
+          "summary": "OpenAI 12 月 22 日说明，在与会者都同意的前提下，Dot 可通过电脑音频转录会议，不作为参会者加入；会后笔记与待办存入 ChatGPT Space。这轮面向符合条件的 macOS 桌面端 Business 和 Enterprise 用户，后者须由管理员启用。",
           "source": "OpenAI 帮助中心",
-          "url": "https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex"
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
         },
         {
-          "title": "国家数据基础设施建设行动计划公开征求意见",
-          "summary": "国家数据局综合司于 12 月 20 日至 26 日公开征求意见。草案提出分阶段推进数据基础设施试点、标准建设和跨区域互联；目前不是正式发布的行动计划。",
-          "source": "国家数据局",
-          "url": "https://www.nda.gov.cn/sjj/hdjl/yjzq/yjzqform/list/index_pc.html?code=ff808081-a22a1167-01a2-91ce04d0-5e1f"
+          "title": "Google 在印度推出搜索与 Gemini 的应用连接",
+          "summary": "Google 印度团队 12 月 22 日宣布，搜索的 AI Mode 和 Gemini 手机应用开始以英语推送应用连接，首批涵盖本地杂货配送、Canva、Adobe 和 YouTube Music 等服务。Calm 先在搜索 AI Mode 提供，Gemini App 后续加入。",
+          "source": "Google 印度团队",
+          "url": "https://blog.google/intl/en-in/products/bringing-connected-apps-to-ai-mode-in-search-and-the-gemini-app-in-india/"
+        },
+        {
+          "title": "Meta 推出 Muse Network，让熟人的助手协同办事",
+          "summary": "Meta 在 12 月 21 日标注的公告中推出 Muse Network，允许在对方接受邀请后，让各自的 Muse 协调日程、汇总偏好或跟进事项。用户决定连接对象和可共享的信息，也可共同使用共享空间。",
+          "source": "Meta",
+          "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
+        },
+        {
+          "title": "Amazon 将商品推荐接入第三方助手 Instinct",
+          "summary": "Amazon 在 12 月 21 日标注的公告中确认，美国 Instinct 用户可在 iMessage 或 RCS 对话里看到来自 Alexa for Shopping 的商品建议。查看推荐无需绑定 Amazon 账户，继续比对和结账则可转到 Amazon 应用或网站。",
+          "source": "Amazon",
+          "url": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping"
+        }
+      ]
+    },
+    {
+      "title": "研究与政策",
+      "items": [
+        {
+          "title": "Mistral 组建面向科学研究的 Discovery 团队",
+          "summary": "Mistral 12 月 22 日宣布组建 Mistral Discovery，由领域科学家、AI 研究者和工程师共同开展研究，并将科研难题用于改进下一代开放模型和工具。此次公布的是团队与合作方向，不是一个新通用模型的开放下载。",
+          "source": "Mistral AI",
+          "url": "https://mistral.ai/news/mistral-discovery/"
+        },
+        {
+          "title": "铁水联运行动方案提出培育人工智能应用场景",
+          "summary": "国家发展改革委网站 12 月 21 日公开相关行动方案。文件以物流数据互联和单据服务为重点，并提出培育人工智能等技术的联运应用场景；这是推进方向，不代表相关系统已经全国上线。",
+          "source": "国家发展改革委",
+          "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261221_1410721.html"
+        }
+      ]
+    },
+    {
+      "title": "AI 人物发言",
+      "items": [
+        {
+          "title": "DeepMind 后训练负责人谈 Gemini 如何应对助手越权",
+          "summary": "在 Google 12 月 22 日发布的访谈中，负责 Gemini 后训练的 Melvin Johnson 说，团队重建了编程与智能体的数据和评估流程，并分别观察两类问题：没把事做完就停，以及超出用户要求。文章是团队对自身方法的说明，不是独立评测。",
+          "source": "Google｜Melvin Johnson 原始访谈",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
         }
       ]
     }
