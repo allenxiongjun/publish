@@ -37,19 +37,10 @@ html[data-studio-mode="moon"] #home .home-orbit-space .home-ground {
 #home .hero-stage .home-ground .ground-reflection {
   display: none;
 }
-html[data-studio-mode="moon"] #home .hero-stage .home-ground .ground-reflection {
-  display: block;
-  position: absolute;
-  inset: 91% 0 auto;
-  width: 100%;
-  height: 29%;
-  aspect-ratio: auto;
-  object-fit: fill;
-  transform: scaleY(-1);
-  filter: blur(clamp(4px, .55vw, 9px));
-  opacity: .38;
-  mask-image: linear-gradient(to top, #000 0%, #0009 19%, transparent 48%);
-}
+html[data-studio-mode="moon"] #home .hero-stage .home-ground .ground-reflection { display: none; }
+html[data-studio-mode="moon"] #home .home-ground::before{content:none}
+html[data-studio-mode="moon"] #home .home-ground::after{content:"";position:absolute;pointer-events:none;inset:78% 26% 9% 25%;background:radial-gradient(ellipse at 52% 48%,rgb(4 3 14 / .40),rgb(4 3 14 / .13) 39%,transparent 72%)}
+html[data-studio-mode="moon"] #home .home-ground-shadow{opacity:.22}
 #home .home-orbit-links .home-orbit-card {
   box-shadow: var(--mw-surface);
   border-color: rgb(255 255 255 / .48);
