@@ -145,7 +145,7 @@
       const name = String(data.get("name") || "").trim();
       const reply = String(data.get("email") || "").trim();
       const message = String(data.get("message") || "").trim();
-      const subject = encodeURIComponent("工作室项目沟通 · " + name);
+      const subject = encodeURIComponent("项目沟通 · " + name);
       const body = encodeURIComponent(message + "\n\n回复邮箱：" + reply);
       location.href = "mailto:" + email + "?subject=" + subject + "&body=" + body;
     });
