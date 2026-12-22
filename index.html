@@ -1076,6 +1076,38 @@ html[data-studio-mode="moon"] body #sticky-head .brand::before{background:#ebe1f
 @media(max-width:420px){html body #sticky-head .brand::before{width:19px;height:19px;flex-basis:19px}}
 @media(forced-colors:active){html body #sticky-head .brand::before{forced-color-adjust:none;background:CanvasText}}
 </style>
+<style id="work-finder-modal-preview">
+.finder-launch{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;margin:14px 0 4px;padding:7px 13px;border:1px solid var(--line,#d2cbe4);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:.91rem;cursor:pointer}
+.finder-launch svg{width:17px;height:17px}
+#work-finder{--fp:#fbfaff;--fi:#24213a;--fm:#5b5370;--fl:#ded8e9;--fs:#f1ebfa;--fa:#51418c;position:fixed;inset:0;box-sizing:border-box;margin:auto;width:min(640px,calc(100% - 26px));height:min(665px,calc(100dvh - 36px));max-height:calc(100dvh - 36px);padding:0;border:1px solid var(--fl);border-radius:17px;background:var(--fp);color:var(--fi);box-shadow:0 18px 70px #15132965;overflow:hidden}
+html[data-studio-mode="moon"] #work-finder{--fp:#242038;--fi:#f3eefb;--fm:#cec3e0;--fl:#4e4465;--fs:#352b51;--fa:#d4c1ff}
+#work-finder::backdrop{background:rgb(17 14 33 / .54)}
+html:has(#work-finder[open]){overflow:hidden;scrollbar-gutter:stable}
+#work-finder .finder-shell{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+#work-finder .finder-header,#work-finder .finder-footer{padding:15px clamp(14px,4vw,24px)}
+#work-finder .finder-header{border-bottom:1px solid var(--fl)}
+#work-finder .finder-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
+#work-finder h2{margin:0;font-size:clamp(1.14rem,4.6vw,1.48rem);letter-spacing:.02em;line-height:1.22}
+#work-finder .finder-close{width:44px;height:44px;background:none;border:1px solid var(--fl);border-radius:8px;cursor:pointer;color:inherit;font-size:1.28rem;line-height:1}
+#finder-query{display:block;width:100%;box-sizing:border-box;min-height:44px;padding:8px 11px;color:inherit;background:var(--fs);border:1px solid var(--fl);border-radius:8px;font:inherit;font-size:16px}
+#finder-query::placeholder{color:var(--fm)}
+#finder-count{margin-top:7px;color:var(--fm);font-size:.82rem}
+#finder-results{min-height:0;overflow:auto;overscroll-behavior:contain;padding:5px clamp(10px,3vw,18px);scrollbar-gutter:stable}
+#finder-results fieldset{border:0;min-width:0;padding:0;margin:0}
+#finder-results label{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:10px;margin:3px 0;padding:11px 8px;border:1px solid transparent;border-bottom-color:var(--fl);border-radius:8px;cursor:pointer;color:var(--fi)}
+#finder-results label:has(:checked){background:var(--fs);border-color:var(--fa)}
+#finder-results input{margin:4px 0 0;accent-color:var(--fa)}
+#finder-results strong{display:block;font-size:.98rem;line-height:1.4;overflow-wrap:anywhere}
+#finder-results small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.84rem;color:var(--fm);line-height:1.48;margin-top:4px}
+#finder-empty{padding:16px 8px;color:var(--fm)}
+#work-finder .finder-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--fl)}
+#finder-selection{font-size:.82rem;color:var(--fm);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#finder-confirm{flex:none;min-height:44px;padding:7px 14px;border:1px solid var(--fa);border-radius:8px;color:var(--fp);background:var(--fa);font:inherit;cursor:pointer}
+#finder-confirm:disabled{color:var(--fm);background:var(--fs);border-color:var(--fl);cursor:default}
+#work-finder :focus-visible,.finder-launch:focus-visible{outline:2px solid var(--fa,var(--blue));outline-offset:2px}
+#work-finder .finder-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#work-finder [hidden]{display:none!important}
+</style>
 </head><body>
 <a id="studio-skip" href="#chapters">跳到正文</a>
 <div class="flag" id="top">月裁织梦</div>
@@ -2498,5 +2530,64 @@ function filter(){
 let composing=false;input.addEventListener('compositionstart',()=>{composing=true});input.addEventListener('compositionend',()=>{composing=false;filter()});input.addEventListener('input',e=>{if(!composing&&!e.isComposing)filter()});input.addEventListener('search',()=>{if(!composing)filter()});
 input.addEventListener('keydown',e=>{if(e.key==='Escape'&&input.value&&!e.isComposing&&!composing){e.preventDefault();e.stopPropagation();input.value='';filter()}});
 new MutationObserver(filter).observe(list,{childList:true});filter();
+})();</script>
+<dialog id="work-finder" aria-labelledby="finder-title"><div class="finder-shell"><header class="finder-header"><div class="finder-title-row"><h2 id="finder-title">查找作品</h2><button class="finder-close" id="finder-close" type="button" aria-label="关闭查找">×</button></div><label class="finder-sr" for="finder-query">搜索作品</label><input id="finder-query" type="search" enterkeyhint="search" placeholder="输入一个字或作品名" autocomplete="off" aria-controls="finder-results"><p id="finder-count" role="status" aria-live="polite"></p></header><div id="finder-results"><fieldset id="finder-options"><legend class="finder-sr">选择一件作品</legend></fieldset><p id="finder-empty" hidden>没有匹配的作品，换个关键词试试。</p></div><footer class="finder-footer"><span id="finder-selection">先选择一件作品</span><button id="finder-confirm" type="button" disabled>查看作品</button></footer></div></dialog>
+<script id="work-finder-modal-script">(()=>{
+const d=id('work-finder'),q=id('finder-query'),fieldset=id('finder-options'),results=id('finder-results'),count=id('finder-count'),empty=id('finder-empty'),go=id('finder-confirm'),selection=id('finder-selection'),close=id('finder-close');
+if(!d||typeof d.showModal!=='function')return;
+const lens='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.2 4.2" stroke-linecap="round"/></svg>';
+const normalize=s=>String(s||'').normalize('NFKC').toLocaleLowerCase().trim();
+let origin=null,kind='',items=[],chosen=null,composing=false;
+function display(){
+ const terms=normalize(q.value).split(/\s+/).filter(Boolean);
+ const matches=items.filter(w=>terms.every(t=>w.search.includes(t)));
+ if(chosen&&!matches.includes(chosen))chosen=null;
+ Array.from(fieldset.querySelectorAll('label')).forEach(a=>a.remove());
+ const fragment=document.createDocumentFragment();
+ for(const w of matches){
+  const a=document.createElement('label'),radio=document.createElement('input'),body=document.createElement('span'),name=document.createElement('strong'),summary=document.createElement('small');
+  radio.type='radio';radio.name='find-work';radio.value=w.key;radio.checked=chosen===w;
+  name.textContent=w.title;summary.textContent=w.description||'暂无简介';
+  radio.addEventListener('change',()=>{chosen=w;sync()});
+  body.append(name,summary);a.append(radio,body);fragment.append(a);
+ }
+ fieldset.append(fragment);
+ count.textContent=terms.length?'找到 '+matches.length+' 件作品':'共 '+matches.length+' 件作品';
+ empty.hidden=matches.length!==0;results.scrollTop=0;sync();
+}
+function sync(){go.disabled=!chosen;selection.textContent=chosen?chosen.title:'先选择一件作品'}
+function open(k,trigger){
+ origin=trigger;kind=k;chosen=null;composing=false;q.value='';
+ items=k==='cut'?clipsData.map(w=>({key:w.key,title:w.title,description:w.decision,search:normalize(w.title+' '+w.decision)})):
+ glyphOrder.map(key=>{const w=works[key];return {key,title:w.name,description:w.summary,search:normalize((glyphMap[key]||'')+' '+w.name+' '+w.summary)}});
+ id('finder-title').textContent=k==='cut'?'查找视觉作品':'查找文案作品';display();
+ d.showModal();
+ (matchMedia('(max-width:680px)').matches?close:q).focus({preventScroll:true});
+}
+function wire(k,details){
+ if(!details)return;const b=document.createElement('button');b.type='button';b.className='finder-launch';b.id=k+'-finder-open';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','work-finder');b.innerHTML=lens+'<span>查找作品</span>';
+ b.addEventListener('click',()=>open(k,b));details.before(b);details.hidden=true;
+}
+if(clipsData.length)wire('cut',id('cut-find'));
+if(glyphOrder.length)wire('weave',qs('#weave .weave-find'));
+q.addEventListener('compositionstart',()=>{composing=true});
+q.addEventListener('compositionend',()=>{composing=false;display()});
+q.addEventListener('input',e=>{if(!composing&&!e.isComposing)display()});
+q.addEventListener('search',()=>{if(!composing)display()});
+close.addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+d.addEventListener('close',()=>{if(!workPanel.open&&origin?.isConnected&&!(document.activeElement?.id==='clip-title'))origin.focus({preventScroll:true})});
+go.addEventListener('click',()=>{
+ if(!chosen)return;
+ const key=chosen.key,k=kind,from=origin;d.close();
+ if(k==='cut'){
+  const pick=Array.from(id('cut-full-list').children).find(a=>a.hash==='#cut-'+encodeURIComponent(key));
+  if(pick)pick.click();
+ }else{
+  workTrigger=from;workOriginY=scrollY;localWorkDepth=0;
+  const hash='#weave-'+key;if(location.hash!==hash)pushWorkStage(hash,1);
+  openWork(key,false);
+ }
+});
 })();</script>
 </body></html>
