@@ -1,42 +1,36 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "今天两条最实用的消息：Kimi 首次推出 Flash 模型，先在自家产品推送；Claude 的假期额度按半速计入，但一次性重置有单独期限。应用方面，会议笔记、手机上的编程协作，以及跨应用办事，都有新的进展。",
-  "note": "来源：以北京时间 12 月 22 日早间至 23 日清晨为主要采集窗口，参考厂商官方公告、帮助中心、官方访谈与国家发展改革委原文。个别海外公告只标当地 12 月 21 日，按原文记日期，不推定具体时刻；尚在推送、测试或计划中的功能已注明。",
+  "intro": "今天的变化从生成成本延伸到真实工作流程：火山方舟的 Seedance Flash 开启限时折扣，阿里云的交互世界模型将单次体验拉长至十分钟。与此同时，独立研究团队重新审视内部 AI 智能体的监督机制，欧洲也发布了机器人领域的专家建议。",
+  "note": "来源：主要采集北京时间 12 月 23 日早间至 24 日清晨的公开更新，补录未收录的 12 月 22 日原始公告与访谈。采用厂商官方文档、研究机构原始报告、政府发布及访谈原始录音；仅标日期的来源按原文记日，不推定具体时刻。区分价格优惠、受限推送、研究结论和专家意见。",
   "sections": [
     {
       "title": "模型与工具",
       "items": [
         {
-          "title": "月之暗面发布首款 Flash 模型 Kimi K3.2 Flash",
-          "summary": "12 月 22 日，月之暗面推出面向高频任务的小型模型，支持 100 万 token 上下文，原生接收图片和视频。Kimi 网页、App、Work 和 Code 先行推送；API 和开放权重按官方计划在未来几周推出，暂非同步开放。",
-          "source": "月之暗面",
-          "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+          "title": "火山方舟 Seedance 2.6 Flash 开启限时八折",
+          "summary": "火山方舟的官方价表确认，北京时间 12 月 22 日 21:00 起，Flash 各支持分辨率按刊例价八折计费。个人用户优惠至 2027 年 1 月 14 日结束，企业用户至 1 月 31 日结束；480p 最低约 0.24 元/秒，具体费用随分辨率和输入视频等因素变化，不是即梦平台的定价。",
+          "source": "火山方舟官方价表",
+          "url": "https://docs.volcengine.com/docs/ark/model-pricing?__ssrDirect=true&lang=zh"
         },
         {
-          "title": "Claude 假期用量按半速计入，部分用户另有一次重置",
-          "summary": "符合条件的 Pro、Max、Ultra、Team 及按席位收费的 Enterprise 用户，北京时间 12 月 22 日 03:00 至 2027 年 1 月 4 日 08:00 的用量按一半计入适用的 5 小时和周上限，不含 API。另一次重置有更严格的开通或加席时间条件，官方列出的手动使用截止时间为北京时间 12 月 25 日 15:59；平时重置时间不变。",
-          "source": "Claude 帮助中心",
-          "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+          "title": "阿里云上架 HappyOyster 1.5 Adventure，世界探索延长到 10 分钟",
+          "summary": "阿里云百炼的 12 月 22 日模型上架记录显示，北京地域新增 HappyOyster 1.5 Adventure。与 1.0 相比，创建世界可选择 480p 或 720p，并增加预设交互动作、自然语言实时控制场景和角色；单次体验上限由 2 分钟增至 10 分钟。",
+          "source": "阿里云百炼",
+          "url": "https://help.aliyun.com/zh/model-studio/newly-released-models"
         },
         {
-          "title": "Claude 开始测试项目间互发消息",
-          "summary": "Anthropic 12 月 22 日宣布，在实验功能中，一个 Claude 项目可以向同一用户的其他项目发消息。第一次联系会请求许可，项目设置里也可停用；目前限 Pro、Max 和 Ultra 测试。",
-          "source": "Anthropic",
-          "url": "https://claude.com/changelog/projects-can-message-each-other"
+          "title": "部分 Codex 旧对话从 12 月 23 日起自动切换模型",
+          "summary": "OpenAI 更新记录明确，仍使用已退出模型选择器的旧对话可以继续使用原线程。自 12 月 23 日起，下次发送消息时，受影响的 GPT-5.6 Sol 对话转为 GPT-6.2 Sol，GPT-5.6 Terra 转为 GPT-6.1 Terra。这是模型切换，不是订阅变更或用量重置。",
+          "source": "OpenAI Codex 更新记录",
+          "url": "https://learn.chatgpt.com/docs/changelog#retiring-gpt-5-6-sol-and-terra-in-codex"
         },
         {
-          "title": "Google Antigravity 推出手机原生应用",
-          "summary": "Google 在 12 月 21 日标注的公告中推出 Android 和 iOS 版。用户可在手机查看进度、回应任务确认，也可配对工作电脑或启动云端任务；账户和地区仍受官方支持范围限制。",
-          "source": "Google Antigravity",
-          "url": "https://antigravity.google/blog/antigravity-mobile/"
-        },
-        {
-          "title": "Claude 3D Builds 开始测试，可从草图生成可编辑模型",
-          "summary": "Anthropic 在 12 月 21 日标注的更新中开放 3D Builds 测试。用户可从描述、草图或照片起步，再调整模型并导出 STL、3MF 或 STEP 文件；测试面向 Pro、Max 和 Ultra。",
-          "source": "Anthropic",
-          "url": "https://claude.com/changelog/design-3d-parts-in-claude"
+          "title": "Gemini Helium 网络安全版本向批准账户开放",
+          "summary": "Google 在 12 月 23 日为 Helium 公告增加说明，获批的 Fairwind Program 账户可通过 Gemini 企业服务 API 使用其网络安全版本。CodeMender 和 Wiz Red Agent 的接入尚在后续计划中；这一变化不等于通用 Helium 模型再次发布，也不是面向所有用户的开放。",
+          "source": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
         }
       ]
     },
@@ -44,45 +38,33 @@
       "title": "产品应用",
       "items": [
         {
-          "title": "ChatGPT 的 Dot 开始向部分团队推出会议记录",
-          "summary": "OpenAI 12 月 22 日说明，在与会者都同意的前提下，Dot 可通过电脑音频转录会议，不作为参会者加入；会后笔记与待办存入 ChatGPT Space。这轮面向符合条件的 macOS 桌面端 Business 和 Enterprise 用户，后者须由管理员启用。",
-          "source": "OpenAI 帮助中心",
-          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+          "title": "微软开始在 Copilot 办公产品中推送 Claude 5.6",
+          "summary": "微软 12 月 22 日宣布，Opus 5.6 与 Sonnet 5.6 开始向符合条件的 Copilot Cowork、Studio、Chat、Word、Excel 和 PowerPoint 用户推送。地区和组织设置会影响可用性；部分组织使用 Opus 还需明确同意数据保留设置，不能视为所有订阅自动开放。",
+          "source": "Microsoft Copilot 官方博客",
+          "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-anthropics-claude-opus-5-6-and-claude-sonnet-5-6-in-microsoft-co/4584239"
         },
         {
-          "title": "Google 在印度推出搜索与 Gemini 的应用连接",
-          "summary": "Google 印度团队 12 月 22 日宣布，搜索的 AI Mode 和 Gemini 手机应用开始以英语推送应用连接，首批涵盖本地杂货配送、Canva、Adobe 和 YouTube Music 等服务。Calm 先在搜索 AI Mode 提供，Gemini App 后续加入。",
-          "source": "Google 印度团队",
-          "url": "https://blog.google/intl/en-in/products/bringing-connected-apps-to-ai-mode-in-search-and-the-gemini-app-in-india/"
-        },
-        {
-          "title": "Meta 推出 Muse Network，让熟人的助手协同办事",
-          "summary": "Meta 在 12 月 21 日标注的公告中推出 Muse Network，允许在对方接受邀请后，让各自的 Muse 协调日程、汇总偏好或跟进事项。用户决定连接对象和可共享的信息，也可共同使用共享空间。",
-          "source": "Meta",
-          "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
-        },
-        {
-          "title": "Amazon 将商品推荐接入第三方助手 Instinct",
-          "summary": "Amazon 在 12 月 21 日标注的公告中确认，美国 Instinct 用户可在 iMessage 或 RCS 对话里看到来自 Alexa for Shopping 的商品建议。查看推荐无需绑定 Amazon 账户，继续比对和结账则可转到 Amazon 应用或网站。",
-          "source": "Amazon",
-          "url": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping"
+          "title": "深圳气象局披露 AI 预报员助手「阿福」2.0",
+          "summary": "深圳市气象局 12 月 23 日介绍，与鹏城实验室联合开发的助手将大模型与气象算法结合，通过工具调用汇集短临预报所需数据。按该局公布的业务数据，雷达追踪耗时由约 50 秒降至 4.5 秒。它用来辅助预报员研判和核对，不替代人工签发。",
+          "source": "深圳市气象局",
+          "url": "https://weather.sz.gov.cn/xingxigongkai/gongzuodongtai/content/post_13124521.html"
         }
       ]
     },
     {
-      "title": "研究与政策",
+      "title": "研究与治理",
       "items": [
         {
-          "title": "Mistral 组建面向科学研究的 Discovery 团队",
-          "summary": "Mistral 12 月 22 日宣布组建 Mistral Discovery，由领域科学家、AI 研究者和工程师共同开展研究，并将科研难题用于改进下一代开放模型和工具。此次公布的是团队与合作方向，不是一个新通用模型的开放下载。",
-          "source": "Mistral AI",
-          "url": "https://mistral.ai/news/mistral-discovery/"
+          "title": "METR 发布对 Anthropic 内部智能体监督的独立评估",
+          "summary": "研究机构 METR 12 月 22 日公布对 Anthropic 内部监督系统的独立评估，指出现有控制手段存在重要缺口，并据此讨论能力提升后的潜在风险。报告基于特定时期的内部系统，不是证实模型已恶意实施破坏，也不等于面向公众的 Claude 产品发生同类事故。",
+          "source": "METR 原始评估",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
         },
         {
-          "title": "铁水联运行动方案提出培育人工智能应用场景",
-          "summary": "国家发展改革委网站 12 月 21 日公开相关行动方案。文件以物流数据互联和单据服务为重点，并提出培育人工智能等技术的联运应用场景；这是推进方向，不代表相关系统已经全国上线。",
-          "source": "国家发展改革委",
-          "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261221_1410721.html"
+          "title": "欧洲 AI 办公室公布前沿机器人专家报告摘要",
+          "summary": "欧盟 AI 办公室 12 月 23 日发布 GRAIL 项目研究人员提出的六项优先建议，涉及机器人专用研发基础设施、数据策略、产业部署、评估认证及供应链。内容源于 9 月专家研讨会，属于建议，并非已通过的新法规或正式拨款决定。",
+          "source": "欧盟委员会",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/ai-office-presents-expert-findings-frontier-robotics"
         }
       ]
     },
@@ -90,10 +72,16 @@
       "title": "AI 人物发言",
       "items": [
         {
-          "title": "DeepMind 后训练负责人谈 Gemini 如何应对助手越权",
-          "summary": "在 Google 12 月 22 日发布的访谈中，负责 Gemini 后训练的 Melvin Johnson 说，团队重建了编程与智能体的数据和评估流程，并分别观察两类问题：没把事做完就停，以及超出用户要求。文章是团队对自身方法的说明，不是独立评测。",
-          "source": "Google｜Melvin Johnson 原始访谈",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+          "title": "日本 DeNA 的 AI 战略负责人谈研究助手：收集信息不等于完成决策",
+          "summary": "Sakana AI 12 月 23 日发表对 DeNA 高管加茂雄亮的原始访谈。按其介绍，Marlin 的使用者已扩展至约 70 人，用于新业务假设、投资初筛及海外法规前期调查。他认为 AI 可以收集资料，最终仍需专业人员筛选、提炼并作判断；这些是受访企业的经验，不是独立效益测量。",
+          "source": "Sakana AI 原始访谈",
+          "url": "https://sakana.ai/dena-marlin/"
+        },
+        {
+          "title": "黄仁勋在 No Priors 访谈谈 AI 产业竞争",
+          "summary": "No Priors 12 月 22 日发布对 NVIDIA 创始人兼 CEO 黄仁勋的原始访谈。他把 AI 发展视为产业层面的变革，认为竞争不仅涉及模型和芯片，还包括数据中心、能源和制造等环节，并讨论专业领域 AI 如何融入企业工作。这是他的产业判断及公司战略观点，而非已经实现的结果。",
+          "source": "No Priors 原始访谈",
+          "url": "https://www.youtube.com/watch?v=RW2ExRs1U3o"
         }
       ]
     }
