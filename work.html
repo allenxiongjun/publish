@@ -24,6 +24,13 @@ body main :is(.page-hero h1,h1){font-size:clamp(2rem,3.8vw,3.4rem);line-height:1
 body main h2{font-size:clamp(1.5rem,2.65vw,2.3rem);line-height:1.24}
 body main :is(p.lead, .work-body p){font-size:clamp(.97rem,1.22vw,1.065rem);line-height:1.72}
 </style><style id="moonweave-spacing">body main :is(.page-hero h1,h1,h2){letter-spacing:.015em}body main :is(p.lead,.work-body p){letter-spacing:.025em;line-height:1.78}</style>
+<style id="legacy-richtext-isolation">
+body.studio-site .article-body section{position:static;padding:0;margin:0;min-height:0}
+body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) p{color:inherit;margin:0;font-size:inherit;line-height:inherit}
+body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) :is(h1,h2,h3,h4){font-size:inherit;line-height:inherit;letter-spacing:inherit;margin:0}
+body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) img{display:inline-block;vertical-align:middle;border-radius:0}
+body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) svg{vertical-align:top}
+</style>
 </head>
 <body class="studio-site">
   <header class="nav">
