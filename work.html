@@ -66,7 +66,7 @@ body main :is(p.lead, .work-body p){font-size:clamp(.97rem,1.22vw,1.065rem);line
     <p data-cms="site.footerText">© 2026 月裁织梦 · 活动策划与品牌内容 · 广州</p>
   </footer>
 
-  <script src="assets/js/content.js?v=weave-20261224-2"></script>
+  <script src="assets/js/content.js?v=weave-20261224-mobile"></script>
   <script>
   /* 750px 秀米画布手机等比缩放高度补偿：transform:scale 不改变文档流占位高度，
      缩放后父容器高度同步缩小，避免手机端底部大面积空白。 */
@@ -170,7 +170,7 @@ body main :is(p.lead, .work-body p){font-size:clamp(.97rem,1.22vw,1.065rem);line
     }
 
     if (w.content) {
-      body.innerHTML = '<div class="article-body anim-stage">' + w.content + '</div>';
+      var articleHtml = w.content; if(w.kind==='article'){var mobile=matchMedia('(max-width:768px)').matches;var variants=C.mobileImages||{};articleHtml=articleHtml.replace(/<img\b[^>]*>/gi,function(tag){if(mobile){tag=tag.replace(/\bsrc\s*=\s*(['"])([^'"]+)\1/i,function(all,q,src){return variants[src]?'src='+q+variants[src]+q:all;});if(/\bsrcset\s*=/.test(tag))tag=tag.replace(/\s+srcset\s*=\s*(['"])[\s\S]*?\1/i,'');}if(!/\bloading\s*=/.test(tag))tag=tag.replace(/^<img/i,'<img loading="lazy"');if(!/\bdecoding\s*=/.test(tag))tag=tag.replace(/^<img/i,'<img decoding="async"');return tag;});} body.innerHTML = '<div class="article-body anim-stage">' + articleHtml + '</div>';
       /* 秀米/易企秀图床有 Referer 防盗链：全部图片改为不发送 Referer */
       body.querySelectorAll('img').forEach(function (im) { im.setAttribute('referrerpolicy', 'no-referrer'); });
       /* 兜底：未填地址的空视频占位不展示 */

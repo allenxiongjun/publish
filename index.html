@@ -1212,7 +1212,7 @@ M 421 687 C 466 652 510 624 543 604 C 571 589 591 588 606 594 C 630 610 639 639 
     <a href="#top" class="outro-top">回到顶部</a>
   </div>
 </footer>
-<script src="assets/js/content.js?v=weave-20261224-2"></script><script>
+<script src="assets/js/content.js?v=weave-20261224-mobile"></script><script>
 if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('studio')==='preview')document.write('<script src="/assets/js/content.js?studio=preview"><\/script>');
 </script><script>
 const qs=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],id=s=>document.getElementById(s);
@@ -2457,7 +2457,8 @@ function linkArticleGlyphs(records,local=false){
  for(const row of records.filter(w=>w.kind==='article'&&(w.status||'published')==='published')){
   const k='article'+String(row.id).replace(/[^a-z0-9]/g,'');if(!k||!row.title)continue;
   const glyph=[...String(row.weaveGlyph||'')].length===1?row.weaveGlyph:([...String(row.title)].find(c=>/\p{Script=Han}/u.test(c))||'新');
-  const pic=row.cover||(new DOMParser().parseFromString(row.content||'','text/html').querySelector('img')?.getAttribute('src')||'');
+  let pic=row.cover||(new DOMParser().parseFromString(row.content||'','text/html').querySelector('img')?.getAttribute('src')||'');
+  if(matchMedia('(max-width:768px)').matches)pic=window.SITE_CONTENT?.mobileImages?.[pic]||pic;
   if(!glyphOrder.includes(k))glyphOrder.push(k);
   glyphMap[k]=glyph;originalSizes[k]=Math.max(24,Math.min(120,Number(row.weaveFont)||64));
   works[k]={name:row.title,summary:row.desc||'查看文章正文',image:pic||undefined,previewImage:pic||undefined,articleRef:row.id,localDraft:local,bodyOverride:true,sample:[]};
