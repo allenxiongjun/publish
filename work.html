@@ -31,6 +31,7 @@ body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) :is(h1,h2,h3,h4
 body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) img{display:inline-block;vertical-align:middle;border-radius:0}
 body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) svg{vertical-align:top}
 </style>
+<style id="mobile-universal-article-padding">@media(max-width:750px){body.studio-site .article-body{box-sizing:border-box;padding:16px;max-width:100%}body.studio-site .article-body .article-import-135{padding-left:0!important;padding-right:0!important}}</style>
 </head>
 <body class="studio-site">
   <header class="nav">
@@ -82,7 +83,7 @@ body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) svg{vertical-al
       var canvases = document.querySelectorAll('.article-body .wechat-canvas, .article-body .xiumi-canvas');
       if (!canvases.length) return;
       var ab = document.querySelector('.article-body');
-      if (ab && ab.querySelector('.wechat-canvas, .xiumi-canvas')) { ab.style.padding = '0'; }
+      if (ab) { ab.style.padding = matchMedia('(max-width:750px)').matches ? '16px' : '0'; }
       /* 简介与正文间距（grid 改 block 后 gap 失效，JS 内联兜底，保证线上/本地一致） */
       var wdesc = document.querySelector('.wd-desc');
       if (wdesc) { wdesc.style.marginBottom = '28px'; }
@@ -91,11 +92,12 @@ body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) svg{vertical-al
       var avail = vw;
       var wd = document.querySelector('.work-detail');
       if (wd && wd.clientWidth) avail = wd.clientWidth;
+      if (ab && ab.clientWidth) { var cs=getComputedStyle(ab); avail=ab.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0); }
       /* 标准图文画布：秀米 640px / 历史 750px 都按自身宽度等比缩放，
          手机小屏缩到全宽（与秀米/微信预览一致），大屏保持原始宽度居中留白 */
-      var cw = parseFloat(canvases[0].style.width) || parseFloat(canvases[0].getAttribute('width')) || 750;
-      var k = Math.min(1, avail / cw);
       canvases.forEach(function (cv) {
+        var cw = parseFloat(cv.style.width) || parseFloat(cv.getAttribute('width')) || 750;
+        var k = Math.min(1, avail / cw);
         cv.style.zoom = k;
         cv.style.transform = 'none';
         cv.style.transformOrigin = 'top center';
@@ -104,6 +106,7 @@ body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) svg{vertical-al
     }
     window.addEventListener('load', fitCanvas);
     window.addEventListener('resize', fitCanvas);
+    window.addEventListener('article-ready', fitCanvas);
     /* 正文由 JS 渲染（work.html 读 SITE_CONTENT 注入），渲染完成后执行一次 */
     setTimeout(fitCanvas, 800);
     setTimeout(fitCanvas, 2000);
@@ -177,7 +180,7 @@ body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) svg{vertical-al
     }
 
     if (w.content) {
-      var articleHtml = w.content; if(w.kind==='article'){var mobile=matchMedia('(max-width:768px)').matches;var variants=C.mobileImages||{};articleHtml=articleHtml.replace(/<img\b[^>]*>/gi,function(tag){if(mobile){tag=tag.replace(/\bsrc\s*=\s*(['"])([^'"]+)\1/i,function(all,q,src){return variants[src]?'src='+q+variants[src]+q:all;});if(/\bsrcset\s*=/.test(tag))tag=tag.replace(/\s+srcset\s*=\s*(['"])[\s\S]*?\1/i,'');}if(!/\bloading\s*=/.test(tag))tag=tag.replace(/^<img/i,'<img loading="lazy"');if(!/\bdecoding\s*=/.test(tag))tag=tag.replace(/^<img/i,'<img decoding="async"');return tag;});} body.innerHTML = '<div class="article-body anim-stage">' + articleHtml + '</div>';
+      var articleHtml = w.content; if(w.kind==='article'){var mobile=matchMedia('(max-width:768px)').matches;var variants=C.mobileImages||{};articleHtml=articleHtml.replace(/<img\b[^>]*>/gi,function(tag){if(mobile){tag=tag.replace(/\bsrc\s*=\s*(['"])([^'"]+)\1/i,function(all,q,src){return variants[src]?'src='+q+variants[src]+q:all;});if(/\bsrcset\s*=/.test(tag))tag=tag.replace(/\s+srcset\s*=\s*(['"])[\s\S]*?\1/i,'');}if(!/\bloading\s*=/.test(tag))tag=tag.replace(/^<img/i,'<img loading="lazy"');if(!/\bdecoding\s*=/.test(tag))tag=tag.replace(/^<img/i,'<img decoding="async"');return tag;});} body.innerHTML = '<div class="article-body anim-stage">' + articleHtml + '</div>'; window.dispatchEvent(new Event('article-ready'));
       /* 秀米/易企秀图床有 Referer 防盗链：全部图片改为不发送 Referer */
       body.querySelectorAll('img').forEach(function (im) { im.setAttribute('referrerpolicy', 'no-referrer'); });
       /* 兜底：未填地址的空视频占位不展示 */
