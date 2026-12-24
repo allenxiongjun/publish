@@ -1115,7 +1115,13 @@ html body #chapters #moon #moon-journal-title{font-family:"Noto Serif CJK SC","S
 #moon .manifest-line{grid-template-columns:minmax(0,1fr)}
 #moon .manifest-controls{justify-content:flex-end}
 </style>
-</head><body>
+<style id="weave-category-filter-style">
+#finder-categories:not([hidden]){display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;align-items:center}
+#finder-categories button{font:inherit;font-size:13px;line-height:1.4;white-space:nowrap;padding:7px 12px;border:1px solid currentColor;border-radius:7px;background:transparent;color:inherit;opacity:.76;cursor:pointer}
+#finder-categories button[aria-pressed="true"]{background:#2756b8;color:#fff;border-color:#2756b8;opacity:1}
+#finder-categories button:hover,#finder-categories button:focus-visible{opacity:1}
+@media(max-width:480px){#finder-categories:not([hidden]){gap:5px;margin-top:8px}#finder-categories button{padding:6px 9px;font-size:12px}}
+</style></head><body>
 <a id="studio-skip" href="#chapters">跳到正文</a>
 <div class="flag" id="top">月裁织梦</div>
 <header class="sticky-head" id="sticky-head"><div class="wrap mast"><a href="#top" class="brand">月裁织梦</a><nav aria-label="四个章节"><a href="#moon" aria-label="月 · 愿景"><b>月</b> <span class="nav-short">愿景</span></a><a href="#cut" aria-label="裁 · 视觉"><b>裁</b> <span class="nav-short">视觉</span></a><a href="#weave" aria-label="织 · 文案"><b>织</b> <span class="nav-short">文案</span></a><a href="#dream" aria-label="梦 · AI 创作"><b>梦</b> <span class="nav-short">AI</span></a></nav><button type="button" id="studio-mode" aria-label="切换到月模式" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="mode-moon" d="M20.8 15.6A8.8 8.8 0 0 1 8.4 3.2a8.8 8.8 0 1 0 12.4 12.4z"/><g class="mode-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></header>
@@ -2196,12 +2202,12 @@ let workTrigger=null,workStage=null,localWorkDepth=0,workOriginY=null,closingWor
 const detailLink=id('work-go-detail');
 function pushWorkStage(hash,depth){try{history.pushState({studioWork:depth},'',hash);localWorkDepth=depth}catch{}}
 function pickWork(e,k,a){if(e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();workTrigger=a;workOriginY=scrollY;localWorkDepth=0;if(location.hash!==a.hash)pushWorkStage(a.hash,1);openWork(k,false)}
-detailLink.addEventListener('click',e=>{if(e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(!openKey)return;pushWorkStage(detailLink.hash,localWorkDepth+1);openWork(openKey,true)});
-function openWork(k,detail=false){const w=works[k],stage=detail?'detail':'preview',changed=openKey!==k||workStage!==stage;if(openKey!==k){openKey=k;id('work-title').textContent=w.name;id('work-desc').textContent=w.summary;tip.textContent=w.name;const interactive=k==='title'&&!w.bodyOverride;id('weave-interactive').hidden=!interactive;id('weave-static').hidden=interactive;if(!interactive){workImg.src=w.image||previewFor(k);const box=id('work-example');box.replaceChildren();(w.sample||[]).forEach(([name,x])=>{const a=document.createElement('article'),b=document.createElement('b'),p=document.createElement('p');a.className='copy-card';b.textContent=name;p.textContent=x;a.append(b,p);box.append(a)})}[...id('weave-list').children].forEach(a=>{if(a.hash==='#weave-'+k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}if(!changed&&workPanel.open)return;
+detailLink.addEventListener('click',e=>{if(e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(!openKey)return;if(works[openKey]?.articleRef){location.href='work.html?id='+encodeURIComponent(works[openKey].articleRef);return;}pushWorkStage(detailLink.hash,localWorkDepth+1);openWork(openKey,true)});
+function openWork(k,detail=false){const w=works[k];if(w.articleRef&&detail){location.href='work.html?id='+encodeURIComponent(w.articleRef);return;}const stage=detail?'detail':'preview',changed=openKey!==k||workStage!==stage;if(openKey!==k){openKey=k;id('work-title').textContent=w.name;id('work-desc').textContent=w.summary;tip.textContent=w.name;const interactive=k==='title'&&!w.bodyOverride;id('weave-interactive').hidden=!interactive;id('weave-static').hidden=interactive;if(!interactive){workImg.src=w.image||previewFor(k);const box=id('work-example');box.replaceChildren();(w.sample||[]).forEach(([name,x])=>{const a=document.createElement('article'),b=document.createElement('b'),p=document.createElement('p');a.className='copy-card';b.textContent=name;p.textContent=x;a.append(b,p);box.append(a)})}[...id('weave-list').children].forEach(a=>{if(a.hash==='#weave-'+k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}if(!changed&&workPanel.open)return;
   workStage=stage;workPanel.dataset.stage=stage;
-  id('work-kind').textContent=(detail?'作品详情':'作品预览')+' · 非客户项目';
+  id('work-kind').textContent=w.articleRef?'\u6587\u7ae0\u9884\u89c8':(detail?'\u4f5c\u54c1\u8be6\u60c5':'\u4f5c\u54c1\u9884\u89c8')+' · \u975e\u5ba2\u6237\u9879\u76ee';
   id('work-peek').hidden=detail;id('work-main').hidden=!detail;
-  id('work-peek-image').src=previewFor(k);detailLink.href='#weave-detail-'+k;
+  id('work-peek-image').src=previewFor(k);detailLink.href=w.articleRef?'work.html?id='+encodeURIComponent(w.articleRef):'#weave-detail-'+k;
   if(!workPanel.open){if(workOriginY===null)workOriginY=scrollY;workPanel.showModal()}
   workPanel.scrollTop=0;id('work-title').focus({preventScroll:true});
 }
@@ -2446,7 +2452,20 @@ if(Array.isArray(ST.weave?.works)){
  for(const k of Object.keys(works))if(!glyphOrder.includes(k))delete works[k];
  if(!glyphOrder.length){spherePreview.hidden=true;const p=document.createElement('p');p.textContent='暂无文案作品。';sphere.after(p);}
 }
-renderCatalog();measureHead();headerMark();window.addEventListener('hashchange',()=>route(true));window.addEventListener('popstate',()=>route(true));route();
+function linkArticleGlyphs(records,local=false){
+ for(let i=glyphOrder.length-1;i>=0;i--){const k=glyphOrder[i];if(works[k]?.articleRef){glyphOrder.splice(i,1);delete works[k];delete glyphMap[k];delete originalSizes[k]}}
+ for(const row of records.filter(w=>w.kind==='article'&&(w.status||'published')==='published')){
+  const k='article'+String(row.id).replace(/[^a-z0-9]/g,'');if(!k||!row.title)continue;
+  const glyph=[...String(row.weaveGlyph||'')].length===1?row.weaveGlyph:([...String(row.title)].find(c=>/\p{Script=Han}/u.test(c))||'新');
+  const pic=row.cover||(new DOMParser().parseFromString(row.content||'','text/html').querySelector('img')?.getAttribute('src')||'');
+  if(!glyphOrder.includes(k))glyphOrder.push(k);
+  glyphMap[k]=glyph;originalSizes[k]=Math.max(24,Math.min(120,Number(row.weaveFont)||64));
+  works[k]={name:row.title,summary:row.desc||'查看文章正文',image:pic||undefined,previewImage:pic||undefined,articleRef:row.id,localDraft:local,bodyOverride:true,sample:[]};
+ }
+}
+linkArticleGlyphs(window.SITE_CONTENT?.collections?.works||[]);
+renderCatalog();measureHead();headerMark();
+window.addEventListener('hashchange',()=>route(true));window.addEventListener('popstate',()=>route(true));route();
 
 const outroLockup=id('studio-outro');
 outroLockup.style.setProperty('--rise',sValue('outro','duration',860)+'ms');
@@ -2540,16 +2559,28 @@ let composing=false;input.addEventListener('compositionstart',()=>{composing=tru
 input.addEventListener('keydown',e=>{if(e.key==='Escape'&&input.value&&!e.isComposing&&!composing){e.preventDefault();e.stopPropagation();input.value='';filter()}});
 new MutationObserver(filter).observe(list,{childList:true});filter();
 })();</script>
-<dialog id="work-finder" aria-labelledby="finder-title"><div class="finder-shell"><header class="finder-header"><div class="finder-title-row"><h2 id="finder-title">查找作品</h2><button class="finder-close" id="finder-close" type="button" aria-label="关闭查找">×</button></div><label class="finder-sr" for="finder-query">搜索作品</label><input id="finder-query" type="search" enterkeyhint="search" placeholder="输入一个字或作品名" autocomplete="off" aria-controls="finder-results"><p id="finder-count" role="status" aria-live="polite"></p></header><div id="finder-results"><fieldset id="finder-options"><legend class="finder-sr">选择一件作品</legend></fieldset><p id="finder-empty" hidden>没有匹配的作品，换个关键词试试。</p></div><footer class="finder-footer"><span id="finder-selection">先选择一件作品</span><button id="finder-confirm" type="button" disabled>查看作品</button></footer></div></dialog>
+<dialog id="work-finder" aria-labelledby="finder-title"><div class="finder-shell"><header class="finder-header"><div class="finder-title-row"><h2 id="finder-title">查找作品</h2><button class="finder-close" id="finder-close" type="button" aria-label="关闭查找">×</button></div><label class="finder-sr" for="finder-query">搜索作品</label><input id="finder-query" type="search" enterkeyhint="search" placeholder="输入一个字或作品名" autocomplete="off" aria-controls="finder-results"><div id="finder-categories" role="group" aria-label="作品分类" hidden></div><p id="finder-count" role="status" aria-live="polite"></p></header><div id="finder-results"><fieldset id="finder-options"><legend class="finder-sr">选择一件作品</legend></fieldset><p id="finder-empty" hidden>没有匹配的作品，换个关键词试试。</p></div><footer class="finder-footer"><span id="finder-selection">先选择一件作品</span><button id="finder-confirm" type="button" disabled>查看作品</button></footer></div></dialog>
 <script id="work-finder-modal-script">(()=>{
 const d=id('work-finder'),q=id('finder-query'),fieldset=id('finder-options'),results=id('finder-results'),count=id('finder-count'),empty=id('finder-empty'),go=id('finder-confirm'),selection=id('finder-selection'),close=id('finder-close');
 if(!d||typeof d.showModal!=='function')return;
 const lens='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.2 4.2" stroke-linecap="round"/></svg>';
 const normalize=s=>String(s||'').normalize('NFKC').toLocaleLowerCase().trim();
-let origin=null,kind='',items=[],chosen=null,composing=false;
+let origin=null,kind='',items=[],chosen=null,composing=false,category='';
+const categoryBar=id('finder-categories');
+function renderCategories(){
+  categoryBar.hidden=kind!=='weave';categoryBar.replaceChildren();if(kind!=='weave')return;
+  const configured=window.SITE_CONTENT?.categories||[];
+  const labels=new Map(configured.filter(c=>c.scope==='article'||(!c.scope&&items.some(w=>w.categories?.includes(c.key)))).map(c=>[c.key,c.label]));if(!labels.has('pediatric-health'))labels.set('pediatric-health','儿少科普');
+  if(!labels.has('weave-samples'))labels.set('weave-samples','演示样例');
+  for(const [key,label] of [['','全部'],...Array.from(labels)]){
+    const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.category=key;b.setAttribute('aria-pressed',String(category===key));
+    b.addEventListener('click',()=>{category=key;for(const el of categoryBar.children)el.setAttribute('aria-pressed',String(el.dataset.category===category));display()});
+    categoryBar.append(b);
+  }
+}
 function display(){
  const terms=normalize(q.value).split(/\s+/).filter(Boolean);
- const matches=items.filter(w=>terms.every(t=>w.search.includes(t)));
+ const matches=items.filter(w=>(!category||w.categories?.includes(category))&&terms.every(t=>w.search.includes(t)));
  if(chosen&&!matches.includes(chosen))chosen=null;
  Array.from(fieldset.querySelectorAll('label')).forEach(a=>a.remove());
  const fragment=document.createDocumentFragment();
@@ -2566,9 +2597,13 @@ function display(){
 }
 function sync(){go.disabled=!chosen;selection.textContent=chosen?chosen.title:'先选择一件作品'}
 function open(k,trigger){
- origin=trigger;kind=k;chosen=null;composing=false;q.value='';
- items=k==='cut'?clipsData.map(w=>({key:w.key,title:w.title,description:w.decision,search:normalize(w.title+' '+w.decision)})):
- glyphOrder.map(key=>{const w=works[key];return {key,title:w.name,description:w.summary,search:normalize((glyphMap[key]||'')+' '+w.name+' '+w.summary)}});
+ origin=trigger;kind=k;chosen=null;composing=false;category='';q.value='';
+ items=k==='cut'?clipsData.map(w=>{const record=(window.SITE_CONTENT?.collections?.works||[]).find(x=>x.id===w.key);return {key:w.key,title:w.title,description:w.decision,search:normalize(w.title+' '+w.decision),categories:record?(Array.isArray(record.cats)&&record.cats.length?record.cats:[record.cat]):[]}}):
+  [
+  ...((window.SITE_CONTENT?.collections?.works||[]).filter(w=>w.kind==='article'&&(w.status||'published')==='published').map(w=>({key:w.id,title:w.title,description:(w.desc||''),search:normalize(w.title+' '+w.desc+' '+(w.tags||[]).join(' ')),categories:Array.isArray(w.cats)&&w.cats.length?w.cats:[w.cat],article:true}))),
+  ...glyphOrder.filter(key=>!works[key]?.articleRef).map(key=>{const w=works[key];return {key,title:w.name,description:w.summary,search:normalize((glyphMap[key]||'')+' '+w.name+' '+w.summary),categories:[ST.weave?.works?.find(row=>row.id===key)?.category||'weave-samples']}})
+ ];
+ renderCategories();
  id('finder-title').textContent=k==='cut'?'查找视觉作品':'查找文案作品';display();
  d.showModal();
  (matchMedia('(max-width:680px)').matches?close:q).focus({preventScroll:true});
@@ -2588,7 +2623,7 @@ d.addEventListener('click',e=>{if(e.target===d)d.close()});
 d.addEventListener('close',()=>{if(!workPanel.open&&origin?.isConnected&&!(document.activeElement?.id==='clip-title'))origin.focus({preventScroll:true})});
 go.addEventListener('click',()=>{
  if(!chosen)return;
- const key=chosen.key,k=kind,from=origin;d.close();
+ const key=chosen.key,k=kind,from=origin,article=chosen.article;d.close(); if(article){location.href='work.html?id='+encodeURIComponent(key);return;}
  if(k==='cut'){
   const pick=Array.from(id('cut-full-list').children).find(a=>a.hash==='#cut-'+encodeURIComponent(key));
   if(pick)pick.click();
