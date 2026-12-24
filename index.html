@@ -1103,7 +1103,7 @@ html:has(#work-finder[open]){overflow:hidden;scrollbar-gutter:stable}
 #work-finder .finder-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--fl)}
 #finder-selection{font-size:.82rem;color:var(--fm);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #finder-confirm{flex:none;min-height:44px;padding:7px 14px;border:1px solid var(--fa);border-radius:8px;color:var(--fp);background:var(--fa);font:inherit;cursor:pointer}
-#finder-confirm:disabled{color:var(--fm);background:var(--fs);border-color:var(--fl);cursor:default}
+#work-finder .finder-article-open{display:inline-flex;align-items:center;min-height:44px;margin-top:7px;padding:0 13px;border:1px solid var(--fa);border-radius:8px;text-decoration:none;color:var(--fa);font-size:.9rem;font-weight:600}#work-finder label:not(:has(:checked)) .finder-article-open{display:none}#work-finder .finder-footer{padding-bottom:max(15px,env(safe-area-inset-bottom))}#finder-confirm:disabled{color:var(--fm);background:var(--fs);border-color:var(--fl);cursor:default}
 #work-finder :focus-visible,.finder-launch:focus-visible{outline:2px solid var(--fa,var(--blue));outline-offset:2px}
 #work-finder .finder-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #work-finder [hidden]{display:none!important}
@@ -1212,7 +1212,7 @@ M 421 687 C 466 652 510 624 543 604 C 571 589 591 588 606 594 C 630 610 639 639 
     <a href="#top" class="outro-top">回到顶部</a>
   </div>
 </footer>
-<script src="assets/js/content.js"></script><script>
+<script src="assets/js/content.js?v=weave-20261224-2"></script><script>
 if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('studio')==='preview')document.write('<script src="/assets/js/content.js?studio=preview"><\/script>');
 </script><script>
 const qs=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],id=s=>document.getElementById(s);
@@ -2202,12 +2202,12 @@ let workTrigger=null,workStage=null,localWorkDepth=0,workOriginY=null,closingWor
 const detailLink=id('work-go-detail');
 function pushWorkStage(hash,depth){try{history.pushState({studioWork:depth},'',hash);localWorkDepth=depth}catch{}}
 function pickWork(e,k,a){if(e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();workTrigger=a;workOriginY=scrollY;localWorkDepth=0;if(location.hash!==a.hash)pushWorkStage(a.hash,1);openWork(k,false)}
-detailLink.addEventListener('click',e=>{if(e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(!openKey)return;if(works[openKey]?.articleRef){location.href='work.html?id='+encodeURIComponent(works[openKey].articleRef);return;}pushWorkStage(detailLink.hash,localWorkDepth+1);openWork(openKey,true)});
-function openWork(k,detail=false){const w=works[k];if(w.articleRef&&detail){location.href='work.html?id='+encodeURIComponent(w.articleRef);return;}const stage=detail?'detail':'preview',changed=openKey!==k||workStage!==stage;if(openKey!==k){openKey=k;id('work-title').textContent=w.name;id('work-desc').textContent=w.summary;tip.textContent=w.name;const interactive=k==='title'&&!w.bodyOverride;id('weave-interactive').hidden=!interactive;id('weave-static').hidden=interactive;if(!interactive){workImg.src=w.image||previewFor(k);const box=id('work-example');box.replaceChildren();(w.sample||[]).forEach(([name,x])=>{const a=document.createElement('article'),b=document.createElement('b'),p=document.createElement('p');a.className='copy-card';b.textContent=name;p.textContent=x;a.append(b,p);box.append(a)})}[...id('weave-list').children].forEach(a=>{if(a.hash==='#weave-'+k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}if(!changed&&workPanel.open)return;
+detailLink.addEventListener('click',e=>{if(e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(!openKey)return;if(works[openKey]?.articleRef){location.href='work.html?id='+encodeURIComponent(works[openKey].articleRef)+'&v=weave-20261224-2';return;}pushWorkStage(detailLink.hash,localWorkDepth+1);openWork(openKey,true)});
+function openWork(k,detail=false){const w=works[k];if(w.articleRef&&detail){location.href='work.html?id='+encodeURIComponent(w.articleRef)+'&v=weave-20261224-2';return;}const stage=detail?'detail':'preview',changed=openKey!==k||workStage!==stage;if(openKey!==k){openKey=k;id('work-title').textContent=w.name;id('work-desc').textContent=w.summary;tip.textContent=w.name;const interactive=k==='title'&&!w.bodyOverride;id('weave-interactive').hidden=!interactive;id('weave-static').hidden=interactive;if(!interactive){workImg.src=w.image||previewFor(k);const box=id('work-example');box.replaceChildren();(w.sample||[]).forEach(([name,x])=>{const a=document.createElement('article'),b=document.createElement('b'),p=document.createElement('p');a.className='copy-card';b.textContent=name;p.textContent=x;a.append(b,p);box.append(a)})}[...id('weave-list').children].forEach(a=>{if(a.hash==='#weave-'+k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}if(!changed&&workPanel.open)return;
   workStage=stage;workPanel.dataset.stage=stage;
   id('work-kind').textContent=w.articleRef?'\u6587\u7ae0\u9884\u89c8':(detail?'\u4f5c\u54c1\u8be6\u60c5':'\u4f5c\u54c1\u9884\u89c8')+' · \u975e\u5ba2\u6237\u9879\u76ee';
   id('work-peek').hidden=detail;id('work-main').hidden=!detail;
-  id('work-peek-image').src=previewFor(k);detailLink.href=w.articleRef?'work.html?id='+encodeURIComponent(w.articleRef):'#weave-detail-'+k;
+  id('work-peek-image').src=previewFor(k);detailLink.href=w.articleRef?'work.html?id='+encodeURIComponent(w.articleRef)+'&v=weave-20261224-2':'#weave-detail-'+k;
   if(!workPanel.open){if(workOriginY===null)workOriginY=scrollY;workPanel.showModal()}
   workPanel.scrollTop=0;id('work-title').focus({preventScroll:true});
 }
@@ -2589,7 +2589,7 @@ function display(){
   radio.type='radio';radio.name='find-work';radio.value=w.key;radio.checked=chosen===w;
   name.textContent=w.title;summary.textContent=w.description||'暂无简介';
   radio.addEventListener('change',()=>{chosen=w;sync()});
-  body.append(name,summary);a.append(radio,body);fragment.append(a);
+  body.append(name,summary);if(w.article){const link=document.createElement('a');link.className='finder-article-open';link.href='work.html?id='+encodeURIComponent(w.key)+'&v=weave-20261224-2';link.textContent='\u6253\u5f00\u6587\u7ae0';link.addEventListener('click',e=>e.stopPropagation());body.append(link)}a.append(radio,body);fragment.append(a);
  }
  fieldset.append(fragment);
  count.textContent=terms.length?'找到 '+matches.length+' 件作品':'共 '+matches.length+' 件作品';
@@ -2623,7 +2623,7 @@ d.addEventListener('click',e=>{if(e.target===d)d.close()});
 d.addEventListener('close',()=>{if(!workPanel.open&&origin?.isConnected&&!(document.activeElement?.id==='clip-title'))origin.focus({preventScroll:true})});
 go.addEventListener('click',()=>{
  if(!chosen)return;
- const key=chosen.key,k=kind,from=origin,article=chosen.article;d.close(); if(article){location.href='work.html?id='+encodeURIComponent(key);return;}
+ const key=chosen.key,k=kind,from=origin,article=chosen.article;d.close(); if(article){location.href='work.html?id='+encodeURIComponent(key)+'&v=weave-20261224-2';return;}
  if(k==='cut'){
   const pick=Array.from(id('cut-full-list').children).find(a=>a.hash==='#cut-'+encodeURIComponent(key));
   if(pick)pick.click();
