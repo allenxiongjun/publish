@@ -1,87 +1,99 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "今天的变化从生成成本延伸到真实工作流程：火山方舟的 Seedance Flash 开启限时折扣，阿里云的交互世界模型将单次体验拉长至十分钟。与此同时，独立研究团队重新审视内部 AI 智能体的监督机制，欧洲也发布了机器人领域的专家建议。",
-  "note": "来源：主要采集北京时间 12 月 23 日早间至 24 日清晨的公开更新，补录未收录的 12 月 22 日原始公告与访谈。采用厂商官方文档、研究机构原始报告、政府发布及访谈原始录音；仅标日期的来源按原文记日，不推定具体时刻。区分价格优惠、受限推送、研究结论和专家意见。",
+  "intro": "今天的重点是创作工具与开放模型：ChatGPT 和 Codex 新增专门的声音生成能力，腾讯混元升级 Flash 模型，智谱放出 GLM-5.4 权重。上海公布面向 AI 一人公司的扶持政策，日本芯片企业也开始探索人形机器人从芯片到工厂的协作。",
+  "note": "来源：主要采集北京时间 12 月 24 日早间至 25 日清晨的公开更新，补录前一夜未收录的原始发布。仅标日期的公告按原文记日；厂商评测、研究样本、合作意向与正式政策分别表述。核查 Tibo Sottiaux 原帖及 OpenAI 官方更新，未见可确认的新一轮统一额度重置公告。",
   "sections": [
     {
       "title": "模型与工具",
       "items": [
         {
-          "title": "火山方舟 Seedance 2.6 Flash 开启限时八折",
-          "summary": "火山方舟的官方价表确认，北京时间 12 月 22 日 21:00 起，Flash 各支持分辨率按刊例价八折计费。个人用户优惠至 2027 年 1 月 14 日结束，企业用户至 1 月 31 日结束；480p 最低约 0.24 元/秒，具体费用随分辨率和输入视频等因素变化，不是即梦平台的定价。",
-          "source": "火山方舟官方价表",
-          "url": "https://docs.volcengine.com/docs/ark/model-pricing?__ssrDirect=true&lang=zh"
+          "title": "ChatGPT 与 Codex 新增 Sound 声音生成能力",
+          "summary": "OpenAI 12 月 24 日开发者公告介绍，专用声音模型支持生成立体声环境音、音效、器乐及语音。与具备音视频理解能力的 GPT-6.3 Astra 配合，可依据画面安排声音。桌面端与网页版付费计划可用，具体入口与额度以账户实际显示为准。",
+          "source": "OpenAI 开发者公告",
+          "url": "https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015"
         },
         {
-          "title": "阿里云上架 HappyOyster 1.5 Adventure，世界探索延长到 10 分钟",
-          "summary": "阿里云百炼的 12 月 22 日模型上架记录显示，北京地域新增 HappyOyster 1.5 Adventure。与 1.0 相比，创建世界可选择 480p 或 720p，并增加预设交互动作、自然语言实时控制场景和角色；单次体验上限由 2 分钟增至 10 分钟。",
-          "source": "阿里云百炼",
-          "url": "https://help.aliyun.com/zh/model-studio/newly-released-models"
+          "title": "腾讯发布 Hy4.1 flash 开放权重模型",
+          "summary": "混元新款 Flash 增强文档、幻灯片、表格编辑和前端生成能力，提供原版与 INT4 权重。腾讯自测 OSWorld 2.1 任务成功率为 74.9%，较上一代高 6.8 个百分点，WorkBuddy 已接入其电脑操作能力；Flash 定价不变。",
+          "source": "腾讯混元官方模型仓库",
+          "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
         },
         {
-          "title": "部分 Codex 旧对话从 12 月 23 日起自动切换模型",
-          "summary": "OpenAI 更新记录明确，仍使用已退出模型选择器的旧对话可以继续使用原线程。自 12 月 23 日起，下次发送消息时，受影响的 GPT-5.6 Sol 对话转为 GPT-6.2 Sol，GPT-5.6 Terra 转为 GPT-6.1 Terra。这是模型切换，不是订阅变更或用量重置。",
-          "source": "OpenAI Codex 更新记录",
-          "url": "https://learn.chatgpt.com/docs/changelog#retiring-gpt-5-6-sol-and-terra-in-codex"
+          "title": "智谱公开 GLM-5.4 模型权重",
+          "summary": "智谱 12 月 23 日晚宣布开放旗舰模型 GLM-5.4 权重，与此前 API 上线不同，这次开发者可以下载权重自行部署。官方提供 BF16、MXFP8 版本，并给出 vLLM、SGLang 等部署支持；旗舰模型体量较大，使用需遵循相应许可证。",
+          "source": "Z.ai 官方模型卡",
+          "url": "https://huggingface.co/zai-org/GLM-5.4"
         },
         {
-          "title": "Gemini Helium 网络安全版本向批准账户开放",
-          "summary": "Google 在 12 月 23 日为 Helium 公告增加说明，获批的 Fairwind Program 账户可通过 Gemini 企业服务 API 使用其网络安全版本。CodeMender 和 Wiz Red Agent 的接入尚在后续计划中；这一变化不等于通用 Helium 模型再次发布，也不是面向所有用户的开放。",
-          "source": "Google",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+          "title": "商汤 SenseNova-Decision-4B 发布 GGUF 量化权重",
+          "summary": "面向视觉与多模态决策的 4B 模型新增 Q8 与 Q4 GGUF 权重，支持文本、图片和视频输入，可输出选项评分、位置框和时间信息，官方标称上下文上限 256K。Q4 文件约 2.76 GB，另需视觉投影文件等运行资源，文件大小不等于实测显存占用。",
+          "source": "SenseNova 官方模型卡",
+          "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF"
         }
       ]
     },
     {
-      "title": "产品应用",
+      "title": "产品与开发",
       "items": [
         {
-          "title": "微软开始在 Copilot 办公产品中推送 Claude 5.6",
-          "summary": "微软 12 月 22 日宣布，Opus 5.6 与 Sonnet 5.6 开始向符合条件的 Copilot Cowork、Studio、Chat、Word、Excel 和 PowerPoint 用户推送。地区和组织设置会影响可用性；部分组织使用 Opus 还需明确同意数据保留设置，不能视为所有订阅自动开放。",
-          "source": "Microsoft Copilot 官方博客",
-          "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-anthropics-claude-opus-5-6-and-claude-sonnet-5-6-in-microsoft-co/4584239"
+          "title": "Hermes Agent 1.1.0 改进视频工作流与插件开发",
+          "summary": "Nous Research 12 月 23 日正式发布 v1.1.0，整合此前多个补丁版本。新版扩充视频生成与编辑工具、推出 Python 插件 SDK 首个测试版，并改进多步骤电脑操作、项目管理及断线恢复。实际外部工具的费用和可用性仍取决于对应服务。",
+          "source": "Nous Research 官方发布记录",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
         },
         {
-          "title": "深圳气象局披露 AI 预报员助手「阿福」2.0",
-          "summary": "深圳市气象局 12 月 23 日介绍，与鹏城实验室联合开发的助手将大模型与气象算法结合，通过工具调用汇集短临预报所需数据。按该局公布的业务数据，雷达追踪耗时由约 50 秒降至 4.5 秒。它用来辅助预报员研判和核对，不替代人工签发。",
-          "source": "深圳市气象局",
-          "url": "https://weather.sz.gov.cn/xingxigongkai/gongzuodongtai/content/post_13124521.html"
+          "title": "llama.cpp 合并 HGGC 推理后端",
+          "summary": "12 月 24 日，llama.cpp 合并 HGGC 后端支持，复用既有多厂商 GPU 内核，通过 HGGC 运行时及 ACBLAS 适配相关计算。此次合并为新硬件平台增加了一条本地推理路径，不代表所有模型或设备已经完成性能验证。",
+          "source": "llama.cpp 官方合并记录",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34899"
         }
       ]
     },
     {
-      "title": "研究与治理",
+      "title": "研究与产业",
       "items": [
         {
-          "title": "METR 发布对 Anthropic 内部智能体监督的独立评估",
-          "summary": "研究机构 METR 12 月 22 日公布对 Anthropic 内部监督系统的独立评估，指出现有控制手段存在重要缺口，并据此讨论能力提升后的潜在风险。报告基于特定时期的内部系统，不是证实模型已恶意实施破坏，也不等于面向公众的 Claude 产品发生同类事故。",
-          "source": "METR 原始评估",
-          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+          "title": "OpenAI 展示 GPT-Ada 与艺术家合作构建可编辑 3D 场景",
+          "summary": "12 月 23 日的研究文章展示，GPT-Ada 预览模型通过编写代码操控三维创作工具，让角色、环境、灯光和镜头保持独立可编辑，便于艺术家迭代而非反复重新生成整段成片。这是研究合作案例，并非新的通用 3D 产品正式发布。",
+          "source": "OpenAI 研究文章",
+          "url": "https://openai.com/index/animating-worlds/"
         },
         {
-          "title": "欧洲 AI 办公室公布前沿机器人专家报告摘要",
-          "summary": "欧盟 AI 办公室 12 月 23 日发布 GRAIL 项目研究人员提出的六项优先建议，涉及机器人专用研发基础设施、数据策略、产业部署、评估认证及供应链。内容源于 9 月专家研讨会，属于建议，并非已通过的新法规或正式拨款决定。",
-          "source": "欧盟委员会",
-          "url": "https://digital-strategy.ec.europa.eu/en/news/ai-office-presents-expert-findings-frontier-robotics"
+          "title": "日本瑞萨与 Atom 签署人形机器人芯片合作意向",
+          "summary": "12 月 24 日，瑞萨电子与日本机器人初创企业 Atom 签署合作备忘录，将共同探索机器人用控制、感知及电源等半导体，也考虑在半导体制造现场试用人形机器人。双方计划评估延迟、能耗、可靠性及安全表现，目前仍处于合作探索阶段。",
+          "source": "Renesas 官方新闻稿",
+          "url": "https://www.renesas.com/ja/about/newsroom/atom-renesas-collaboration"
+        },
+        {
+          "title": "Google Research 公开 AI 辅助解析核磁共振谱的技术细节",
+          "summary": "12 月 23 日的研究博客介绍了结合化学规则、三维机器学习和 Gemini 多智能体的分子结构推断流程。团队在 20 道精选核磁共振谱任务中正确预测了 19 个结构；这是小规模研究测试，不能直接外推到日常实验的普遍准确率。",
+          "source": "Google Research",
+          "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/"
         }
       ]
     },
     {
-      "title": "AI 人物发言",
+      "title": "政策与行业观点",
       "items": [
         {
-          "title": "日本 DeNA 的 AI 战略负责人谈研究助手：收集信息不等于完成决策",
-          "summary": "Sakana AI 12 月 23 日发表对 DeNA 高管加茂雄亮的原始访谈。按其介绍，Marlin 的使用者已扩展至约 70 人，用于新业务假设、投资初筛及海外法规前期调查。他认为 AI 可以收集资料，最终仍需专业人员筛选、提炼并作判断；这些是受访企业的经验，不是独立效益测量。",
-          "source": "Sakana AI 原始访谈",
-          "url": "https://sakana.ai/dena-marlin/"
+          "title": "上海发布 AI 驱动一人公司创业生态实施意见",
+          "summary": "上海市政府 12 月 23 日公开 OPC 创业扶持意见，提出特色创业社区、共享模型与工具平台、研发支持、应用场景对接、融资及注册便利化服务，面向依托 AI 开展经营的初创微型企业。相关支持仍需符合具体措施及资格要求，不是向所有个人普发资源。",
+          "source": "上海市人民政府",
+          "url": "https://www.shanghai.gov.cn/nw12344/20261223/57b7e1f7214842e1b39cb06ede790937.html"
         },
         {
-          "title": "黄仁勋在 No Priors 访谈谈 AI 产业竞争",
-          "summary": "No Priors 12 月 22 日发布对 NVIDIA 创始人兼 CEO 黄仁勋的原始访谈。他把 AI 发展视为产业层面的变革，认为竞争不仅涉及模型和芯片，还包括数据中心、能源和制造等环节，并讨论专业领域 AI 如何融入企业工作。这是他的产业判断及公司战略观点，而非已经实现的结果。",
-          "source": "No Priors 原始访谈",
-          "url": "https://www.youtube.com/watch?v=RW2ExRs1U3o"
+          "title": "广州人工智能发展促进条例将于 2027 年起施行",
+          "summary": "广州 12 月 23 日举行条例相关发布活动，22 条规定涵盖算力公共资源、算法模型支持、应用场景供需清单及分类风险治理。条例将于 2027 年 1 月 1 日施行；算力和词元支持的具体办理方式仍以配套安排为准。",
+          "source": "广州市政府网站",
+          "url": "https://www.gz.gov.cn/zt/gzlfzgzld/gzld/content/post_11168382.html"
+        },
+        {
+          "title": "Sam Altman 提议美国建立前沿模型统一监管框架",
+          "summary": "Altman 在北京时间 12 月 24 日凌晨发布观点，建议在美国联邦层面设立面向前沿 AI 实验室与系统的专门监管机制，以统一能力边界和安全论证要求降低灾难性风险，同时考虑隐私与技术可及性。这是个人监管主张，并非新法律或已成立的机构。",
+          "source": "Sam Altman（X 原帖）",
+          "url": "https://x.com/sama/status/2135841878721589325"
         }
       ]
     }
