@@ -1197,7 +1197,7 @@ M 421 687 C 466 652 510 624 543 604 C 571 589 591 588 606 594 C 630 610 639 639 
 <div class="dream-footer"><div class="dream-arrow-pair" role="group" aria-label="切换作品组"><button type="button" id="dream-prev" aria-label="上一组" title="上一组"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m12.5 4.5-5.5 5.5 5.5 5.5"/></svg></button><button type="button" id="dream-next" aria-label="下一组" title="下一组"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg></button></div><p id="lens-help" class="weave-visually-hidden">移动鼠标或用方向键移动光圈；触屏按住光圈拖动，或在光圈外左右滑动换组。也可以用上一组、下一组按钮切换。</p><button type="button" id="dream-full" aria-pressed="false">看完整梦境</button></div>
 <div class="dream-navigation"><div class="dream-thumbs" id="dream-thumbs" aria-label="其他作品缩略图"></div></div></div>
 <div class="dream-note"><p id="dream-note-text" aria-live="polite"></p><!-- Remaining Dream imagery is AI-generated sample work, not a client commission. --></div>
-<dialog id="paper-dialog" aria-labelledby="paper-dialog-heading"><div class="paper-dialog-inner"><button type="button" class="paper-close" aria-label="关闭简介" autofocus>×</button><p class="eyebrow">原创 AI 工具 · 01</p><h2 id="paper-dialog-heading">纸间</h2><p>一个为微信公众号写作做的 AI 工作台。从记下灵感、整理提纲，到起草和打磨文章，把零散的想法写成一篇可以发布的稿子。</p><button class="pill primary" type="button" id="paper-enter">进入纸间 <span aria-hidden="true">↗</span></button><small id="paper-status" role="status"></small></div></dialog>
+<dialog id="paper-dialog" aria-labelledby="paper-dialog-heading"><div class="paper-dialog-inner"><button type="button" class="paper-close" aria-label="关闭简介" autofocus>×</button><p class="eyebrow">原创 AI 工具 · 01</p><h2 id="paper-dialog-heading">纸间</h2><p>一个为微信公众号写作做的 AI 工作台。从记下灵感、整理提纲，到起草和打磨文章，把零散的想法写成一篇可以发布的稿子。</p><a id="paper-read-intro" class="pill primary" href="work.html?id=paper-intro&v=c1207e88883d">查看图文介绍 <span aria-hidden="true">↗</span></a><button class="pill" style="margin-top:8px" type="button" id="paper-enter">进入纸间 <span aria-hidden="true">↗</span></button><small id="paper-status" role="status"></small></div></dialog>
 <dialog id="paper-flight" aria-label="正在穿过星河" tabindex="-1"><canvas aria-hidden="true"></canvas><p>穿过星河，进入纸间</p></dialog>
 </section>
 </main>
@@ -1212,7 +1212,7 @@ M 421 687 C 466 652 510 624 543 604 C 571 589 591 588 606 594 C 630 610 639 639 
     <a href="#top" class="outro-top">回到顶部</a>
   </div>
 </footer>
-<script src="assets/js/content.js?v=e167cc6cdf48"></script><script>
+<script src="assets/js/content.js?v=c1207e88883d"></script><script>
 if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('studio')==='preview')document.write('<script src="/assets/js/content.js?studio=preview"><\/script>');
 </script><script>
 const qs=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],id=s=>document.getElementById(s);
@@ -2310,7 +2310,7 @@ const paperURL='http://127.0.0.1:4174/';
 const paperFlightPage=paperHost&&new URLSearchParams(location.search).get('paper-flight')==='1';
 if(paperHost){
  const tabLink=document.createElement('a');
- tabLink.className=paperEnter.className;
+ tabLink.className=paperEnter.className;tabLink.style.marginLeft="8px";tabLink.style.marginTop="8px";
  tabLink.textContent='在新标签页进入纸间 ↗';
  tabLink.href=new URL(location.pathname+'?paper-flight=1'+(new URLSearchParams(location.search).get('studio')==='preview'?'&studio=preview':''),location.origin).href;
  tabLink.target='_blank';tabLink.rel='noopener noreferrer';
@@ -2320,8 +2320,8 @@ if(paperHost){
  tabLink.addEventListener('click',()=>paperDialog.close());
 }
 if(!paperHost){
- paperEnter.textContent='预览星河穿梭';
- paperStatus.textContent='工作台目前只在本机运行，线上预览不连接工作台。';
+ paperEnter.hidden=true;paperEnter.style.display='none';
+ paperStatus.textContent='工作台仅在本机运行。上方图文介绍展示其主要功能。';
 }
 function openPaperAbout(){if(!paperDialog.open&&!paperFlight.open)paperDialog.showModal()}
 const paperArtEntry=id('paper-art-entry');
