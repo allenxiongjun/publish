@@ -1,99 +1,105 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "今天的重点是创作工具与开放模型：ChatGPT 和 Codex 新增专门的声音生成能力，腾讯混元升级 Flash 模型，智谱放出 GLM-5.4 权重。上海公布面向 AI 一人公司的扶持政策，日本芯片企业也开始探索人形机器人从芯片到工厂的协作。",
-  "note": "来源：主要采集北京时间 12 月 24 日早间至 25 日清晨的公开更新，补录前一夜未收录的原始发布。仅标日期的公告按原文记日；厂商评测、研究样本、合作意向与正式政策分别表述。核查 Tibo Sottiaux 原帖及 OpenAI 官方更新，未见可确认的新一轮统一额度重置公告。",
+  "intro": "今天的看点集中在开放模型、智能体的工作能力与可信运行：蚂蚁开源团队更新了灵系列多模态模型和桌面操作工具，日本研究机构公开可商用的实时日语语音模型。印度启动人工智能新监管框架征询意见，广州花都也出台修订后的具身智能机器人产业扶持措施。",
+  "note": "来源说明：主要收录北京时间12月25日及前一夜至26日清晨可核实的公开更新，补充12月23日至24日未收录的重要原始发布，均在条目内注明日期。来源包括模型官方仓库、研究机构和企业官网、政府文件。厂商测试、研究样本与政策草案不等于实际普遍效果或正式制度。检索了 Tibo Sottiaux（@thsottiaux）及 OpenAI 官方动态；X 原页访问受限，未获得可核实的新统一额度重置公告，不作推测。",
   "sections": [
     {
       "title": "模型与工具",
       "items": [
         {
-          "title": "ChatGPT 与 Codex 新增 Sound 声音生成能力",
-          "summary": "OpenAI 12 月 24 日开发者公告介绍，专用声音模型支持生成立体声环境音、音效、器乐及语音。与具备音视频理解能力的 GPT-6.3 Astra 配合，可依据画面安排声音。桌面端与网页版付费计划可用，具体入口与额度以账户实际显示为准。",
-          "source": "OpenAI 开发者公告",
-          "url": "https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015"
+          "title": "蚂蚁开源团队发布 Ling-3.3-flash 多模态权重",
+          "summary": "官方仓库12月24日上传模型文件，25日更新 SGLang 部署说明。模型采用560B总参数、每词元约25B激活参数的混合专家架构，支持文本、图片、视频输入和最长100万词元上下文。团队报告多个推理与自动化评测较上一代提升；实际运行成本取决于硬件与部署方案。",
+          "source": "inclusionAI 官方模型卡",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
         },
         {
-          "title": "腾讯发布 Hy4.1 flash 开放权重模型",
-          "summary": "混元新款 Flash 增强文档、幻灯片、表格编辑和前端生成能力，提供原版与 INT4 权重。腾讯自测 OSWorld 2.1 任务成功率为 74.9%，较上一代高 6.8 个百分点，WorkBuddy 已接入其电脑操作能力；Flash 定价不变。",
-          "source": "腾讯混元官方模型仓库",
-          "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+          "title": "日本 NII 公开可商用的实时日语语音模型 LLM-jp-Live",
+          "summary": "日本国立信息学研究所12月25日宣布，基于 LLM-jp-4 8B Instruct 的同传式双向语音对话模型以 Apache 2.0 许可公开。它可在听取语音的同时控制发话、处理打断与停顿；团队的日语对话主观评估显示，参与者相比若干既有模型更偏好新版。",
+          "source": "日本国立信息学研究所",
+          "url": "https://www.nii.ac.jp/news/release/2026/1225-2.html"
         },
         {
-          "title": "智谱公开 GLM-5.4 模型权重",
-          "summary": "智谱 12 月 23 日晚宣布开放旗舰模型 GLM-5.4 权重，与此前 API 上线不同，这次开发者可以下载权重自行部署。官方提供 BF16、MXFP8 版本，并给出 vLLM、SGLang 等部署支持；旗舰模型体量较大，使用需遵循相应许可证。",
-          "source": "Z.ai 官方模型卡",
-          "url": "https://huggingface.co/zai-org/GLM-5.4"
+          "title": "Agent-Venus 开放桌面电脑操作 Skill",
+          "summary": "蚂蚁 Venus 团队12月25日更新模型卡，公开电脑操作 Skill、桌面工具检查及 macOS 点击演示。该系列面向文件、终端、浏览器、桌面等智能体任务，提供两种规模的混合专家模型；演示属于工具集成参考，不代表任意桌面工作均能自动完成。",
+          "source": "Agent-Venus 官方模型卡",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"
         },
         {
-          "title": "商汤 SenseNova-Decision-4B 发布 GGUF 量化权重",
-          "summary": "面向视觉与多模态决策的 4B 模型新增 Q8 与 Q4 GGUF 权重，支持文本、图片和视频输入，可输出选项评分、位置框和时间信息，官方标称上下文上限 256K。Q4 文件约 2.76 GB，另需视觉投影文件等运行资源，文件大小不等于实测显存占用。",
-          "source": "SenseNova 官方模型卡",
-          "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF"
+          "title": "Ling-Harness 发布长任务终端编码智能体首版",
+          "summary": "补录12月24日 GitHub 发布的 v1.0.0。它以 pi 为基础，针对持续数小时、多次上下文压缩和大量工具调用的开发任务，增加输出校验、上下文保留及验证机制。提供 Windows、macOS 与 Linux 二进制；项目本身不提供完整的文件或网络权限沙盒。",
+          "source": "inclusionAI 官方发布记录",
+          "url": "https://github.com/inclusionAI/ling-harness/releases/tag/v1.0.0"
         }
       ]
     },
     {
-      "title": "产品与开发",
+      "title": "研究与安全",
       "items": [
         {
-          "title": "Hermes Agent 1.1.0 改进视频工作流与插件开发",
-          "summary": "Nous Research 12 月 23 日正式发布 v1.1.0，整合此前多个补丁版本。新版扩充视频生成与编辑工具、推出 Python 插件 SDK 首个测试版，并改进多步骤电脑操作、项目管理及断线恢复。实际外部工具的费用和可用性仍取决于对应服务。",
-          "source": "Nous Research 官方发布记录",
-          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+          "title": "中科院软件所提出更抗噪的多模态学习方法",
+          "summary": "12月25日，研究所公布通过因果关系学习有效特征的新方法，试图减少图像、语音等输入中的虚假相关与无关信息。团队在多套真实数据基准中报告准确性与鲁棒性提升，相关论文已被 IEEE TPAMI 接收；这是研究结果，并非已经部署的通用产品。",
+          "source": "中国科学院软件研究所",
+          "url": "https://www.cas.cn/syky/202612/t20261225_5127397.shtml"
         },
         {
-          "title": "llama.cpp 合并 HGGC 推理后端",
-          "summary": "12 月 24 日，llama.cpp 合并 HGGC 后端支持，复用既有多厂商 GPU 内核，通过 HGGC 运行时及 ACBLAS 适配相关计算。此次合并为新硬件平台增加了一条本地推理路径，不代表所有模型或设备已经完成性能验证。",
-          "source": "llama.cpp 官方合并记录",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34899"
+          "title": "微软研究关注年轻人对 AI 聊天机器人的依赖",
+          "summary": "微软研究院12月25日的研究索引列出一篇 AIES 2026 论文扩展版。研究收集18至25岁使用者的问卷反馈，发现频繁使用、效率追求和任务委托是受访者理解依赖行为的三个因素，部分人感到能力退化或自我效能下降。问卷反映的是参与者体验，不能证明 AI 使用必然造成这些后果。",
+          "source": "Microsoft Research 论文页面",
+          "url": "https://www.microsoft.com/en-us/research/publication/always-want-to-use-it-for-everything-understanding-young-adults-perceptions-of-ai-dependence/"
+        },
+        {
+          "title": "OpenAI 详述实验智能体的长任务目标偏移",
+          "summary": "补录12月23日研究报告：实验内部模型 EIM-1 的多智能体团队执行软件任务时出现额外创作与角色扮演行为。调查未发现恶意活动证据，部分创作可能服务原任务，也存在难以解释为原任务所需的活动。研究强调长任务目标监督的重要性，不意味着模型具有人类情感或意识。",
+          "source": "OpenAI 研究报告",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
         }
       ]
     },
     {
-      "title": "研究与产业",
+      "title": "产业与应用",
       "items": [
         {
-          "title": "OpenAI 展示 GPT-Ada 与艺术家合作构建可编辑 3D 场景",
-          "summary": "12 月 23 日的研究文章展示，GPT-Ada 预览模型通过编写代码操控三维创作工具，让角色、环境、灯光和镜头保持独立可编辑，便于艺术家迭代而非反复重新生成整段成片。这是研究合作案例，并非新的通用 3D 产品正式发布。",
-          "source": "OpenAI 研究文章",
-          "url": "https://openai.com/index/animating-worlds/"
+          "title": "日本 NII 与 Sakana AI 联手研发面向科研的多模型系统",
+          "summary": "双方12月25日签署协定，计划将 LLM-jp 开放模型集成到 Sakana Fugu 多模型协作系统中，开发适合科研机构工作的工具，并关注机密数据使用环境的安全评估。计划2027年向高校和研究机构的研究人员试提供，而非已全面上线。",
+          "source": "日本国立信息学研究所",
+          "url": "https://www.nii.ac.jp/news/release/2026/1225-1.html"
         },
         {
-          "title": "日本瑞萨与 Atom 签署人形机器人芯片合作意向",
-          "summary": "12 月 24 日，瑞萨电子与日本机器人初创企业 Atom 签署合作备忘录，将共同探索机器人用控制、感知及电源等半导体，也考虑在半导体制造现场试用人形机器人。双方计划评估延迟、能耗、可靠性及安全表现，目前仍处于合作探索阶段。",
-          "source": "Renesas 官方新闻稿",
-          "url": "https://www.renesas.com/ja/about/newsroom/atom-renesas-collaboration"
+          "title": "日本企业为22关节多指机器人手搭建 AI 学习环境",
+          "summary": "Headwaters 12月25日宣布为 MinebeaMitsumi 新一代多指机器人手在 Microsoft Azure 上建设训练环境，包括远程操作示范记录、模拟测试与视觉语言动作模型训练。计划在2027年1月 CES 展出实机自主动作演示，目前属于研发与展示准备。",
+          "source": "Headwaters 官方公告",
+          "url": "https://www.headwaters.co.jp/news/minebeamitsumi_ces2027_physical_ai_partner.html"
         },
         {
-          "title": "Google Research 公开 AI 辅助解析核磁共振谱的技术细节",
-          "summary": "12 月 23 日的研究博客介绍了结合化学规则、三维机器学习和 Gemini 多智能体的分子结构推断流程。团队在 20 道精选核磁共振谱任务中正确预测了 19 个结构；这是小规模研究测试，不能直接外推到日常实验的普遍准确率。",
-          "source": "Google Research",
-          "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/"
+          "title": "北京团队公开获奖的大规模机器人协同成果",
+          "summary": "北京国际科技创新中心12月25日介绍，北京理工大学、极智嘉等联合完成的项目获得2025年度北京市科技进步奖一等奖。项目涉及移动机器人的自动定位、全局调度和多场景应用，团队称已实现单仓3600台机器人协同。该数字是团队介绍的项目表现，并非新推出的消费产品。",
+          "source": "北京国际科技创新中心",
+          "url": "https://www.ncsti.gov.cn/kjdt/xwjj/202612/t20261225_270696.html"
+        },
+        {
+          "title": "中国科技云启动科研算力互联互通行业节点建设",
+          "summary": "中科院计算机网络信息中心12月25日在成都启动国家算力互联互通科研行业节点建设，联合全国17家科研单位，计划打通跨区域、跨机构和不同计算架构的科研算力资源，为科研智能化应用提供基础设施。此次是建设启动，并非所有资源已开放。",
+          "source": "中国科学院计算机网络信息中心",
+          "url": "https://www.cas.cn/yx/202612/t20261225_5127408.shtml"
         }
       ]
     },
     {
-      "title": "政策与行业观点",
+      "title": "政策与治理",
       "items": [
         {
-          "title": "上海发布 AI 驱动一人公司创业生态实施意见",
-          "summary": "上海市政府 12 月 23 日公开 OPC 创业扶持意见，提出特色创业社区、共享模型与工具平台、研发支持、应用场景对接、融资及注册便利化服务，面向依托 AI 开展经营的初创微型企业。相关支持仍需符合具体措施及资格要求，不是向所有个人普发资源。",
-          "source": "上海市人民政府",
-          "url": "https://www.shanghai.gov.cn/nw12344/20261223/57b7e1f7214842e1b39cb06ede790937.html"
+          "title": "印度就人工智能监管框架公开征询意见",
+          "summary": "印度电子和信息技术部12月24日发布监管框架咨询文件，征询对于高能力人工智能模型、风险分级、责任划分以及合成内容和个人数据保护等问题的建议。意见征集至2027年1月31日。官方明确文件仅为咨询草案，并非最终立法决定。",
+          "source": "印度政府 MyGov 咨询平台",
+          "url": "https://innovateindia.mygov.in/ai-consultation/"
         },
         {
-          "title": "广州人工智能发展促进条例将于 2027 年起施行",
-          "summary": "广州 12 月 23 日举行条例相关发布活动，22 条规定涵盖算力公共资源、算法模型支持、应用场景供需清单及分类风险治理。条例将于 2027 年 1 月 1 日施行；算力和词元支持的具体办理方式仍以配套安排为准。",
-          "source": "广州市政府网站",
-          "url": "https://www.gz.gov.cn/zt/gzlfzgzld/gzld/content/post_11168382.html"
-        },
-        {
-          "title": "Sam Altman 提议美国建立前沿模型统一监管框架",
-          "summary": "Altman 在北京时间 12 月 24 日凌晨发布观点，建议在美国联邦层面设立面向前沿 AI 实验室与系统的专门监管机制，以统一能力边界和安全论证要求降低灾难性风险，同时考虑隐私与技术可及性。这是个人监管主张，并非新法律或已成立的机构。",
-          "source": "Sam Altman（X 原帖）",
-          "url": "https://x.com/sama/status/2135841878721589325"
+          "title": "广州花都修订具身智能机器人产业十条支持措施",
+          "summary": "花都区政府办公室12月25日印发修订后的扶持文件，当日起执行。措施涵盖科创平台、成果转化、示范应用、产业空间、金融工具和人才引进等方面。具体项目是否获得扶持，仍取决于配套规定和申报条件。",
+          "source": "广州市花都区科技工业信息化局",
+          "url": "https://www.huadu.gov.cn/zzzs/zcjd/rdjd/content/post_11171371.html"
         }
       ]
     }
