@@ -1,0 +1,14 @@
+/* Contact: consistent spacing and comfortable input targets. */
+body.studio-site #contact .contact-card{padding:clamp(28px,4vw,56px) 0!important;overflow:visible!important}
+body.studio-site #contact .contact-grid{gap:clamp(32px,6vw,88px)!important;align-items:start}
+body.studio-site #contact .contact-grid>*{min-width:0}
+body.studio-site #contact .contact-grid .lead{margin:16px 0 0!important;line-height:1.75!important}
+body.studio-site #contact .contact-grid .link-row{margin:24px 0 0!important;gap:10px!important}
+body.studio-site #contact .contact-grid .contact-note{margin:22px 0 0!important;font-size:14px!important;line-height:1.7!important}
+body.studio-site #contact-form .field{margin-bottom:20px!important}
+body.studio-site #contact-form .field label{margin-bottom:8px!important}
+body.studio-site #contact-form .field input{min-height:44px!important}
+body.studio-site #contact-form .field textarea{min-height:108px!important}
+body.studio-site #contact-form button[type="submit"]{margin-top:6px!important;min-height:44px}
+@media(max-width:900px){body.studio-site #contact .contact-grid{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}}
+@media(max-width:760px){body.studio-site #contact{padding-block:32px!important}body.studio-site #contact .contact-card{padding-block:16px!important}body.studio-site #contact .contact-grid .contact-note{margin-top:18px!important}}
