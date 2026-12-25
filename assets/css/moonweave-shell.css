@@ -48,3 +48,6 @@ body.studio-site .video-facade .facade-txt :is(b,span){color:#fff!important}
 
 /* This original gold slogan on vermilion was below normal-text contrast even in day mode; keep its warm hue while improving legibility. */
 body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) [style*="background-color: rgb(203, 57, 0)"] section[style*="color: rgb(255, 208, 110)"]{color:#fff8e6!important}
+
+/* Keep English kicker and Chinese heading as one visual unit. */
+body.studio-site main .eyebrow:has(+ :is(h1,h2)){margin-bottom:8px!important}
