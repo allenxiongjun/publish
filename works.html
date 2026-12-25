@@ -23,8 +23,66 @@ body main :is(.page-hero h1,h1){font-size:clamp(2rem,3.8vw,3.4rem);line-height:1
 body main h2{font-size:clamp(1.5rem,2.65vw,2.3rem);line-height:1.24}
 body main :is(p.lead, .work-body p){font-size:clamp(.97rem,1.22vw,1.065rem);line-height:1.72}
 </style><style id="moonweave-spacing">body main :is(.page-hero h1,h1,h2){letter-spacing:.015em}body main :is(p.lead,.work-body p){letter-spacing:.025em;line-height:1.78}</style>
-</head>
-<body class="studio-site">
+
+<style id="archive-editorial-v2">
+body.studio-site.archive-v2 .archive-heading{padding:43px 0 22px!important;min-height:0!important;background:transparent!important}
+body.studio-site.archive-v2 .archive-heading .wrap{display:block!important}
+body.studio-site.archive-v2 .archive-heading .eyebrow{display:inline-flex;align-items:center;gap:10px;letter-spacing:.15em;font-size:12px;color:var(--a1);font-weight:700;margin-bottom:16px}
+body.studio-site.archive-v2 .archive-heading .eyebrow::before{content:"";display:inline-block;width:26px;height:2px;background:currentColor}
+body.studio-site.archive-v2 .archive-heading h1{display:block!important;font-size:clamp(34px,4vw,53px)!important;line-height:1.18!important;letter-spacing:.025em!important;max-width:none!important;margin:0 0 16px!important;white-space:nowrap}
+body.studio-site.archive-v2 .archive-heading h1 span{display:inline!important}
+body.studio-site.archive-v2 .archive-heading .lead{max-width:720px;font-size:16px!important;line-height:1.8!important;margin:0!important;color:var(--muted)}
+body.studio-site.archive-v2 .archive-list-section{padding:15px 0 45px!important;min-height:0!important}
+body.studio-site.archive-v2 .filters.archive-filters{display:block!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0 0 27px!important}
+.archive-filters .archive-filter-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 11px;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);margin-bottom:12px}
+.archive-filters .archive-filter-top strong{font-size:13px;font-weight:630;color:var(--muted);letter-spacing:.02em}
+.archive-filters .archive-filter-row{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:14px;padding:8px 0}
+.archive-filters .archive-filter-label{font-size:12px;font-weight:650;letter-spacing:.04em;color:var(--muted);white-space:nowrap;margin:0}
+.archive-filters .archive-filter-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px 9px;min-width:0}
+body.studio-site.archive-v2 .archive-filters button[data-filter]{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:40px!important;min-width:0!important;padding:8px 16px!important;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)!important;border-radius:999px!important;background:transparent!important;color:var(--ink)!important;font-size:14px!important;font-weight:530!important;line-height:1.25!important;white-space:nowrap;transition:background .18s,border-color .18s,transform .18s}
+body.studio-site.archive-v2 .archive-filters button[data-filter]:hover{transform:translateY(-1px);border-color:var(--a1)!important}
+body.studio-site.archive-v2 .archive-filters button[data-filter].on{background:var(--a1)!important;border-color:var(--a1)!important;color:#fff!important;font-weight:670!important}
+body.studio-site.archive-v2 .archive-filters button[data-filter][hidden],body.studio-site.archive-v2 .work-grid .work[hidden]{display:none!important}
+body.studio-site.archive-v2 .archive-filters button[data-filter]:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.archive-filters .archive-filter-row:last-child{padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+@media(max-width:750px){
+body.studio-site.archive-v2 .archive-heading{padding:30px 0 16px!important}
+body.studio-site.archive-v2 .archive-heading h1{font-size:36px!important;margin-bottom:12px!important}
+body.studio-site.archive-v2 .archive-heading .eyebrow{margin-bottom:12px}
+body.studio-site.archive-v2 .archive-heading .lead{font-size:15px!important}
+body.studio-site.archive-v2 .archive-list-section{padding-top:10px!important}
+.archive-filters .archive-filter-row{grid-template-columns:1fr;gap:7px;padding:7px 0 11px}
+.archive-filters .archive-filter-top{padding-bottom:10px;margin-bottom:8px}
+body.studio-site.archive-v2 .archive-filters button[data-filter]{font-size:13px!important;min-height:44px!important;padding:9px 14px!important}
+.archive-filters .archive-filter-chips{gap:7px}
+body.studio-site.archive-v2 .filters.archive-filters{margin-bottom:19px!important}
+}
+</style>
+<style id="archive-scope-tabs">
+body.studio-site.archive-v2 .archive-filters-v2{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 28px!important}
+.archive-filters-v2 .archive-filter-top{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding:0 0 12px;margin:0}
+.archive-primary{display:flex;align-items:center;gap:5px;min-width:0}
+body.studio-site.archive-v2 .archive-filters-v2 button{border:0!important;border-radius:7px!important;cursor:pointer;color:var(--muted)!important;line-height:1.3!important;min-height:44px!important;background:transparent!important;font-size:15px!important;padding:10px 16px!important;white-space:nowrap;box-shadow:none!important;transition:background .18s,color .18s}
+body.studio-site.archive-v2 .archive-filters-v2 .archive-type.on{background:var(--a1)!important;color:white!important;font-weight:680!important}
+body.studio-site.archive-v2 .archive-filters-v2 button.archive-type:not(.on):hover{background:color-mix(in srgb,var(--a1) 9%,transparent)!important;color:var(--ink)!important}
+.archive-filters-v2 .archive-filter-top strong{white-space:nowrap;font-size:13px;color:var(--muted)!important;font-weight:620}
+.archive-secondary{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 0 0}
+.archive-secondary[hidden]{display:none!important}
+body.studio-site.archive-v2 .archive-filters-v2 button.archive-sub{border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)!important;border-radius:999px!important;font-size:13px!important;min-height:39px!important;padding:8px 15px!important;color:var(--ink)!important}
+body.studio-site.archive-v2 .archive-filters-v2 button.archive-sub.on{color:var(--a1)!important;border-color:var(--a1)!important;background:color-mix(in srgb,var(--a1) 10%,transparent)!important;font-weight:650!important}
+body.studio-site.archive-v2 .archive-filters-v2 button:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+[data-theme=dark] body.studio-site.archive-v2 .archive-filters-v2 .archive-type.on{color:#16142a!important}
+@media(max-width:750px){
+.archive-filters-v2 .archive-filter-top{flex-direction:column;align-items:stretch;gap:7px;padding-bottom:11px}
+.archive-primary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+body.studio-site.archive-v2 .archive-filters-v2 .archive-type{padding:10px 5px!important;font-size:14px!important;min-height:44px!important}
+.archive-filters-v2 .archive-filter-top strong{font-size:12px!important;text-align:right}
+.archive-secondary{gap:7px;padding-top:11px}
+body.studio-site.archive-v2 .archive-filters-v2 button.archive-sub{min-height:44px!important;padding:9px 13px!important}
+body.studio-site.archive-v2 .archive-filters-v2{margin-bottom:21px!important}
+}
+</style></head>
+<body class="studio-site archive-v2">
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="nav">
     <div class="nav-inner">
@@ -44,14 +102,14 @@ body main :is(p.lead, .work-body p){font-size:clamp(.97rem,1.22vw,1.065rem);line
   </nav>
 
   <main id="main">
-    <section class="page-hero" data-enter>
+    <section class="page-hero archive-heading" data-enter>
       <div class="wrap">
         <span class="eyebrow">Project archive</span>
-        <h1><span data-cms-first="worksPage.pageHeroTitleA">项目</span><br><span data-cms="worksPage.pageHeroTitleB">作品</span></h1>
+        <h1><span data-cms-first="worksPage.pageHeroTitleA">项目</span><span data-cms="worksPage.pageHeroTitleB">作品</span></h1>
         <p class="lead" data-cms="worksPage.pageHeroLead">按活动、文案、视觉与影像整理项目，展示策划内容、负责环节和实际交付。</p>
       </div>
     </section>
-    <section>
+    <section class="archive-list-section">
       <div class="wrap">
         <div class="filters" aria-label="项目分类">
           <button class="on" type="button" data-filter="all">全部</button>
@@ -101,6 +159,38 @@ body main :is(p.lead, .work-body p){font-size:clamp(.97rem,1.22vw,1.065rem);line
   <div class="toast" aria-live="polite"></div>
   <script src="assets/js/content.js?v=c1207e88883d"></script>
   <script src="assets/js/cms-bridge.js?v=30"></script>
-  <script src="assets/js/main.js?v=43"></script>
+
+<script id="archive-filter-groups">
+(function(){
+ var box=document.querySelector('.filters'),data=window.SITE_CONTENT;if(!box||!data)return;
+ var works=(data.collections&&data.collections.works)||[],cats=data.categories||[],cards=[].slice.call(document.querySelectorAll('.work-grid .work'));
+ var byId=new Map(works.map(function(w){return[w.id,w]}));
+ function itemFor(card){try{var url=new URL(card.getAttribute('href')||card.dataset.href,location.href);return byId.get(url.searchParams.get('id'))}catch(e){return null}}
+ var primaryScope='all',chosen='all';
+ box.className='archive-filters archive-filters-v2';box.replaceChildren();
+ var top=document.createElement('div');top.className='archive-filter-top';
+ var primary=document.createElement('div');primary.className='archive-primary';primary.setAttribute('aria-label','作品类型');
+ var count=document.createElement('strong');count.setAttribute('aria-live','polite');top.append(primary,count);box.appendChild(top);
+ var secondary=document.createElement('div');secondary.className='archive-secondary';secondary.setAttribute('aria-label','当前作品分类');box.appendChild(secondary);
+ var opts=[{key:'all',label:'全部作品'},{key:'video',label:'视频作品'},{key:'article',label:'图文作品'}];
+ function scopeOf(w){return w.kind==='article'?'article':'video'}
+ function catOf(w){return w.cats&&w.cats.length?w.cats:[w.cat]}
+ function makeButton(label,key,cls){var b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.dataset.key=key;b.setAttribute('aria-pressed','false');return b}
+ var primaryButtons=opts.map(function(o){var b=makeButton(o.label,o.key,'archive-type');b.addEventListener('click',function(){primaryScope=o.key;chosen='all';renderSecondary();apply()});primary.appendChild(b);return b});
+ function renderSecondary(){
+    secondary.replaceChildren();secondary.hidden=primaryScope==='all';if(primaryScope==='all')return;
+    var scoped=works.filter(function(w){return scopeOf(w)===primaryScope});var available=new Set(scoped.flatMap(catOf));
+    var list=[{key:'all',label:'全部分类'}].concat(cats.filter(function(c){return (c.scope||'video')===primaryScope&&available.has(c.key)}));
+    list.forEach(function(c){var b=makeButton(c.label,c.key,'archive-sub');b.addEventListener('click',function(){chosen=c.key;apply()});secondary.appendChild(b)});
+ }
+ function apply(){
+    var shown=0;cards.forEach(function(card){var w=itemFor(card);var visible=!!w&&(primaryScope==='all'||scopeOf(w)===primaryScope)&&(chosen==='all'||catOf(w).indexOf(chosen)>=0);card.hidden=!visible;if(visible)shown++});
+    count.textContent=shown+' 件作品';primaryButtons.forEach(function(b){b.classList.toggle('on',b.dataset.key===primaryScope);b.setAttribute('aria-pressed',String(b.dataset.key===primaryScope))});
+    secondary.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.key===chosen);b.setAttribute('aria-pressed',String(b.dataset.key===chosen))});
+ }
+ renderSecondary();apply();
+})();
+</script>
+<script src="assets/js/main.js?v=43"></script>
 </body>
 </html>

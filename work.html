@@ -357,96 +357,69 @@ body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) svg{vertical-al
   </script>
   <script src="assets/js/main.js?v=40"></script>
 
-  <!-- 分享组件：复制链接 / 微信二维码 / 系统分享 -->
-  <div id="wd-share" class="wd-share" aria-live="polite">
-    <button class="wd-share-btn" type="button" aria-label="分享作品" title="分享作品">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
+
+  <!-- 单一作品转发入口：手机系统分享，桌面复制链接；复制失败可手动选择 -->
+  <div id="wd-share" class="wd-share simple-share" hidden>
+    <div class="simple-share-message" id="simple-share-message" role="status" aria-live="polite" hidden></div>
+    <button class="wd-share-btn simple-share-btn" type="button" aria-label="分享作品" title="分享作品">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 3.4a.9.9 0 0 1 1.48-.69l7.15 6.15a.92.92 0 0 1 0 1.4l-7.15 6.15a.9.9 0 0 1-1.48-.69v-3.3c-5.5.14-8.91 2.85-10.52 6.68a.85.85 0 0 1-1.63-.3C1.62 10.48 5.06 5.92 13 5.48V3.4Z"/></svg>
+      <span>分享作品</span>
     </button>
-    <div class="wd-share-panel" hidden>
-      <div class="wd-share-acts">
-        <button type="button" class="wd-share-act" data-share="copy">复制链接</button>
-        <button type="button" class="wd-share-act" data-share="qrcode">二维码</button>
-        <button type="button" class="wd-share-act" data-share="system" hidden>系统分享</button>
-      </div>
-
-    </div>
   </div>
-  <!-- 作品二维码弹层：中央大图，长按识别/保存，点空白退回 -->
-  <div class="qr-modal" id="wd-qr-modal" aria-hidden="true">
-    <div class="qr-backdrop" data-qr-close></div>
-    <div class="qr-card glass" role="dialog" aria-modal="true" aria-label="作品二维码">
-      <button class="qr-close icon-btn" type="button" data-qr-close aria-label="关闭二维码">
-        <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-      <span class="eyebrow">Share</span>
-      <h3>手机扫码 · 打开本作品</h3>
-      <div class="qr-img">
-        <img id="wd-qr-img" alt="作品二维码：长按识别，或保存图片后分享">
-      </div>
-      <p class="qr-hint"><b>长按二维码</b>识别 · 或保存图片后分享</p>
-    </div>
-  </div>
-
+  <dialog id="simple-share-dialog" aria-label="复制作品链接">
+    <form method="dialog"><button class="simple-share-close" type="submit" aria-label="关闭">×</button></form>
+    <h3>分享这件作品</h3>
+    <p>当前浏览器未能自动复制，请长按或选择下方链接，复制后发送给朋友。</p>
+    <input id="simple-share-url" type="text" readonly aria-label="作品专属链接">
+    <button type="button" id="simple-share-retry">复制链接</button>
+  </dialog>
+  <style>
+    #wd-share.simple-share{position:fixed;z-index:90;left:auto;right:max(18px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+    #wd-share.simple-share[hidden],#simple-share-message[hidden]{display:none!important}
+    .simple-share-btn.wd-share-btn{width:auto!important;height:46px!important;min-height:44px;padding:0 15px!important;display:inline-flex!important;gap:8px;align-items:center;justify-content:center;border:1px solid #bde8cf!important;background:#fff!important;color:#17281e!important;border-radius:999px!important;box-shadow:0 3px 16px #163c2520;font-size:14px;font-weight:650;white-space:nowrap}
+    .simple-share-btn.wd-share-btn svg{color:#07a84c;width:23px!important;height:23px!important}
+    [data-theme=dark] .simple-share-btn.wd-share-btn{background:#182e23!important;border-color:#356249!important;color:#edf8f1!important}.simple-share-btn.wd-share-btn:hover{transform:translateY(-1px)!important}
+    #simple-share-message{max-width:min(290px,calc(100vw - 36px));background:#163d27;color:#fff;font-size:13px;padding:10px 13px;border-radius:10px;line-height:1.5;box-shadow:0 3px 12px #0002}
+    #simple-share-dialog{width:min(430px,calc(100vw - 32px));padding:26px;border:1px solid #d5e6dc;border-radius:15px;background:#fff;color:#17281e;box-sizing:border-box}
+    #simple-share-dialog::backdrop{background:#0007}
+    #simple-share-dialog h3{margin:0 28px 10px 0;font-size:20px;color:#17281e}#simple-share-dialog p{font-size:14px;line-height:1.65;color:#415447;margin:0 0 16px}
+    #simple-share-url{width:100%;box-sizing:border-box;padding:12px 9px;border:1px solid #aaceb5;border-radius:8px;font-size:14px;color:#17281e;background:#f8fbf9;user-select:all}
+    #simple-share-retry{display:block;width:100%;margin-top:12px;padding:11px;border:0;border-radius:8px;background:#087d3c;color:#fff;font-size:14px;font-weight:680;cursor:pointer}
+    .simple-share-close{position:absolute;right:12px;top:10px;border:0;background:transparent;color:#325542;font-size:23px;cursor:pointer}
+    @media(max-width:750px){#wd-share.simple-share{right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom,0px))}.simple-share-btn.wd-share-btn{height:44px!important;padding:0 12px!important;font-size:13px}}
+  </style>
   <script>
-  (function () {
-    var wrap = document.getElementById('wd-share');
-    var btn = wrap.querySelector('.wd-share-btn');
-    var panel = wrap.querySelector('.wd-share-panel');
-    var qrModal = document.getElementById('wd-qr-modal');
-    var qrImg = document.getElementById('wd-qr-img');
-    var sysBtn = wrap.querySelector('[data-share="system"]');
-    var _id = new URLSearchParams(location.search).get('id');
-    var url = _id ? location.origin + '/share/' + encodeURIComponent(_id) + '.html' : location.href;
-    function toast(msg) {
-      var t = document.createElement('div');
-      t.className = 'wd-share-toast';
-      t.textContent = msg;
-      document.body.appendChild(t);
-      setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 400); }, 1600);
+  (function(){
+    var wrap=document.getElementById('wd-share'),btn=wrap.querySelector('button'),msg=document.getElementById('simple-share-message'),dialog=document.getElementById('simple-share-dialog'),field=document.getElementById('simple-share-url'),retry=document.getElementById('simple-share-retry'),timer;
+    var id=new URLSearchParams(location.search).get('id');
+    var work=((window.SITE_CONTENT&&window.SITE_CONTENT.collections&&window.SITE_CONTENT.collections.works)||[]).find(function(w){return w.id===id&&(w.status||'published')==='published'});
+    if(!work)return; wrap.hidden=false;
+    var url='https://yuecaizhimeng.top/share/'+encodeURIComponent(id)+'.html';
+    var mobile=matchMedia('(pointer: coarse)').matches||matchMedia('(max-width:750px)').matches;
+    var payload={title:work.title||document.title,url:url};
+    function notify(text){clearTimeout(timer);msg.textContent=text;msg.hidden=false;timer=setTimeout(function(){msg.hidden=true},4200)}
+    function legacyCopy(){
+      var ta=document.createElement('textarea');ta.value=url;ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';ta.setAttribute('readonly','');document.body.appendChild(ta);ta.select();
+      var ok=false;try{ok=document.execCommand('copy')===true}catch(e){}ta.remove();return ok;
     }
-    btn.addEventListener('click', function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; });
-    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) panel.hidden = true; });
-    wrap.querySelector('[data-share="copy"]').addEventListener('click', function () {
-      var done = function () { toast('链接已复制，去微信粘贴发送即可'); };
-      function fb(t) {
-        var ta = document.createElement('textarea');
-        ta.value = t; ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        ta.remove();
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(done, function () { fb(url); done(); });
-      } else { fb(url); done(); }
-      panel.hidden = true;
-    });
-    wrap.querySelector('[data-share="qrcode"]').addEventListener('click', function () {
-      qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data=' + encodeURIComponent(url);
-      qrModal.classList.add('open');
-      qrModal.setAttribute('aria-hidden', 'false');
-    });
-    /* 关闭：点背景 / 关闭钮 / 卡片空白处（图片本身不关闭，便于长按识别/保存） */
-    qrModal.addEventListener('click', function (e) {
-      if (e.target.closest('[data-qr-close]') || e.target === qrModal || e.target.classList.contains('qr-card')) {
-        qrModal.classList.remove('open');
-        qrModal.setAttribute('aria-hidden', 'true');
-      }
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        qrModal.classList.remove('open');
-        qrModal.setAttribute('aria-hidden', 'true');
-      }
-    });
-    if (navigator.share) {
-      sysBtn.hidden = false;
-      sysBtn.addEventListener('click', function () {
-        navigator.share({ title: document.title, url: url }).catch(function () {});
-      });
+    async function copy(){
+      try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);return true}}catch(e){}
+      return legacyCopy();
     }
+    async function copyOrShow(){
+      if(await copy()){if(dialog.open)dialog.close();notify('已复制作品链接，可粘贴发送给朋友。');return}
+      field.value=url;if(typeof dialog.showModal==='function'){if(!dialog.open)dialog.showModal()}else{dialog.setAttribute('open','')}
+      field.focus();field.select();
+    }
+    btn.addEventListener('click',async function(){
+      if(mobile&&typeof navigator.share==='function'){
+        try{if(!navigator.canShare||navigator.canShare(payload)){await navigator.share(payload);return}}catch(e){if(e&&e.name==='AbortError')return}
+      }
+      await copyOrShow();
+    });
+    retry.addEventListener('click',copyOrShow);field.addEventListener('click',function(){field.select()});
   })();
   </script>
-
   <style>body { overflow-x: hidden; }</style>
 </body>
 </html>
