@@ -85,6 +85,10 @@ body.studio-site.archive-v2 .archive-filters-v2{margin-bottom:21px!important}
 /* 后台统一输出 800×450；前台所有项目使用同一比例，文章封面不二次放大。 */
 body.studio-site.archive-v2 .work-thumb{aspect-ratio:16/9!important}
 body.studio-site.archive-v2 a.work .work-thumb>img{object-fit:contain!important;transform:none!important}
+body.studio-site.archive-v2 a.work .work-thumb .open{display:none!important}
+body.studio-site.archive-v2 .archive-category-label{display:inline-block;position:static;margin:0 0 9px;color:var(--a1);font-weight:650;font-size:12px;letter-spacing:.04em;line-height:1.4}
+body.studio-site.archive-v2 .work-body h3{max-width:none;width:100%;text-wrap:wrap;overflow-wrap:anywhere}
+@media(max-width:750px){body.studio-site.archive-v2 :is(.archive-heading,.archive-list-section)>.wrap{box-sizing:border-box;width:calc(100% - 32px)!important;margin-inline:auto!important;padding-inline:0!important;max-width:none!important}}
 </style></head>
 <body class="studio-site archive-v2">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -168,6 +172,8 @@ body.studio-site.archive-v2 a.work .work-thumb>img{object-fit:contain!important;
 (function(){
  var box=document.querySelector('.filters'),data=window.SITE_CONTENT;if(!box||!data)return;
  var works=(data.collections&&data.collections.works)||[],cats=data.categories||[],cards=[].slice.call(document.querySelectorAll('.work-grid .work'));
+  /* Keep category identification outside the actual cover so screenshot content stays unobstructed. */
+  cards.forEach(function(card){var thumb=card.querySelector('.work-thumb'),body=card.querySelector('.work-body'),tag=thumb&&thumb.querySelector('.tag');if(!tag||!body)return;var key=card.dataset.cat||'',cat=cats.find(function(c){return c.key===key});tag.className='archive-category-label';if(cat&&cat.label)tag.textContent=cat.label;body.prepend(tag)});
  var byId=new Map(works.map(function(w){return[w.id,w]}));
  function itemFor(card){try{var url=new URL(card.getAttribute('href')||card.dataset.href,location.href);return byId.get(url.searchParams.get('id'))}catch(e){return null}}
  var primaryScope='all',chosen='all';
