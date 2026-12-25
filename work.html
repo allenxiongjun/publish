@@ -32,6 +32,19 @@ body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) img{display:inl
 body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) svg{vertical-align:top}
 </style>
 <style id="mobile-universal-article-padding">@media(max-width:750px){body.studio-site .article-body{box-sizing:border-box;padding:16px;max-width:100%}body.studio-site .article-body .article-import-135{padding-left:0!important;padding-right:0!important}}</style>
+<style id="work-detail-layout-v2">
+/* One wrapper governs all work detail headers; no inherited fixed-width title restriction. */
+body.studio-site .work-detail-wrap #wd-head{box-sizing:border-box;width:100%;max-width:none;min-width:0}
+body.studio-site .work-detail-wrap #wd-head h1{width:100%;max-width:none;text-wrap:wrap;overflow-wrap:anywhere}
+@media(max-width:750px){body.studio-site .work-detail-wrap #wd-head{padding-inline:16px}body.studio-site .work-detail-wrap #wd-head h1{font-size:clamp(27px,7.3vw,35px);line-height:1.28}}
+/* Night treatment stays in the page shell: imported article designs keep their original readable colors. */
+html[data-studio-mode="moon"] body.studio-site,html[data-studio-mode="moon"] body.studio-site .work-detail{background:#17152a;color:#eeeafb}
+html[data-studio-mode="moon"] body.studio-site .nav,html[data-studio-mode="moon"] body.studio-site .nav.stuck,html[data-studio-mode="moon"] body.studio-site .drawer{background:#221d38;border-color:#49415f;color:#eeeafb}
+html[data-studio-mode="moon"] body.studio-site :is(.nav a,.drawer a,.footer,.footer p,.nav-actions button,#wd-head h1,.wd-meta,.wd-desc,.wd-back){color:#eeeafb!important}
+html[data-studio-mode="moon"] body.studio-site :is(.wd-back,.nav-actions button){border-color:#655b81!important;background:#2b2443}
+html[data-studio-mode="moon"] body.studio-site .wd-meta .tag{color:#c8b6ff}
+html[data-studio-mode="moon"] body.studio-site .article-body{background:#fff;color:var(--ink);color-scheme:light}
+</style>
 </head>
 <body class="studio-site">
   <header class="nav">
@@ -44,7 +57,7 @@ body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) svg{vertical-al
         <a href="index.html#contact">联系</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" data-theme-toggle aria-label="切换明暗主题">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换到月模式" aria-pressed="false" title="切换到月模式">
           <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
         <button class="icon-btn burger" aria-label="打开菜单">
@@ -356,15 +369,16 @@ body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) svg{vertical-al
   })();
   </script>
   <script src="assets/js/main.js?v=40"></script>
+<script>(function(){var root=document.documentElement,b=document.querySelector("[data-theme-toggle]");if(!b)return;function sync(){var night=root.dataset.studioMode==="moon",label=night?"切换到日模式":"切换到月模式";b.setAttribute("aria-label",label);b.setAttribute("title",label);b.setAttribute("aria-pressed",String(night));b.querySelector("svg").innerHTML=night?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>':'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';}try{root.dataset.studioMode=localStorage.getItem("studio-color-mode")==="moon"?"moon":"day"}catch(e){root.dataset.studioMode="day"}sync();b.addEventListener("click",function(){root.dataset.studioMode=root.dataset.studioMode==="moon"?"day":"moon";try{localStorage.setItem("studio-color-mode",root.dataset.studioMode)}catch(e){}sync()});})();</script>
 
 
   <!-- 单一作品转发入口：手机系统分享，桌面复制链接；复制失败可手动选择 -->
   <div id="wd-share" class="wd-share simple-share" hidden>
     <div class="simple-share-message" id="simple-share-message" role="status" aria-live="polite" hidden></div>
-    <button class="wd-share-btn simple-share-btn" type="button" aria-label="分享作品" title="分享作品">
+    <div class="simple-share-actions"><button class="wd-share-btn simple-share-btn" type="button" aria-label="分享作品" title="分享作品">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 3.4a.9.9 0 0 1 1.48-.69l7.15 6.15a.92.92 0 0 1 0 1.4l-7.15 6.15a.9.9 0 0 1-1.48-.69v-3.3c-5.5.14-8.91 2.85-10.52 6.68a.85.85 0 0 1-1.63-.3C1.62 10.48 5.06 5.92 13 5.48V3.4Z"/></svg>
       <span>分享作品</span>
-    </button>
+    </button><button type="button" class="simple-share-copy" aria-label="复制作品链接">复制链接</button></div>
   </div>
   <dialog id="simple-share-dialog" aria-label="复制作品链接">
     <form method="dialog"><button class="simple-share-close" type="submit" aria-label="关闭">×</button></form>
@@ -376,6 +390,9 @@ body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) svg{vertical-al
   <style>
     #wd-share.simple-share{position:fixed;z-index:90;left:auto;right:max(18px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:9px}
     #wd-share.simple-share[hidden],#simple-share-message[hidden]{display:none!important}
+    .simple-share-actions{display:flex;gap:6px;align-items:center}
+    .simple-share-copy{display:none;min-height:44px;padding:0 11px;border:1px solid #bde8cf;background:white;color:#25583b;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+    @media(max-width:750px){.simple-share-copy{display:inline-flex;align-items:center;justify-content:center}}
     .simple-share-btn.wd-share-btn{width:auto!important;height:46px!important;min-height:44px;padding:0 15px!important;display:inline-flex!important;gap:8px;align-items:center;justify-content:center;border:1px solid #bde8cf!important;background:#fff!important;color:#17281e!important;border-radius:999px!important;box-shadow:0 3px 16px #163c2520;font-size:14px;font-weight:650;white-space:nowrap}
     .simple-share-btn.wd-share-btn svg{color:#07a84c;width:23px!important;height:23px!important}
     [data-theme=dark] .simple-share-btn.wd-share-btn{background:#182e23!important;border-color:#356249!important;color:#edf8f1!important}.simple-share-btn.wd-share-btn:hover{transform:translateY(-1px)!important}
@@ -390,12 +407,12 @@ body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) svg{vertical-al
   </style>
   <script>
   (function(){
-    var wrap=document.getElementById('wd-share'),btn=wrap.querySelector('button'),msg=document.getElementById('simple-share-message'),dialog=document.getElementById('simple-share-dialog'),field=document.getElementById('simple-share-url'),retry=document.getElementById('simple-share-retry'),timer;
+    var wrap=document.getElementById('wd-share'),btn=wrap.querySelector('.simple-share-btn'),copyBtn=wrap.querySelector('.simple-share-copy'),msg=document.getElementById('simple-share-message'),dialog=document.getElementById('simple-share-dialog'),field=document.getElementById('simple-share-url'),retry=document.getElementById('simple-share-retry'),timer;
     var id=new URLSearchParams(location.search).get('id');
     var work=((window.SITE_CONTENT&&window.SITE_CONTENT.collections&&window.SITE_CONTENT.collections.works)||[]).find(function(w){return w.id===id&&(w.status||'published')==='published'});
     if(!work)return; wrap.hidden=false;
     var url='https://yuecaizhimeng.top/share/'+encodeURIComponent(id)+'.html';
-    var mobile=matchMedia('(pointer: coarse)').matches||matchMedia('(max-width:750px)').matches;
+    function isMobile(){return matchMedia('(pointer: coarse)').matches||matchMedia('(max-width:750px)').matches}
     var payload={title:work.title||document.title,url:url};
     function notify(text){clearTimeout(timer);msg.textContent=text;msg.hidden=false;timer=setTimeout(function(){msg.hidden=true},4200)}
     function legacyCopy(){
@@ -412,12 +429,12 @@ body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) svg{vertical-al
       field.focus();field.select();
     }
     btn.addEventListener('click',async function(){
-      if(mobile&&typeof navigator.share==='function'){
+      if(isMobile()&&typeof navigator.share==='function'){
         try{if(!navigator.canShare||navigator.canShare(payload)){await navigator.share(payload);return}}catch(e){if(e&&e.name==='AbortError')return}
       }
       await copyOrShow();
     });
-    retry.addEventListener('click',copyOrShow);field.addEventListener('click',function(){field.select()});
+    copyBtn.addEventListener('click',copyOrShow);retry.addEventListener('click',copyOrShow);field.addEventListener('click',function(){field.select()});
   })();
   </script>
   <style>body { overflow-x: hidden; }</style>

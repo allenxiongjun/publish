@@ -81,6 +81,10 @@ body.studio-site.archive-v2 .archive-filters-v2 .archive-type{padding:10px 5px!i
 body.studio-site.archive-v2 .archive-filters-v2 button.archive-sub{min-height:44px!important;padding:9px 13px!important}
 body.studio-site.archive-v2 .archive-filters-v2{margin-bottom:21px!important}
 }
+</style><style id="archive-cover-ratio-v1">
+/* 后台统一输出 800×450；前台所有项目使用同一比例，文章封面不二次放大。 */
+body.studio-site.archive-v2 .work-thumb{aspect-ratio:16/9!important}
+body.studio-site.archive-v2 a.work .work-thumb>img{object-fit:contain!important;transform:none!important}
 </style></head>
 <body class="studio-site archive-v2">
   <a class="skip-link" href="#main">跳到正文</a>
