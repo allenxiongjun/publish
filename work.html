@@ -45,34 +45,10 @@ html[data-studio-mode="moon"] body.studio-site :is(.wd-back,.nav-actions button)
 html[data-studio-mode="moon"] body.studio-site .wd-meta .tag{color:#c8b6ff}
 html[data-studio-mode="moon"] body.studio-site .article-body{background:#fff;color:var(--ink);color-scheme:light}
 </style>
+<link rel="stylesheet" href="assets/css/moonweave-shell.css?v=1"><script>try{document.documentElement.dataset.studioMode=localStorage.getItem("studio-color-mode")==="moon"?"moon":"day"}catch{document.documentElement.dataset.studioMode="day"}</script>
 </head>
 <body class="studio-site">
-  <header class="nav">
-    <div class="nav-inner">
-      <a class="logo" href="index.html" data-cms-first="site.logoText">月裁织梦</a>
-      <nav class="nav-links">
-        <a href="index.html">首页</a>
-        <a href="works.html">作品</a>
-        <a href="about.html">关于</a>
-        <a href="index.html#contact">联系</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换到月模式" aria-pressed="false" title="切换到月模式">
-          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </button>
-        <button class="icon-btn burger" aria-label="打开菜单">
-          <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <div class="drawer">
-    <a href="index.html">首页</a>
-    <a href="works.html">作品</a>
-    <a href="about.html">关于</a>
-    <a href="index.html#contact">联系</a>
-  </div>
+  <header class="nav mw-unified-nav"><div class="nav-inner"><a class="logo" href="index.html#top" data-cms-first="site.logoText" aria-label="月裁织梦首页">月裁织梦</a><nav class="nav-links" aria-label="四个章节"><a href="index.html#moon" aria-label="月 · 愿景"><b>月</b><span>愿景</span></a><a href="index.html#cut" aria-label="裁 · 视觉"><b>裁</b><span>视觉</span></a><a href="index.html#weave" aria-label="织 · 文案"><b>织</b><span>文案</span></a><a href="index.html#dream" aria-label="梦 · AI 创作"><b>梦</b><span>AI</span></a></nav><div class="nav-actions"><button class="icon-btn mw-theme" type="button" data-theme-toggle aria-label="切换到月模式" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="mode-moon" d="M20.8 15.6A8.8 8.8 0 0 1 8.4 3.2a8.8 8.8 0 1 0 12.4 12.4z"/><g class="mode-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></div></header>
 
   <main class="work-detail">
     <div class="work-detail-wrap">
@@ -84,7 +60,7 @@ html[data-studio-mode="moon"] body.studio-site .article-body{background:#fff;col
   </main>
 
   <footer class="footer">
-    <p data-cms="site.footerText">© 2026 月裁织梦 · 活动策划与品牌内容 · 广州</p>
+    <p data-cms="site.footerText">© 2026 月裁织梦 · 活动策划与品牌内容 · 广州</p><a class="mw-contact-link" href="index.html#contact">联系我</a>
   </footer>
 
   <script src="assets/js/content.js?v=b5808d1b1be6"></script>
@@ -369,7 +345,7 @@ html[data-studio-mode="moon"] body.studio-site .article-body{background:#fff;col
   })();
   </script>
   <script src="assets/js/main.js?v=40"></script>
-<script>(function(){var root=document.documentElement,b=document.querySelector("[data-theme-toggle]");if(!b)return;function sync(){var night=root.dataset.studioMode==="moon",label=night?"切换到日模式":"切换到月模式";b.setAttribute("aria-label",label);b.setAttribute("title",label);b.setAttribute("aria-pressed",String(night));b.querySelector("svg").innerHTML=night?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>':'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';}try{root.dataset.studioMode=localStorage.getItem("studio-color-mode")==="moon"?"moon":"day"}catch(e){root.dataset.studioMode="day"}sync();b.addEventListener("click",function(){root.dataset.studioMode=root.dataset.studioMode==="moon"?"day":"moon";try{localStorage.setItem("studio-color-mode",root.dataset.studioMode)}catch(e){}sync()});})();</script>
+
 
 
   <!-- 统一复制作品专属链接；复制失败可手动选择 -->
@@ -429,5 +405,6 @@ html[data-studio-mode="moon"] body.studio-site .article-body{background:#fff;col
   })();
   </script>
   <style>body { overflow-x: hidden; }</style>
+<script src="assets/js/moonweave-shell.js?v=1"></script>
 </body>
 </html>

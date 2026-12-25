@@ -89,25 +89,11 @@ body.studio-site.archive-v2 a.work .work-thumb .open{display:none!important}
 body.studio-site.archive-v2 .archive-category-label{display:inline-block;position:static;margin:0 0 9px;color:var(--a1);font-weight:650;font-size:12px;letter-spacing:.04em;line-height:1.4}
 body.studio-site.archive-v2 .work-body h3{max-width:none;width:100%;text-wrap:wrap;overflow-wrap:anywhere}
 @media(max-width:750px){body.studio-site.archive-v2 :is(.archive-heading,.archive-list-section)>.wrap{box-sizing:border-box;width:calc(100% - 32px)!important;margin-inline:auto!important;padding-inline:0!important;max-width:none!important}}
-</style></head>
+</style><link rel="stylesheet" href="assets/css/moonweave-shell.css?v=1"><script>try{document.documentElement.dataset.studioMode=localStorage.getItem("studio-color-mode")==="moon"?"moon":"day"}catch{document.documentElement.dataset.studioMode="day"}</script>
+</head>
 <body class="studio-site archive-v2">
   <a class="skip-link" href="#main">跳到正文</a>
-  <header class="nav">
-    <div class="nav-inner">
-      <a class="logo" href="index.html" data-cms-first="site.logoText">月裁织梦</a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="index.html">首页</a><a href="works.html">项目</a><a href="about.html">关于我</a><a href="index.html#contact">联系</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="icon-btn burger" type="button" aria-label="打开菜单" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-  <nav class="drawer" aria-label="移动导航">
-    <a href="index.html">首页</a><a href="works.html">项目</a><a href="about.html">关于我</a><a href="index.html#contact">联系</a>
-  </nav>
+  <header class="nav mw-unified-nav"><div class="nav-inner"><a class="logo" href="index.html#top" data-cms-first="site.logoText" aria-label="月裁织梦首页">月裁织梦</a><nav class="nav-links" aria-label="四个章节"><a href="index.html#moon" aria-label="月 · 愿景"><b>月</b><span>愿景</span></a><a href="index.html#cut" aria-label="裁 · 视觉"><b>裁</b><span>视觉</span></a><a href="index.html#weave" aria-label="织 · 文案"><b>织</b><span>文案</span></a><a href="index.html#dream" aria-label="梦 · AI 创作"><b>梦</b><span>AI</span></a></nav><div class="nav-actions"><button class="icon-btn mw-theme" type="button" data-theme-toggle aria-label="切换到月模式" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="mode-moon" d="M20.8 15.6A8.8 8.8 0 0 1 8.4 3.2a8.8 8.8 0 1 0 12.4 12.4z"/><g class="mode-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></div></header>
 
   <main id="main">
     <section class="page-hero archive-heading" data-enter>
@@ -176,7 +162,7 @@ body.studio-site.archive-v2 .work-body h3{max-width:none;width:100%;text-wrap:wr
   cards.forEach(function(card){var thumb=card.querySelector('.work-thumb'),body=card.querySelector('.work-body'),tag=thumb&&thumb.querySelector('.tag');if(!tag||!body)return;var key=card.dataset.cat||'',cat=cats.find(function(c){return c.key===key});tag.className='archive-category-label';if(cat&&cat.label)tag.textContent=cat.label;body.prepend(tag)});
  var byId=new Map(works.map(function(w){return[w.id,w]}));
  function itemFor(card){try{var url=new URL(card.getAttribute('href')||card.dataset.href,location.href);return byId.get(url.searchParams.get('id'))}catch(e){return null}}
- var primaryScope='all',chosen='all';
+ var requestedType=new URLSearchParams(location.search).get('type');var primaryScope=['video','article'].includes(requestedType)?requestedType:'all',chosen='all';
  box.className='archive-filters archive-filters-v2';box.replaceChildren();
  var top=document.createElement('div');top.className='archive-filter-top';
  var primary=document.createElement('div');primary.className='archive-primary';primary.setAttribute('aria-label','作品类型');
@@ -202,5 +188,6 @@ body.studio-site.archive-v2 .work-body h3{max-width:none;width:100%;text-wrap:wr
 })();
 </script>
 <script src="assets/js/main.js?v=43"></script>
+<script src="assets/js/moonweave-shell.js?v=1"></script>
 </body>
 </html>

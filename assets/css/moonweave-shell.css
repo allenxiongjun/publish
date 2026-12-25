@@ -1,0 +1,50 @@
+/* Matched chapter navigation and shared reading palette. */
+body.studio-site .nav.mw-unified-nav{position:sticky;top:0;z-index:100;background:#f6f7fbf2;border-bottom:1px solid #d4daec;backdrop-filter:saturate(1.25) blur(12px)}
+body.studio-site .mw-unified-nav .nav-inner{height:auto;min-height:68px;width:min(1120px,calc(100% - 32px));margin-inline:auto;display:grid!important;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;gap:16px;box-sizing:border-box;padding:0!important}
+body.studio-site .mw-unified-nav .logo{font-size:clamp(15px,1.5vw,20px);font-weight:750;letter-spacing:.06em;white-space:nowrap;min-width:0;color:var(--ink);text-decoration:none}
+body.studio-site .mw-unified-nav .nav-links{display:flex!important;position:static!important;align-items:center;justify-content:center;gap:clamp(5px,2vw,26px);min-width:0;margin:0;padding:0}
+body.studio-site .mw-unified-nav .nav-links a{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;padding:0 7px;min-height:44px;color:var(--ink);font-size:15px;white-space:nowrap;text-decoration:none}
+body.studio-site .mw-unified-nav .nav-links a:hover{color:var(--a1)}
+body.studio-site .mw-unified-nav .nav-links a b{font-weight:700;font-size:17px}
+body.studio-site .mw-unified-nav .nav-links a span{font-size:12px;color:var(--quiet)}
+body.studio-site .mw-unified-nav .nav-actions{display:flex!important;justify-content:flex-end;min-width:44px;margin:0}
+body.studio-site .mw-unified-nav button.mw-theme{display:grid!important;place-items:center;min-width:44px;width:44px;height:44px;background:transparent!important;border:0!important;border-radius:50%!important;padding:0;color:var(--ink)!important}
+.mw-theme svg{width:22px;height:22px;display:block}.mw-theme .mode-sun{display:none}
+html[data-studio-mode="moon"] .mw-theme .mode-moon{display:none}html[data-studio-mode="moon"] .mw-theme .mode-sun{display:block}
+body.studio-site .mw-unified-nav .mw-theme:hover{background:color-mix(in srgb,var(--a1) 14%,transparent)!important}
+body.studio-site .mw-contact-link{color:var(--a1);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+@media(max-width:750px){
+ body.studio-site .mw-unified-nav .nav-inner{min-height:58px;gap:5px;width:calc(100% - 24px);grid-template-columns:auto minmax(0,1fr) 40px}
+ body.studio-site .mw-unified-nav .logo{font-size:15px;letter-spacing:.01em}
+ body.studio-site .mw-unified-nav .nav-links{gap:0;justify-content:space-evenly}
+ body.studio-site .mw-unified-nav .nav-links a{padding:0;min-width:36px;min-height:44px}
+ body.studio-site .mw-unified-nav .nav-links a span{display:none}
+ body.studio-site .mw-unified-nav .nav-links a b{font-size:16px}
+ body.studio-site .mw-unified-nav .nav-actions{min-width:40px}
+ body.studio-site .mw-unified-nav button.mw-theme{min-width:40px;width:40px}
+}
+@media(max-width:340px){body.studio-site .mw-unified-nav .nav-inner{width:calc(100% - 16px);gap:2px}body.studio-site .mw-unified-nav .nav-links a{min-width:32px}}
+html[data-studio-mode="moon"]:has(body.studio-site){color-scheme:dark!important;background:#17152a;--paper:#17152a;--bg:#17152a;--bg-soft:#252139;--ink:#eeeafb;--text:#eeeafb;--muted:#b9b1d0;--quiet:#c4bdd8;--accent:#c9b7ff;--a1:#c4b1ff;--a2:#c5b4ff;--a3:#9ccaff;--a4:#c9a9ff;--border:#514967;--border-strong:#82769d;--forest:#24203c;--studio-deep:#f2ecff;--studio-rule:#49415f}
+html[data-studio-mode="moon"] body.studio-site{background:var(--paper);color:var(--ink)}
+html[data-studio-mode="moon"] body.studio-site :is(.nav.mw-unified-nav,.nav.mw-unified-nav.stuck){background:#221d38f5;border-color:#514967}
+html[data-studio-mode="moon"] body.studio-site :is(.page-hero,.work-detail){background:var(--paper)!important;color:var(--ink)}
+html[data-studio-mode="moon"] body.studio-site :is(.nav a,.nav-actions button,.footer,.footer p,.wd-head h1,.wd-meta,.wd-desc,.wd-back,.work-body h3,.work-body p,.work-tags span,.archive-category-label,.archive-heading .lead,.archive-filters-v2 .archive-filter-top strong,.archive-filters-v2 .archive-type){color:var(--ink)!important}
+html[data-studio-mode="moon"] body.studio-site :is(.work-body p,.work-tags span,.archive-heading .lead,.archive-filters-v2 .archive-filter-top strong,.wd-meta,.wd-desc){color:var(--quiet)!important}
+html[data-studio-mode="moon"] body.studio-site :is(.wd-meta .tag,.archive-category-label,.eyebrow,.mw-contact-link){color:var(--accent)!important}
+html[data-studio-mode="moon"] body.studio-site.archive-v2 .archive-filters-v2 .archive-type.on{background:#c4b1ff!important;color:#241b3e!important}
+html[data-studio-mode="moon"] body.studio-site.archive-v2 .archive-filters-v2 .archive-sub.on{color:#dfd3ff!important;border-color:#c4b1ff!important;background:#392d55!important}
+html[data-studio-mode="moon"] body.studio-site :is(.btn,.icon-btn):not(.btn-primary):not(.mw-theme):not(.simple-share-btn){color:var(--ink)!important;border-color:var(--border-strong)!important}
+html[data-studio-mode="moon"] body.studio-site .btn-primary{background:#c4b1ff!important;border-color:#c4b1ff!important;color:#211731!important}
+html[data-studio-mode="moon"] body.studio-site #contact{background:#24203c;color:#eeeafb}
+html[data-studio-mode="moon"] body.studio-site #contact :is(h1,h2,h3,p,.lead){color:#eeeafb!important}
+html[data-studio-mode="moon"] body.studio-site :is(.article-body,.qr-card){color-scheme:light;--paper:#fff;--bg:#fff;--bg-soft:#f0f2f8;--ink:#15203a;--text:#15203a;--quiet:#4f5972;--muted:#4f5972;--a1:#5140b7;--accent:#4939ad;--border:#d4daec;--studio-deep:#272047;--studio-rule:#d9d1e3;background:#fff!important;color:#15203a!important}
+html[data-studio-mode="moon"] body.studio-site .article-body :is(.pi-wrap,.pi-hero,.pi-section){color-scheme:light}
+/* Paper has its own editorial palette, so it must follow the same persisted mode. */
+html[data-studio-mode="moon"] body.studio-site .article-body .paper-showcase-article{color-scheme:dark!important;--bg:#17152a;--paper:#211e34;--ink:#f1edf9;--muted:#c7c0da;--quiet:#b0a9c5;--line:#514967;--accent:#d0c0ff;--accent2:#bfaef5;--soft:#302746;--header:#211d37f5;--figure:#29243e;--photo-line:#5a4e79;--shadow:0 16px 42px #08071338;color:var(--ink)}
+html[data-studio-mode="moon"] body.studio-site .article-body:has(.paper-showcase-article){background:transparent!important;color-scheme:dark}
+/* Video captions stay legible over arbitrary poster imagery in both modes. */
+body.studio-site .video-facade .facade-txt{background:linear-gradient(0deg,rgba(13,11,25,.91),rgba(13,11,25,.55) 70%,transparent)!important;color:#fff!important;padding-top:18px!important;text-shadow:none!important}
+body.studio-site .video-facade .facade-txt :is(b,span){color:#fff!important}
+
+/* This original gold slogan on vermilion was below normal-text contrast even in day mode; keep its warm hue while improving legibility. */
+body.studio-site .article-body :is(.wechat-canvas,.xiumi-canvas) [style*="background-color: rgb(203, 57, 0)"] section[style*="color: rgb(255, 208, 110)"]{color:#fff8e6!important}
