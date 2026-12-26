@@ -75,6 +75,39 @@
     }
   });
 
+  let mobilePlaying = null;
+  function biliWatchURL(source) {
+    try {
+      const u = new URL(source, location.href);
+      if (u.hostname !== "player.bilibili.com") return "";
+      const bv = u.searchParams.get("bvid"), aid = u.searchParams.get("aid");
+      const id = bv && /^BV[A-Za-z0-9]+$/.test(bv) ? bv : aid && /^[0-9]+$/.test(aid) ? "av" + aid : "";
+      if (!id) return "";
+      const page=u.searchParams.get("p");
+      return "https://www.bilibili.com/video/" + id + (page && /^[0-9]+$/.test(page) && page!=="1" ? "?p="+page : "");
+    } catch { return ""; }
+  }
+  function mobileBiliPlayer(button, slot, source, watch) {
+    if (mobilePlaying) mobilePlaying();
+    const u = new URL(source, location.href);
+    u.protocol="https:"; u.searchParams.set("autoplay","1"); u.searchParams.set("t","0");
+    const frame=document.createElement("iframe");
+    frame.title=button.getAttribute("aria-label")||"作品视频";
+    frame.allow="autoplay; fullscreen; picture-in-picture";
+    frame.allowFullscreen=true; frame.referrerPolicy="strict-origin-when-cross-origin";
+    frame.style.cssText="position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:3";
+    const status=document.createElement("div");status.setAttribute("role","status");status.textContent="正在加载视频…";
+    status.style.cssText="position:absolute;left:8px;bottom:8px;right:8px;padding:6px 9px;border-radius:6px;background:#171629e8;color:#fff;font-size:12px;z-index:5;pointer-events:none";
+    const fallback=document.createElement("a");fallback.href=watch;fallback.target="_self";fallback.rel="noopener";fallback.textContent="B 站播放 ↗";
+    fallback.style.cssText="position:absolute;right:8px;top:8px;min-height:38px;display:inline-flex;align-items:center;padding:5px 9px;border-radius:7px;background:#171629e8;border:1px solid #ffffff80;color:#fff;font-size:12px;z-index:6;text-decoration:none";
+    fallback.addEventListener("click",e=>e.stopPropagation());
+    const old=button.getAttribute("style");button.disabled=true;button.style.pointerEvents="none";
+    let timer=setTimeout(()=>{status.textContent="加载较慢，可点右上角 B 站播放。"},7000);
+    frame.addEventListener("load",()=>{clearTimeout(timer);frame.style.visibility="visible";status.hidden=true});
+    frame.addEventListener("error",()=>{clearTimeout(timer);frame.style.visibility="hidden";status.hidden=false;status.textContent="内嵌播放失败，请点右上角 B 站播放。"});
+    mobilePlaying=()=>{clearTimeout(timer);frame.remove();status.remove();fallback.remove();button.disabled=false;if(old===null)button.removeAttribute("style");else button.setAttribute("style",old);delete slot.dataset.activated;mobilePlaying=null};
+    slot.append(frame,status,fallback);frame.src=u.href;
+  }
   document.addEventListener("click", (event) => {
     const button = event.target.closest(".video-facade[data-video-src]");
     if (!button) return;
@@ -84,6 +117,8 @@
     if (!slot || slot.dataset.activated) return;
     slot.dataset.activated = "1";
     const src = button.dataset.videoSrc || "";
+    const watch=biliWatchURL(src);
+    if (watch && matchMedia("(max-width: 768px), (pointer: coarse)").matches) { mobileBiliPlayer(button,slot,src,watch); return; }
     if (/douyin\.com|channels\.weixin\.qq\.com|weixin\.qq\.com|wxv/i.test(src)) {
       const link = document.createElement("a");
       link.className = "ext-watch";
