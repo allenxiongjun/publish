@@ -89,6 +89,9 @@ body.studio-site.archive-v2 .archive-filters-v2{margin-bottom:21px!important}
 .archive-search input:focus,.archive-search input:focus-visible{outline:none!important;box-shadow:none!important;border:0!important}
 .archive-search input::placeholder{color:var(--muted);opacity:1}
 .archive-search:focus-within{border-color:var(--a1);box-shadow:0 0 0 2px color-mix(in srgb,var(--a1) 18%,transparent)}
+body.studio-site.archive-v2 .archive-hit{background:#ffe08a;color:#332400;padding:0 .07em;border-radius:.18em;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:inherit}
+body.studio-site.archive-v2 .archive-match-context{font-size:13px!important;line-height:1.6!important;margin-top:8px!important;color:var(--muted)!important;overflow-wrap:anywhere}
+body.studio-site.archive-v2 .archive-match-context>span{font-weight:650;color:var(--ink)}
 .archive-empty{padding:26px 0;color:var(--muted);font-size:15px;text-align:center;line-height:1.7}
 .archive-empty[hidden]{display:none!important}
 @media(max-width:750px){.archive-filter-right{justify-content:space-between;gap:10px}.archive-search{width:min(168px,60%)}}
@@ -187,12 +190,23 @@ body.studio-site.archive-v2 .work-body h3{max-width:none;width:100%;text-wrap:wr
  right.append(count,search);top.append(primary,right);box.appendChild(top);
  var empty=document.createElement('p');empty.className='archive-empty';empty.textContent='没有找到符合条件的作品，试试其他关键词或分类。';empty.hidden=true;var grid=document.querySelector('.work-grid');if(grid)grid.after(empty);
  function normalize(v){return String(v||'').normalize('NFKC').toLocaleLowerCase()}
+ var bodyIndex=new Map();
  var searchIndex=new Map(works.map(function(w){
    var list=catOf(w),labels=cats.filter(function(c){return list.includes(c.key)}).map(function(c){return c.label});
-   var body=w.content?new DOMParser().parseFromString(w.content,'text/html').body.textContent:'';
+   var body=w.content?new DOMParser().parseFromString(w.content,'text/html').body.textContent:'';body=String(body||'').replace(/\s+/g,' ').trim();bodyIndex.set(w.id,body);
    return [w.id,normalize([w.title,w.desc,body].concat(w.tags||[],labels).join(' '))];
  }));
  input.addEventListener('input',apply);input.addEventListener('search',apply);
+ // Highlight only text nodes, preserving card markup, links and player controls.
+ function mappedText(text){var normalized='',starts=[],ends=[],offset=0;for(var char of text){var part=normalize(char);normalized+=part;for(var i=0;i<part.length;i++){starts.push(offset);ends.push(offset+char.length)}offset+=char.length}return {text:normalized,starts:starts,ends:ends}}
+ function rangesFor(text,words){var m=mappedText(text),ranges=[];words.forEach(function(q){if(!q)return;var start=0,i;while((i=m.text.indexOf(q,start))!==-1){ranges.push([m.starts[i],m.ends[i+q.length-1]]);start=i+Math.max(1,q.length)}});ranges.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});return ranges.reduce(function(out,r){var last=out[out.length-1];if(last&&r[0]<last[1])last[1]=Math.max(last[1],r[1]);else out.push(r);return out},[])}
+ function markText(root,words){var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=walker.nextNode())if(n.nodeValue.trim())nodes.push(n);nodes.forEach(function(node){var text=node.nodeValue,ranges=rangesFor(text,words);if(!ranges.length)return;var f=document.createDocumentFragment(),at=0;ranges.forEach(function(r){if(r[0]>at)f.append(document.createTextNode(text.slice(at,r[0])));var mark=document.createElement('mark');mark.className='archive-hit';mark.textContent=text.slice(r[0],r[1]);f.append(mark);at=r[1]});if(at<text.length)f.append(document.createTextNode(text.slice(at)));node.replaceWith(f)})}
+ function clearHits(card){card.querySelectorAll('.archive-match-context').forEach(function(el){el.remove()});card.querySelectorAll('mark.archive-hit').forEach(function(el){var parent=el.parentNode;el.replaceWith(document.createTextNode(el.textContent));parent.normalize()})}
+ function highlightCard(card,w,words){clearHits(card);if(!w||!words.length)return;var body=card.querySelector('.work-body');if(!body)return;var plain=normalize(body.textContent);
+ var missing=words.filter(function(q){return !plain.includes(q)});
+ if(missing.length){var full=bodyIndex.get(w.id)||'',ranges=rangesFor(full,missing);if(ranges.length){var r=ranges[0],lo=Math.max(0,r[0]-24),hi=Math.min(full.length,r[1]+30);var context=document.createElement('p');context.className='archive-match-context';var label=document.createElement('span');label.textContent='正文命中：';context.append(label,document.createTextNode((lo?'…':'')+full.slice(lo,hi)+(hi<full.length?'…':'')));body.append(context)}}
+ markText(body,words);
+ }
  var secondary=document.createElement('div');secondary.className='archive-secondary';secondary.setAttribute('aria-label','当前作品分类');box.appendChild(secondary);
  var opts=[{key:'all',label:'全部作品'},{key:'video',label:'视频作品'},{key:'article',label:'图文作品'}];
  function scopeOf(w){return w.kind==='article'?'article':'video'}
@@ -207,7 +221,7 @@ body.studio-site.archive-v2 .work-body h3{max-width:none;width:100%;text-wrap:wr
  }
  function apply(){
     var query=normalize(input.value).trim().split(/\s+/).filter(Boolean);
-    var shown=0;cards.forEach(function(card){var w=itemFor(card);var visible=!!w&&(primaryScope==='all'||scopeOf(w)===primaryScope)&&(chosen==='all'||catOf(w).indexOf(chosen)>=0)&&query.every(function(q){return (searchIndex.get(w.id)||'').includes(q)});card.hidden=!visible;if(visible)shown++});
+    var shown=0;cards.forEach(function(card){var w=itemFor(card);var visible=!!w&&(primaryScope==='all'||scopeOf(w)===primaryScope)&&(chosen==='all'||catOf(w).indexOf(chosen)>=0)&&query.every(function(q){return (searchIndex.get(w.id)||'').includes(q)});card.hidden=!visible;if(visible){shown++;highlightCard(card,w,query)}else clearHits(card)});
     empty.hidden=shown!==0;
     count.textContent=shown+' 件作品';primaryButtons.forEach(function(b){b.classList.toggle('on',b.dataset.key===primaryScope);b.setAttribute('aria-pressed',String(b.dataset.key===primaryScope))});
     secondary.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.key===chosen);b.setAttribute('aria-pressed',String(b.dataset.key===chosen))});
