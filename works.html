@@ -81,6 +81,18 @@ body.studio-site.archive-v2 .archive-filters-v2 .archive-type{padding:10px 5px!i
 body.studio-site.archive-v2 .archive-filters-v2 button.archive-sub{min-height:44px!important;padding:9px 13px!important}
 body.studio-site.archive-v2 .archive-filters-v2{margin-bottom:21px!important}
 }
+</style><style id="archive-keyword-search">
+.archive-filter-right{display:flex;align-items:center;justify-content:flex-end;gap:14px;min-width:0}
+.archive-search{display:flex;align-items:center;gap:6px;box-sizing:border-box;width:114px;min-height:44px;padding:0 9px;border:1px solid color-mix(in srgb,var(--ink) 19%,transparent);border-radius:7px;background:transparent;color:var(--muted);cursor:text;transition:border-color .18s,box-shadow .18s}
+.archive-search svg{width:17px;height:17px;flex:0 0 17px;pointer-events:none}
+.archive-search input{box-sizing:border-box;min-width:0;width:100%;height:42px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;outline:none;padding:0;box-shadow:none;appearance:none}
+.archive-search input:focus,.archive-search input:focus-visible{outline:none!important;box-shadow:none!important;border:0!important}
+.archive-search input::placeholder{color:var(--muted);opacity:1}
+.archive-search:focus-within{border-color:var(--a1);box-shadow:0 0 0 2px color-mix(in srgb,var(--a1) 18%,transparent)}
+.archive-empty{padding:26px 0;color:var(--muted);font-size:15px;text-align:center;line-height:1.7}
+.archive-empty[hidden]{display:none!important}
+@media(max-width:750px){.archive-filter-right{justify-content:space-between;gap:10px}.archive-search{width:min(168px,60%)}}
+@media(prefers-reduced-motion:reduce){.archive-search{transition:none}}
 </style><style id="archive-cover-ratio-v1">
 /* 后台统一输出 800×450；前台所有项目使用同一比例，文章封面不二次放大。 */
 body.studio-site.archive-v2 .work-thumb{aspect-ratio:16/9!important}
@@ -167,7 +179,20 @@ body.studio-site.archive-v2 .work-body h3{max-width:none;width:100%;text-wrap:wr
  box.className='archive-filters archive-filters-v2';box.replaceChildren();
  var top=document.createElement('div');top.className='archive-filter-top';
  var primary=document.createElement('div');primary.className='archive-primary';primary.setAttribute('aria-label','作品类型');
- var count=document.createElement('strong');count.setAttribute('aria-live','polite');top.append(primary,count);box.appendChild(top);
+ var count=document.createElement('strong');count.setAttribute('aria-live','polite');
+ var right=document.createElement('div');right.className='archive-filter-right';
+ var search=document.createElement('label');search.className='archive-search';
+ search.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>';
+ var input=document.createElement('input');input.type='search';input.placeholder='搜索作品';input.setAttribute('aria-label','搜索作品');input.autocomplete='off';search.append(input);
+ right.append(count,search);top.append(primary,right);box.appendChild(top);
+ var empty=document.createElement('p');empty.className='archive-empty';empty.textContent='没有找到符合条件的作品，试试其他关键词或分类。';empty.hidden=true;var grid=document.querySelector('.work-grid');if(grid)grid.after(empty);
+ function normalize(v){return String(v||'').normalize('NFKC').toLocaleLowerCase()}
+ var searchIndex=new Map(works.map(function(w){
+   var list=catOf(w),labels=cats.filter(function(c){return list.includes(c.key)}).map(function(c){return c.label});
+   var body=w.content?new DOMParser().parseFromString(w.content,'text/html').body.textContent:'';
+   return [w.id,normalize([w.title,w.desc,body].concat(w.tags||[],labels).join(' '))];
+ }));
+ input.addEventListener('input',apply);input.addEventListener('search',apply);
  var secondary=document.createElement('div');secondary.className='archive-secondary';secondary.setAttribute('aria-label','当前作品分类');box.appendChild(secondary);
  var opts=[{key:'all',label:'全部作品'},{key:'video',label:'视频作品'},{key:'article',label:'图文作品'}];
  function scopeOf(w){return w.kind==='article'?'article':'video'}
@@ -181,7 +206,9 @@ body.studio-site.archive-v2 .work-body h3{max-width:none;width:100%;text-wrap:wr
     list.forEach(function(c){var b=makeButton(c.label,c.key,'archive-sub');b.addEventListener('click',function(){chosen=c.key;apply()});secondary.appendChild(b)});
  }
  function apply(){
-    var shown=0;cards.forEach(function(card){var w=itemFor(card);var visible=!!w&&(primaryScope==='all'||scopeOf(w)===primaryScope)&&(chosen==='all'||catOf(w).indexOf(chosen)>=0);card.hidden=!visible;if(visible)shown++});
+    var query=normalize(input.value).trim().split(/\s+/).filter(Boolean);
+    var shown=0;cards.forEach(function(card){var w=itemFor(card);var visible=!!w&&(primaryScope==='all'||scopeOf(w)===primaryScope)&&(chosen==='all'||catOf(w).indexOf(chosen)>=0)&&query.every(function(q){return (searchIndex.get(w.id)||'').includes(q)});card.hidden=!visible;if(visible)shown++});
+    empty.hidden=shown!==0;
     count.textContent=shown+' 件作品';primaryButtons.forEach(function(b){b.classList.toggle('on',b.dataset.key===primaryScope);b.setAttribute('aria-pressed',String(b.dataset.key===primaryScope))});
     secondary.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.key===chosen);b.setAttribute('aria-pressed',String(b.dataset.key===chosen))});
  }
