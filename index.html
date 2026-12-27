@@ -1216,7 +1216,7 @@ M 421 687 C 466 652 510 624 543 604 C 571 589 591 588 606 594 C 630 610 639 639 
     <a href="#top" class="outro-top">回到顶部</a>
   </div>
 </footer>
-<script src="assets/js/content.js?v=b10a376eb380"></script><script>
+<script src="assets/js/content.js?v=0aac4cc3c3df"></script><script>
 if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('studio')==='preview')document.write('<script src="/assets/js/content.js?studio=preview"><\/script>');
 </script><script>
 const qs=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],id=s=>document.getElementById(s);
@@ -1403,22 +1403,20 @@ function route(user=false){const hash=location.hash.slice(1);if(hash.startsWith(
 window.addEventListener('scroll',queueMark,{passive:true});
 window.addEventListener('resize',()=>{measureHead();resizeSphere();queueMark()},{passive:true});
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(measureHead).observe(head);
-const selectedVisualWork=sValue('cut','works',[{id:'crz6smt',seconds:147,width:26},{id:'hlr5bek',seconds:305,width:43},{id:'oc8dwu8',seconds:76,width:32}]).filter(row=>row.visible!==false);
-const publishedVisual=window.SITE_CONTENT?.collections?.works;
-const clipsData=selectedVisualWork.flatMap(({id:key,seconds:len})=>{
- const item=Array.isArray(publishedVisual)?publishedVisual.find(w=>w?.id===key&&(w.status||'published')==='published'&&w.title&&w.cover&&w.videoSrc):null;
- if(!item)return [];
- let url, src;
- try {
-  url=new URL(item.videoSrc,location.href);
-  src=new URL(item.cover,location.href);
-  if(url.hostname!=='player.bilibili.com'||url.pathname!=='/player.html'||(!['http:','https:'].includes(url.protocol))||!['http:','https:'].includes(src.protocol))return [];
-  url.protocol='https:';url.searchParams.set('autoplay','1');url.searchParams.set('t','0');
- } catch{return []}
- return [{key,work:key,title:String(item.title),kind:'视觉项目',at:0,len,src:src.href,player:url.href,decision:String(item.desc||'')}];
+const publishedVisual=(window.SITE_CONTENT?.collections?.works||[]).filter(w=>w.kind==='video'&&(w.status||'published')==='published');
+const visualById=new Map(publishedVisual.map(w=>[w.id,w]));
+const selectedVisualWork=sValue('cut','works',[]).filter((r,i,all)=>visualById.has(r.id)&&all.findIndex(x=>x.id===r.id)===i);
+const selectedVisualIds=new Set(selectedVisualWork.map(r=>r.id));
+for(const w of publishedVisual){if(!selectedVisualIds.has(w.id)){const n=Number(w.durationSeconds);selectedVisualWork.push({id:w.id,seconds:Number.isInteger(n)&&n>0?n:60,width:32})}}
+const clipsData=selectedVisualWork.map(({id:key,seconds:len})=>{
+ const item=visualById.get(key);let player='',src='';
+ try{const u=new URL(item.videoSrc,location.href);if(u.hostname==='player.bilibili.com'&&u.pathname==='/player.html'){u.protocol='https:';u.searchParams.set('autoplay','1');u.searchParams.set('t','0');player=u.href}}catch{}
+ try{const u=new URL(item.cover,location.href);if(item.cover&&['http:','https:'].includes(u.protocol))src=u.href}catch{}
+ if(!src)src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><rect width="800" height="450" fill="#25203d"/><path d="M370 170l100 55-100 55z" fill="#d8c6ff"/></svg>');
+ return {key,work:key,title:String(item.title||'未命名作品'),kind:'视觉项目',at:0,len:Number(len)>0?Number(len):60,src,player,decision:String(item.desc||'')};
 });
 const verifiedCutDurations=Object.freeze({crz6smt:147,hlr5bek:305,oc8dwu8:76,'0fci930':917,iog0yjm:973});
-const cutDurationText=c=>Number.isInteger(verifiedCutDurations[c.key])?stamp(verifiedCutDurations[c.key]):'—';
+const cutDurationText=c=>{const n=Number(visualById.get(c.key)?.durationSeconds||verifiedCutDurations[c.key]);return Number.isInteger(n)&&n>0?stamp(n):'—'};
 const cutWorkData=Object.fromEntries(clipsData.map(c=>[c.key,[c.title,c.decision]]));
 if(!clipsData.length){
  id('cut-empty').hidden=false;
@@ -1527,6 +1525,7 @@ function chooseCutFromReel(i){
 function playCutWork(moveFocus=true){
  if(cutSession)return;
  const clip=clipsData[cutIndex];if(!clip)return;
+ if(!clip.player){location.href='work.html?id='+encodeURIComponent(clip.key);return}
  const cutKeyboard=cutSurface.matches(':focus-visible');
  cutSession={work:clip.work};
  cutVideo.src=clip.player;cutVideo.title=clip.title+' · 哔哩哔哩';cutVideo.hidden=false;
@@ -2631,7 +2630,7 @@ go.addEventListener('click',()=>{
  const key=chosen.key,k=kind,from=origin,article=chosen.article;d.close(); if(article){location.href='work.html?id='+encodeURIComponent(key)+'&v=weave-20261224-2';return;}
  if(k==='cut'){
   const pick=Array.from(id('cut-full-list').children).find(a=>a.hash==='#cut-'+encodeURIComponent(key));
-  if(pick)pick.click();
+  if(pick)pick.click();else location.href='work.html?id='+encodeURIComponent(key);
  }else{
   workTrigger=from;workOriginY=scrollY;localWorkDepth=0;
   const hash='#weave-'+key;if(location.hash!==hash)pushWorkStage(hash,1);
