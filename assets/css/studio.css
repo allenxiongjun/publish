@@ -282,3 +282,10 @@ body.studio-site .process-list > * { padding: 20px 0; border-top: 1px solid var(
 @media (max-width: 720px) {
   body.studio-site .process-list { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* Keep the play symbol centred; animate only the surrounding ring. */
+body.studio-site .video-facade .play-btn{background:rgba(24,23,44,.78);color:#fff;transform:translate(-50%,-50%)}
+body.studio-site .video-facade:hover .play-btn,body.studio-site .video-facade:focus-visible .play-btn,body.studio-site .video-frame:hover .video-facade .play-btn{transform:translate(-50%,-50%);background:rgba(24,23,44,.87)}
+body.studio-site .video-facade .play-btn::after{animation:none;opacity:0;pointer-events:none;border:2px solid #c9b6ff;box-shadow:0 0 0 1px rgba(30,20,64,.45);box-sizing:border-box}
+@keyframes mw-play-halo{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.65);opacity:0}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body.studio-site .video-facade:hover .play-btn::after,body.studio-site .video-facade:focus-visible .play-btn::after{animation:mw-play-halo 1.45s ease-out infinite}}
