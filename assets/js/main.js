@@ -118,7 +118,7 @@
     slot.dataset.activated = "1";
     const src = button.dataset.videoSrc || "";
     const watch=biliWatchURL(src);
-    if (watch && matchMedia("(max-width: 768px), (pointer: coarse)").matches) { mobileBiliPlayer(button,slot,src,watch); return; }
+    if (watch) { mobileBiliPlayer(button,slot,src,watch); return; }
     if (/douyin\.com|channels\.weixin\.qq\.com|weixin\.qq\.com|wxv/i.test(src)) {
       const link = document.createElement("a");
       link.className = "ext-watch";

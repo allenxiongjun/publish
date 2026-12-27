@@ -143,3 +143,11 @@
 
 /* 手机端防横向溢出（画布缩放 + 高度/宽度补偿兜底） */
 .article-body { overflow-x: hidden; }
+
+/* Legacy imported text reads at physical CSS pixels, artwork retains native SVG viewBox. */
+body.studio-site .article-body .wechat-canvas{width:100%!important;max-width:640px!important;zoom:1!important;transform:none!important;box-sizing:border-box}
+body.studio-site .article-body .wechat-canvas>section{max-width:100%;min-width:0;box-sizing:border-box}
+body.studio-site .article-body .wechat-canvas svg[viewBox]:not(.play-btn svg){max-width:100%}
+body.studio-site .article-body .mw-reading-paragraph{font-size:15px!important;line-height:1.95!important}
+body.studio-site .article-body .mw-reading-paragraph :is(span,em,strong,b,i,u,a){font-size:inherit!important;line-height:inherit!important}
+@media(max-width:750px){body.studio-site .article-body .wechat-canvas{padding:0 12px!important}}

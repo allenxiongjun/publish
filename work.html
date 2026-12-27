@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://pub-4e410b25fd2c48cd977f9436121a4e4c.r2.dev/gerenzhan/home-page/ajun-weiixn.png">
 <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/css/style.css?v=43">
-  <link rel="stylesheet" href="assets/css/article.css?v=18">
-  <link rel="stylesheet" href="assets/css/studio.css?v=20261227-playhalo2">
+  <link rel="stylesheet" href="assets/css/article.css?v=20261227-readability">
+  <link rel="stylesheet" href="assets/css/studio.css?v=20261227-article-video">
 <link rel="stylesheet" href="assets/css/yuecai-migration.css?v=1"><link rel="stylesheet" href="assets/css/studio-polish.css?v=3">
 <script defer src="assets/js/studio-polish.js?v=2"></script>
 <style id="moonweave-type-preview">
@@ -74,7 +74,7 @@ body.studio-site .wd-media .video-slot.is-detail>.video-facade .facade-img{posit
      缩放后父容器高度同步缩小，避免手机端底部大面积空白。 */
   (function () {
     function fitCanvas() {
-      var canvases = document.querySelectorAll('.article-body .wechat-canvas, .article-body .xiumi-canvas');
+      var canvases = document.querySelectorAll('.article-body .xiumi-canvas');
       if (!canvases.length) return;
       var ab = document.querySelector('.article-body');
       if (ab) { ab.style.padding = matchMedia('(max-width:750px)').matches ? '16px' : '0'; }
@@ -100,7 +100,14 @@ body.studio-site .wd-media .video-slot.is-detail>.video-facade .facade-img{posit
     }
     window.addEventListener('load', fitCanvas);
     window.addEventListener('resize', fitCanvas);
-    window.addEventListener('article-ready', fitCanvas);
+    window.addEventListener('article-ready', function () {
+      fitCanvas();
+      document.querySelectorAll('.article-body p').forEach(function(p){
+        if(p.closest('svg,.article-import-135,.xiumi-canvas') || p.textContent.trim().length<20) return;
+        var size=parseFloat(getComputedStyle(p).fontSize);
+        if(size>=14 && size<=17 && parseInt(getComputedStyle(p).fontWeight,10)<600) p.classList.add('mw-reading-paragraph');
+      });
+    });
     /* 正文由 JS 渲染（work.html 读 SITE_CONTENT 注入），渲染完成后执行一次 */
     setTimeout(fitCanvas, 800);
     setTimeout(fitCanvas, 2000);
@@ -349,7 +356,7 @@ body.studio-site .wd-media .video-slot.is-detail>.video-facade .facade-img{posit
     }, true);
   })();
   </script>
-  <script src="assets/js/main.js?v=44"></script>
+  <script src="assets/js/main.js?v=20261227-unified-bili"></script>
 
 
 

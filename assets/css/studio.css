@@ -290,3 +290,14 @@ body.studio-site .video-facade .play-btn::after{animation:none;opacity:0;pointer
 @keyframes mw-play-halo{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.65);opacity:0}}
 @media(prefers-reduced-motion:no-preference){body.studio-site .video-facade .play-btn::after{animation:mw-play-halo 1.5s ease-out infinite}body.studio-site .video-facade:focus-visible .play-btn::after{animation-duration:1s}}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body.studio-site .video-facade:hover .play-btn::after{animation-duration:1s}}
+
+/* Shared video-facade geometry: archive, video details and embedded article video. */
+body.studio-site .video-slot>.video-facade{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;box-sizing:border-box}
+body.studio-site .video-slot>.video-facade .facade-img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover}
+body.studio-site .article-body .video-overlay-usage{display:block!important;overflow:visible!important;pointer-events:auto!important;max-width:100%}
+body.studio-site .article-body .video-overlay-usage>section:first-child{width:100%!important;height:auto!important;margin:0!important;transform:none!important;-webkit-transform:none!important}
+body.studio-site .article-body .video-overlay-usage>section:not(:first-child){display:none!important}
+body.studio-site .article-body .video-slot{width:100%!important;max-width:100%!important;aspect-ratio:16/9!important;pointer-events:auto!important;isolation:isolate}
+body.studio-site .article-body .video-slot .facade-txt{pointer-events:none!important}
+body.studio-site .article-body .video-slot .facade-txt b{font-size:15px}
+body.studio-site .article-body .video-box{height:auto!important;aspect-ratio:16/9!important}
