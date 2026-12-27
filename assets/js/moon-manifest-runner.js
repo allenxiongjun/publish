@@ -6,13 +6,17 @@
  const ns='http://www.w3.org/2000/svg';
  const el=(tag,attrs={},parent)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(parent)parent.append(n);return n};
  const anchors=rows.map(row=>['left','right'].map(edge=>{const n=document.createElement('i');n.className='manifest-run-anchor';n.dataset.edge=edge;n.setAttribute('aria-hidden','true');row.append(n);return n}));
+ const corners=['tl','tr','br','bl'].map((where,i)=>{const n=document.createElement('i');n.setAttribute('aria-hidden','true');n.style.cssText='position:absolute;pointer-events:none;width:0;height:0;'+(where[0]==='t'?'top:0;':'bottom:0;')+(where[1]==='l'?'left:0;':'right:0;');rows[1].append(n);return n});
  const svg=el('svg',{class:'manifest-runner','aria-hidden':'true',focusable:'false',preserveAspectRatio:'none'},surface);
- let doors=[0,1].map(()=>{const g=el('g',{class:'runner-door'},svg);const light=el('rect',{x:-8,y:-29,width:16,height:29,rx:1.5,fill:'currentColor',opacity:.09,stroke:'none'},g);el('path',{d:'M-9 0V-30H9V0 M-11 0H11'},g);const leaf=el('path',{class:'runner-door-leaf',d:'M-8 -29H8V0H-8Z'},g);const knob=el('circle',{cx:4,cy:-14,r:1,fill:'currentColor',stroke:'none'},g);return {g,leaf,knob,light}});
+ let doors=[0].map(()=>{const g=el('g',{class:'runner-door'},svg);const light=el('rect',{x:-8,y:-29,width:16,height:29,rx:1.5,fill:'currentColor',opacity:.09,stroke:'none'},g);el('path',{d:'M-9 0V-30H9V0 M-11 0H11'},g);const leaf=el('path',{class:'runner-door-leaf',d:'M-8 -29H8V0H-8Z'},g);const knob=el('circle',{cx:4,cy:-14,r:1,fill:'currentColor',stroke:'none'},g);return {g,leaf,knob,light}});
  const trail=el('g',{class:'runner-trail',opacity:0},svg), trailPaths=[el('path',{d:'M-14 -13H-5'},trail),el('path',{d:'M-17 -7H-6'},trail)];
- const person=el('g',{class:'runner-lined'},svg);
+ const defs=el('defs',{},svg);const mask=el('mask',{id:'manifest-run-behind',maskUnits:'userSpaceOnUse',x:0,y:0,width:'100%',height:'100%'},defs);
+ const maskGround=el('rect',{x:0,y:0,width:'100%',height:'100%',fill:'white'},mask);
+ const occluder=el('polygon',{fill:'black'},mask);
+ const personLayer=el('g',{},svg);const person=el('g',{class:'runner-lined'},personLayer);
  const torso=el('path',{},person),head=el('circle',{r:4.6,fill:'currentColor',stroke:'none'},person);
  const armBack=el('path',{},person),legBack=el('path',{},person),armFront=el('path',{},person),legFront=el('path',{},person);
- const shadow=el('ellipse',{rx:10,ry:1.3,fill:'currentColor',opacity:.18},svg);
+ const shadow=el('ellipse',{rx:10,ry:1.3,fill:'currentColor',opacity:.18},personLayer);
  function L(a,b,t){return a+(b-a)*t}const clamp=t=>Math.max(0,Math.min(1,t)),smooth=t=>{t=clamp(t);return t*t*(3-2*t)},mix=(a,b,t)=>({x:L(a.x,b.x,t),y:L(a.y,b.y,t)});
  const line=(p,q,r)=>'M'+p[0]+' '+p[1]+'L'+q[0]+' '+q[1]+'L'+r[0]+' '+r[1];
  function pose(kind,phase,dir){
@@ -43,9 +47,9 @@
    svg.setAttribute('viewBox','0 0 '+w+' '+h);
    const [a,b,c]=anchors.map(pair=>pair.map(relative));
    const at=(row,t)=>mix(row[0],row[1],t);
-   const door1=at(a,.95),door3=at(c,.12);
-   // All feet are referenced to the transformed card edges, not viewport guesses.
-   return {scale,door1,door3,exit:at(a,.84),slideFrom:at(a,.72),slideTo:at(b,.93),runEnd:at(b,.12),land:at(c,.3),enter:at(c,.19)};
+   const door1=at(a,.95),poly=corners.map(relative);
+   mask.setAttribute('width',w);mask.setAttribute('height',h);maskGround.setAttribute('width',w);maskGround.setAttribute('height',h);occluder.setAttribute('points',poly.map(p=>p.x+','+p.y).join(' '));
+   return {scale,door1,exit:at(a,.83),slideEdge:at(a,.01),secondStart:at(b,.05),runEnd:at(b,.98),land:at(c,.98),hide:at(c,.58)};
  }
  const setDoor=(d,p,k,s)=>{d.g.setAttribute('transform','translate('+p.x+' '+p.y+') scale('+s+')');const x=L(8,-2,smooth(k)),y=L(-29,-25,smooth(k));d.leaf.setAttribute('d','M-8 -29L'+x+' '+y+'V'+L(0,-3,smooth(k))+'L-8 0Z');d.knob.setAttribute('cx',L(4,-4,smooth(k)));d.light.setAttribute('opacity',String(.09+.16*k))};
  let progLast='';
@@ -58,21 +62,21 @@
      if(!start)start=now;
      if(!geometry)geometry=measure();
      if(geometry){
-      const g=geometry,s=g.scale,t=((now-start)/1000)%8.65;let pos,kind='idle',dir=-1,alpha=1,op1=0,op3=0,ground=null;
+      const g=geometry,s=g.scale,t=((now-start)/1000)%9.05;let pos,kind='idle',dir=-1,alpha=1,op1=0,doorAlpha=1,turn=0,behind=false;
       const segment=(a,b,lo,hi,kindName,ease=smooth)=>{let k=clamp((t-lo)/(hi-lo));kind=kindName;return mix(a,b,ease(k))};
-      if(t<.6){pos=g.door1;op1=smooth(t/.6);alpha=0}
-      else if(t<1.28){pos=segment(g.door1,g.exit,.6,1.28,'run');op1=1;alpha=smooth((t-.6)/.2)}
-      else if(t<1.78){pos=segment(g.exit,g.slideFrom,1.28,1.78,'run',x=>x);op1=1-smooth((t-1.28)/.5)}
-      else if(t<2.66){pos=segment(g.slideFrom,g.slideTo,1.78,2.66,'slide',x=>x*x);dir=1}
-      else if(t<2.9){pos=g.slideTo;kind='land';dir=-1}
-      else if(t<5.2){pos=segment(g.slideTo,g.runEnd,2.9,5.2,'run',x=>x);ground=pos}
-      else if(t<6.2){let k=clamp((t-5.2)/1);pos=mix(g.runEnd,g.land,k);pos.y-=Math.sin(k*Math.PI)*32*s;kind='jump';dir=1}
-      else if(t<6.42){pos=g.land;kind='land';dir=-1}
-      else if(t<7.15){pos=segment(g.land,g.enter,6.42,7.15,'run');op3=smooth((t-6.42)/.5)}
-      else if(t<7.8){pos=segment(g.enter,g.door3,7.15,7.8,'run');op3=1;alpha=1-smooth((t-7.42)/.38)}
-      else{pos=g.door3;alpha=0;op3=1-smooth((t-7.8)/.55)}
-      setDoor(doors[0],g.door1,op1,s);setDoor(doors[1],g.door3,op3,s);
-      person.setAttribute('transform','translate('+pos.x+' '+pos.y+') scale('+(s*dir)+' '+s+')');person.setAttribute('opacity',String(alpha));pose(kind,t*20,dir);
+      if(t<.55){pos=g.door1;op1=smooth(t/.55);doorAlpha=smooth(t/.18);alpha=0}
+      else if(t<1.13){pos=segment(g.door1,g.exit,.55,1.13,'run');op1=1;alpha=smooth((t-.55)/.18)}
+      else if(t<2.55){pos=segment(g.exit,g.slideEdge,1.13,2.55,'slide',x=>1-(1-x)*(1-x));op1=1-smooth((t-1.13)/.28);doorAlpha=1-smooth((t-1.13)/.38)}
+      else if(t<3.23){let k=clamp((t-2.55)/.68);pos=mix(g.slideEdge,g.secondStart,k);pos.y-=Math.sin(k*Math.PI)*18*s;kind='jump';dir=-1;doorAlpha=0}
+      else if(t<3.43){pos=g.secondStart;kind='land';dir=1;doorAlpha=0}
+      else if(t<5.91){pos=segment(g.secondStart,g.runEnd,3.43,5.91,'run',x=>x);dir=1;doorAlpha=0}
+      else if(t<6.89){let k=clamp((t-5.91)/.98);pos=mix(g.runEnd,g.land,k);pos.y-=Math.sin(k*Math.PI)*36*s;kind='jump';dir=1;turn=360*smooth(k);doorAlpha=0}
+      else if(t<7.09){pos=g.land;kind='land';dir=-1;doorAlpha=0;behind=true}
+      else if(t<8.5){pos=segment(g.land,g.hide,7.09,8.5,'run',x=>x);dir=-1;behind=true;doorAlpha=0;alpha=1-smooth((t-7.9)/.6)}
+      else{pos=g.hide;alpha=0;doorAlpha=0;behind=true}
+      setDoor(doors[0],g.door1,op1,s);doors[0].g.setAttribute('opacity',String(doorAlpha));
+      if(behind)personLayer.setAttribute('mask','url(#manifest-run-behind)');else personLayer.removeAttribute('mask');
+      person.setAttribute('transform','translate('+pos.x+' '+pos.y+') scale('+(s*dir)+' '+s+') rotate('+turn+' 0 -17)');person.setAttribute('opacity',String(alpha));pose(kind,t*20,dir);
       shadow.setAttribute('transform','translate('+pos.x+' '+(pos.y+2)+') scale('+s+')');shadow.setAttribute('opacity',String(alpha*(kind==='jump'?0:.18)));
       trail.setAttribute('transform','translate('+pos.x+' '+pos.y+') scale('+s*dir+' '+s+')');trail.style.opacity=kind==='slide'?'.32':'0';
      }
