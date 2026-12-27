@@ -12,6 +12,24 @@
    const marker=document.createElement('span');marker.className='manifest-punctuation';marker.textContent=match[0];span.textContent=text.slice(0,-match[0].length);span.append(marker);return marker;
  });
  const showGlyphs=(a=1,b=1)=>glyphs.forEach((n,i)=>{if(n)n.style.opacity=String(i?b:a)});
+ // Inline text runs preserve the original layout, readable text and punctuation anchors.
+ const copyRuns=rows.slice(0,2).map((row,i)=>{
+   const span=row.querySelector('[data-manifest-copy]');if(!span)return [];
+   const mark=glyphs[i],text=mark?span.textContent.slice(0,-mark.textContent.length):span.textContent;
+   const chars=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('zh',{granularity:'grapheme'}).segment(text)].map(v=>v.segment):Array.from(text);
+   const frag=document.createDocumentFragment(),nodes=chars.map(char=>{const n=document.createElement('span');n.className='manifest-letter';n.textContent=char;frag.append(n);return n});
+   span.replaceChildren(frag);if(mark)span.append(mark);return nodes;
+ });
+ const notes=rows[2].querySelector('[data-manifest-copy]');
+ const opacity=(n,value)=>{if(!n)return;const v=String(Math.round(value*1000)/1000);if(n.style.opacity!==v)n.style.opacity=v};
+ const showCopy=(first=1,second=1,third=1,out=1)=>{
+   for(const [i,nodes] of copyRuns.entries()){
+     const progress=i?second:first;
+     nodes.forEach((n,j)=>opacity(n,out*smooth((progress*(nodes.length+1.6)-j)/2.6)));
+   }
+   opacity(notes,third*out);
+ };
+ const restoreCopy=()=>{showCopy();showGlyphs()};
  const anchors=rows.map(row=>['left','right'].map(edge=>{const n=document.createElement('i');n.className='manifest-run-anchor';n.dataset.edge=edge;n.setAttribute('aria-hidden','true');row.append(n);return n}));
  const corners=['tl','tr','br','bl'].map((where,i)=>{const n=document.createElement('i');n.setAttribute('aria-hidden','true');n.style.cssText='position:absolute;pointer-events:none;width:0;height:0;'+(where[0]==='t'?'top:0;':'bottom:0;')+(where[1]==='l'?'left:0;':'right:0;');rows[1].append(n);return n});
  const svg=el('svg',{class:'manifest-runner','aria-hidden':'true',focusable:'false',preserveAspectRatio:'none'},surface);
@@ -102,12 +120,12 @@
    frame=0;if(!visible||document.hidden||reduced.matches)return;
    const defaultLayout=Number(surface.dataset.progress||0)<.045&&!surface.hasAttribute('data-flat');
    svg.toggleAttribute('data-paused',!defaultLayout);
-   if(!defaultLayout){start=0;geometry=null;showGlyphs()}
+   if(!defaultLayout){start=0;geometry=null;restoreCopy()}
    else{
      if(!start)start=now;
      if(!geometry)geometry=measure();
      if(geometry){
-      const g=geometry,s=g.scale,t=((now-start)/1000)%14.40;let pos,kind='idle',dir=-1,alpha=1,op1=0,doorAlpha=1,turn=0,behind=false,actionProgress=0,boardP=null,boardK=1,boardRot=0,boardMorph=0,ballP=null,ballK=1,ballMorph=0,ballRot=0;
+      const g=geometry,s=g.scale,t=((now-start)/1000)%16.6;let pos,kind='idle',dir=-1,alpha=1,op1=0,doorAlpha=1,turn=0,behind=false,actionProgress=0,boardP=null,boardK=1,boardRot=0,boardMorph=0,ballP=null,ballK=1,ballMorph=0,ballRot=0;
       const segment=(a,b,lo,hi,kindName,ease=smooth)=>{let k=clamp((t-lo)/(hi-lo));kind=kindName;return mix(a,b,ease(k))};
       const arc=(a,b,k,h)=>{const v=mix(a,b,k);v.y-=Math.sin(Math.PI*k)*h;return v};
       const offset=(p,x,y,d=dir,rot=0)=>{let q=rot*Math.PI/180,rx=x*Math.cos(q)-(y+17)*Math.sin(q),ry=x*Math.sin(q)+(y+17)*Math.cos(q)-17;return{x:p.x+rx*s*d,y:p.y+ry*s}};
@@ -158,7 +176,12 @@
       else if(t<13.50){pos=mix(g.land,g.hide,smooth((t-11.68)/1.4));kind='run';dir=-1;behind=true;doorAlpha=0;commaShow=1;periodShow=1;alpha=1-smooth((t-12.16)/.8)}
       else{pos=g.hide;alpha=0;doorAlpha=0;behind=true;commaShow=1;periodShow=1}
       // At the exact target, crossfade the prop into the original typographic glyph.
-      showGlyphs(glyphs[0]?commaShow:1,glyphs[1]?periodShow:1);
+      const first=clamp((t-2.42)/1.98),second=clamp((t-5.72)/2.70),third=smooth((t-5.40)/.85);
+      // Complete the sentence before gently clearing it for the next performance.
+      const textOut=1-smooth((t-16.10)/.50);
+      showCopy(first,second,third,textOut);
+      showGlyphs((glyphs[0]?commaShow:1)*textOut,(glyphs[1]?periodShow:1)*textOut);
+      svg.dataset.copyFirst=String(first.toFixed(3));svg.dataset.copySecond=String(second.toFixed(3));svg.dataset.copyNotes=String(third.toFixed(3));svg.dataset.copyOut=String(textOut.toFixed(3));
       if(boardP){board.setAttribute('transform','translate('+boardP.x+' '+(boardP.y-3*s)+') scale('+s*boardK+') rotate('+boardRot+')');board.setAttribute('opacity',String(1-commaShow));deck.setAttribute('opacity',String(1-boardMorph));wheels.setAttribute('opacity',String(1-boardMorph));curl.setAttribute('opacity',String(boardMorph));}else board.setAttribute('opacity','0');
       if(ballP){ball.setAttribute('transform','translate('+ballP.x+' '+ballP.y+') scale('+s*ballK+') rotate('+ballRot+')');ball.setAttribute('opacity',String(1-periodShow));ballShell.setAttribute('fill-opacity',String(1-ballMorph));seam.setAttribute('opacity',String(1-ballMorph));}else ball.setAttribute('opacity','0');
       svg.dataset.phase=kind;svg.dataset.comma=String(commaShow.toFixed(2));svg.dataset.period=String(periodShow.toFixed(2));
@@ -171,7 +194,7 @@
    }
    frame=requestAnimationFrame(tick);
  }
- function schedule(){if(frame)cancelAnimationFrame(frame);frame=0;start=0;geometry=null;if(visible&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick);else{svg.setAttribute('data-paused','');showGlyphs()}}
+ function schedule(){if(frame)cancelAnimationFrame(frame);frame=0;start=0;geometry=null;if(visible&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick);else{svg.setAttribute('data-paused','');restoreCopy()}}
  if('IntersectionObserver'in window){new IntersectionObserver(es=>{visible=es[0].isIntersecting;schedule()},{threshold:.08}).observe(surface)}else{visible=true;schedule()}
  if('ResizeObserver'in window)new ResizeObserver(()=>{geometry=null}).observe(surface);
  const mo=new MutationObserver(()=>{geometry=null});mo.observe(surface,{attributes:true,attributeFilter:['data-flat']});
