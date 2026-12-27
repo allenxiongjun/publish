@@ -133,7 +133,7 @@
       let commaShow=0,periodShow=0;
       if(t<.55){pos=g.door1;op1=smooth(t/.55);doorAlpha=smooth(t/.18);alpha=0}
       else if(t<1.10){pos=segment(g.door1,g.exit,.55,1.10,'run');op1=1;alpha=smooth((t-.55)/.18)}
-      else if(t<1.90){pos=g.exit;kind='look';dir=t<1.36?1:t<1.63?-1:1;op1=1-smooth((t-1.10)/.28);doorAlpha=1-smooth((t-1.10)/.38)}
+      else if(t<1.90){pos=g.exit;kind='look';dir=t<1.50?1:-1;op1=1-smooth((t-1.10)/.28);doorAlpha=1-smooth((t-1.10)/.38)}
       else if(t<2.42){pos=g.exit;kind='land';dir=-1;doorAlpha=0;let k=smooth((t-1.90)/.52);boardP=offset(pos,L(8,0,k),L(-20,0,k));boardK=L(.12,1,k);boardRot=L(-70,0,k)}
       else if(t<3.74){let k=clamp((t-2.42)/1.32);pos=mix(g.exit,g.slideEdge,k*k*(3-2*k));kind='skate';dir=-1;doorAlpha=0;boardP=pos}
       else if(t<4.40){let k=clamp((t-3.74)/.66);pos=arc(g.slideEdge,g.secondStart,k,20*s);kind='jump';dir=-1;doorAlpha=0;boardP=pos;boardRot=-10*Math.sin(Math.PI*k)}
@@ -176,7 +176,7 @@
       else if(t<13.50){pos=mix(g.land,g.hide,smooth((t-11.68)/1.4));kind='run';dir=-1;behind=true;doorAlpha=0;commaShow=1;periodShow=1;alpha=1-smooth((t-12.16)/.8)}
       else{pos=g.hide;alpha=0;doorAlpha=0;behind=true;commaShow=1;periodShow=1}
       // At the exact target, crossfade the prop into the original typographic glyph.
-      const first=clamp((t-2.42)/1.98),second=clamp((t-5.72)/2.70),third=smooth((t-5.40)/.85);
+      const first=clamp((t-2.42)/1.98),second=clamp((t-5.72)/2.70),third=smooth((t-12.62)/.72);
       // Complete the sentence before gently clearing it for the next performance.
       const textOut=1-smooth((t-16.10)/.50);
       showCopy(first,second,third,textOut);
