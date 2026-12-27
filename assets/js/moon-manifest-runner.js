@@ -39,6 +39,9 @@
  const board=el('g',{class:'runner-board','opacity':0},svg);
  const deck=el('path',{d:'M-15 -3Q-13 0 0 0T15 -3',fill:'none',stroke:'currentColor','stroke-width':2.5,'stroke-linecap':'round'},board);
  const wheels=el('g',{fill:'currentColor'},board);el('circle',{cx:-8,cy:3,r:2.4},wheels);el('circle',{cx:8,cy:3,r:2.4},wheels);
+ // Small, short-lived friction sparks trail behind the rear wheel during the brake.
+ const sparks=el('g',{class:'runner-brake-sparks',opacity:0,'stroke-linecap':'round',fill:'none'},svg);
+ const sparkPaths=Array.from({length:5},(_,i)=>el('path',{stroke:i%2?'#d99a49':'#f0b85b','stroke-width':i%2?1.2:1.5},sparks));
  const curl=el('path',{d:'M-2 -3C3 -4 4 2 0 4L-3 7Q1 3 -2 2Z',fill:'currentColor',opacity:0},board);
  const ball=el('g',{class:'runner-ball',opacity:0},svg);
  const ballShell=el('circle',{r:5.2,fill:'currentColor','stroke':'currentColor','stroke-width':1.2},ball);
@@ -53,15 +56,21 @@
  const shadow=el('ellipse',{rx:10,ry:1.3,fill:'currentColor',opacity:.18},personLayer);
  function L(a,b,t){return a+(b-a)*t}const clamp=t=>Math.max(0,Math.min(1,t)),smooth=t=>{t=clamp(t);return t*t*(3-2*t)},mix=(a,b,t)=>({x:L(a.x,b.x,t),y:L(a.y,b.y,t)});
  const line=(p,q,r)=>'M'+p[0]+' '+p[1]+'L'+q[0]+' '+q[1]+'L'+r[0]+' '+r[1];
- function pose(kind,phase,dir,reach=19){
+ function pose(kind,phase,dir,reach=19,tilt=0){
    let lean=0,hip=[0,-15],shoulder=[0,-27],a1,a2,b1,b2;
    if(kind==='run'){
     lean=3;hip=[0,-15];shoulder=[3,-27];
     let k=Math.sin(phase),j=Math.cos(phase),front=Math.max(0,j),back=Math.max(0,-j);
     a1=[[-6*k,-7-4*front],[-10*k,-2-6*front]];a2=[[6*k,-7-4*back],[10*k,-2-6*back]];
     b1=[[3-7*k,-21],[3-10*k,-16]];b2=[[3+7*k,-21],[3+10*k,-16]];
-   }else if(kind==='skate'){
-    hip=[0,-12];shoulder=[-5,-25];a1=[[8,-7],[9,0]];a2=[[-8,-7],[-9,0]];b1=[[2,-19],[14,-22]];b2=[[-12,-20],[-19,-25]];
+   }else if(kind==='skate'||kind==='brake'||kind==='boardjump'){
+    const brake=clamp(tilt/26),jump=kind==='boardjump'?Math.sin(Math.PI*clamp(phase)):0;
+    hip=[-3*brake,-12-2*jump];shoulder=[-5-5*brake,-25+2*brake-2*jump];
+    // Follow the tilted deck with both feet; the rear wheel is the pivot.
+    const q=tilt*Math.PI/180,foot=x=>{const bx=x*dir-8,by=-6;return [(8+bx*Math.cos(q)-by*Math.sin(q))*dir,6+bx*Math.sin(q)+by*Math.cos(q)]};
+    const f1=foot(9),f2=foot(-9);
+    a1=[[8-3*brake,-7-2*jump],f1];a2=[[-8,-7-2*jump],f2];
+    b1=[[2,-19],[14,-22-4*jump]];b2=[[-12,-20],[-19,-25-3*jump]];
    }else if(kind==='carry'){
     hip=[0,-15];shoulder=[2,-27];a1=[[7,-7],[9,-1]];a2=[[-5,-7],[-7,-1]];b1=[[9,-21],[12,-17]];b2=[[3,-20],[11,-17]];
    }else if(kind==='flipcarry'){
@@ -125,7 +134,7 @@
      if(!start)start=now;
      if(!geometry)geometry=measure();
      if(geometry){
-      const g=geometry,s=g.scale,t=((now-start)/1000)%16.6;let pos,kind='idle',dir=-1,alpha=1,op1=0,doorAlpha=1,turn=0,behind=false,actionProgress=0,boardP=null,boardK=1,boardRot=0,boardMorph=0,ballP=null,ballK=1,ballMorph=0,ballRot=0;
+      const g=geometry,s=g.scale,t=((now-start)/1000)%16.6;let pos,kind='idle',dir=-1,alpha=1,op1=0,doorAlpha=1,turn=0,behind=false,actionProgress=0,boardP=null,boardK=1,boardRot=0,boardMorph=0,ballP=null,ballK=1,ballMorph=0,ballRot=0,sparkStrength=0,skateDistance=0;
       const segment=(a,b,lo,hi,kindName,ease=smooth)=>{let k=clamp((t-lo)/(hi-lo));kind=kindName;return mix(a,b,ease(k))};
       const arc=(a,b,k,h)=>{const v=mix(a,b,k);v.y-=Math.sin(Math.PI*k)*h;return v};
       const offset=(p,x,y,d=dir,rot=0)=>{let q=rot*Math.PI/180,rx=x*Math.cos(q)-(y+17)*Math.sin(q),ry=x*Math.sin(q)+(y+17)*Math.cos(q)-17;return{x:p.x+rx*s*d,y:p.y+ry*s}};
@@ -135,8 +144,22 @@
       else if(t<1.10){pos=segment(g.door1,g.exit,.55,1.10,'run');op1=1;alpha=smooth((t-.55)/.18)}
       else if(t<1.90){pos=g.exit;kind='look';dir=t<1.50?1:-1;op1=1-smooth((t-1.10)/.28);doorAlpha=1-smooth((t-1.10)/.38)}
       else if(t<2.42){pos=g.exit;kind='land';dir=-1;doorAlpha=0;let k=smooth((t-1.90)/.52);boardP=offset(pos,L(8,0,k),L(-20,0,k));boardK=L(.12,1,k);boardRot=L(-70,0,k)}
-      else if(t<3.74){let k=clamp((t-2.42)/1.32);pos=mix(g.exit,g.slideEdge,k*k*(3-2*k));kind='skate';dir=-1;doorAlpha=0;boardP=pos}
-      else if(t<4.40){let k=clamp((t-3.74)/.66);pos=arc(g.slideEdge,g.secondStart,k,20*s);kind='jump';dir=-1;doorAlpha=0;boardP=pos;boardRot=-10*Math.sin(Math.PI*k)}
+      else if(t<3.74){
+        // Accelerate over the first two-thirds of the distance; decelerate
+        // over the remaining third, with matched peak speed and zero end speed.
+        const k=clamp((t-2.42)/1.25),cut=2/3;
+        skateDistance=k<=cut?1.5*k*k:1-3*(1-k)*(1-k);
+        const braking=clamp((k-cut)/(1-cut));
+        pos=mix(g.exit,g.slideEdge,skateDistance);kind=k<cut?'skate':'brake';dir=-1;doorAlpha=0;boardP=pos;
+        boardRot=26*smooth(braking/.38);
+        sparkStrength=k<cut||k>=1?0:smooth(braking/.12)*(1-smooth((braking-.38)/.62));
+      }
+      else if(t<4.40){
+        let k=clamp((t-3.74)/.66);pos=arc(g.slideEdge,g.secondStart,k,20*s);
+        kind='boardjump';dir=-1;doorAlpha=0;boardP=pos;
+        boardRot=26*(1-smooth(k/.60))-8*Math.sin(Math.PI*k);
+        actionProgress=k;skateDistance=1;
+      }
       else if(t<4.64){pos=g.secondStart;kind='land';dir=1;doorAlpha=0;boardP=pos}
       else if(t<5.40){pos=g.secondStart;kind='carry';dir=1;doorAlpha=0;let k=clamp((t-4.64)/.76);boardP=arc(g.secondStart,g.comma,smooth(k),36*s);boardRot=300*k;boardK=L(1,.55,smooth(k));boardMorph=smooth((k-.70)/.30);commaShow=smooth((k-.84)/.16)}
       else if(t<5.72){pos=g.secondStart;kind='carry';dir=1;doorAlpha=0;commaShow=1;let k=smooth((t-5.40)/.32);ballP=offset(pos,L(10,18,k),L(-17,-6,k));ballK=L(.2,1,k)}
@@ -182,14 +205,24 @@
       showCopy(first,second,third,textOut);
       showGlyphs((glyphs[0]?commaShow:1)*textOut,(glyphs[1]?periodShow:1)*textOut);
       svg.dataset.copyFirst=String(first.toFixed(3));svg.dataset.copySecond=String(second.toFixed(3));svg.dataset.copyNotes=String(third.toFixed(3));svg.dataset.copyOut=String(textOut.toFixed(3));
-      if(boardP){board.setAttribute('transform','translate('+boardP.x+' '+(boardP.y-3*s)+') scale('+s*boardK+') rotate('+boardRot+')');board.setAttribute('opacity',String(1-commaShow));deck.setAttribute('opacity',String(1-boardMorph));wheels.setAttribute('opacity',String(1-boardMorph));curl.setAttribute('opacity',String(boardMorph));}else board.setAttribute('opacity','0');
+      if(boardP){board.setAttribute('transform','translate('+boardP.x+' '+(boardP.y-3*s)+') scale('+s*boardK+') rotate('+boardRot+(['brake','boardjump'].includes(kind)?' 8 3':'')+')');board.setAttribute('opacity',String(1-commaShow));deck.setAttribute('opacity',String(1-boardMorph));wheels.setAttribute('opacity',String(1-boardMorph));curl.setAttribute('opacity',String(boardMorph));}else board.setAttribute('opacity','0');
+      sparks.setAttribute('transform','translate('+(pos.x+8*s)+' '+pos.y+') scale('+s+')');
+      sparks.setAttribute('opacity',String(sparkStrength.toFixed(3)));
+      if(sparkStrength>0)sparkPaths.forEach((path,i)=>{
+        const v=(t*12+i*.21)%1,x=2+v*(8+i*2),y=-v*(1.5+i*.8);
+        path.setAttribute('d','M'+x+' '+y+'l'+(3+i*.7)+' '+(-1.4-i*.35));
+        path.setAttribute('opacity',String((1-v)*(.75+i*.05)));
+      });
+      svg.dataset.skateDistance=String(skateDistance.toFixed(4));
+      svg.dataset.boardTilt=String(boardRot.toFixed(2));
+      svg.dataset.sparks=String(sparkStrength.toFixed(3));
       if(ballP){ball.setAttribute('transform','translate('+ballP.x+' '+ballP.y+') scale('+s*ballK+') rotate('+ballRot+')');ball.setAttribute('opacity',String(1-periodShow));ballShell.setAttribute('fill-opacity',String(1-ballMorph));seam.setAttribute('opacity',String(1-ballMorph));}else ball.setAttribute('opacity','0');
       svg.dataset.phase=kind;svg.dataset.comma=String(commaShow.toFixed(2));svg.dataset.period=String(periodShow.toFixed(2));
       setDoor(doors[0],g.door1,op1,s);doors[0].g.setAttribute('opacity',String(doorAlpha));
       if(behind)personLayer.setAttribute('mask','url(#manifest-run-behind)');else personLayer.removeAttribute('mask');
-      person.setAttribute('transform','translate('+pos.x+' '+(pos.y-(boardP&&t>=2.42&&t<4.64?6*s:0))+') scale('+(s*dir)+' '+s+') rotate('+turn+' 0 -17)');person.setAttribute('opacity',String(alpha));pose(kind,['windup','strike','follow'].includes(kind)?actionProgress:t*20,dir,g.kickDistance);
-      shadow.setAttribute('transform','translate('+pos.x+' '+(pos.y+2)+') scale('+s+')');shadow.setAttribute('opacity',String(alpha*(kind==='jump'?0:.18)));
-      trail.setAttribute('transform','translate('+pos.x+' '+pos.y+') scale('+s*dir+' '+s+')');trail.style.opacity=kind==='skate'?'.32':'0';
+      person.setAttribute('transform','translate('+pos.x+' '+(pos.y-(boardP&&t>=2.42&&t<4.64?6*s:0))+') scale('+(s*dir)+' '+s+') rotate('+turn+' 0 -17)');person.setAttribute('opacity',String(alpha));pose(kind,['windup','strike','follow','boardjump'].includes(kind)?actionProgress:t*20,dir,g.kickDistance,boardRot);
+      shadow.setAttribute('transform','translate('+pos.x+' '+(pos.y+2)+') scale('+s+')');shadow.setAttribute('opacity',String(alpha*(['jump','boardjump'].includes(kind)?0:.18)));
+      trail.setAttribute('transform','translate('+pos.x+' '+pos.y+') scale('+s*dir+' '+s+')');trail.style.opacity=kind==='skate'?String(.10+.22*Math.sqrt(skateDistance/(2/3))):'0';
      }
    }
    frame=requestAnimationFrame(tick);
