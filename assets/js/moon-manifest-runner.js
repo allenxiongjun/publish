@@ -48,7 +48,7 @@
     hip=[0,-15];shoulder=[2,-27];a1=[[7,-7],[9,-1]];a2=[[-5,-7],[-7,-1]];b1=[[9,-21],[12,-17]];b2=[[3,-20],[11,-17]];
    }else if(kind==='flipcarry'){
     hip=[0,-14];shoulder=[2,-25];a1=[[8,-10],[5,-19]];a2=[[-7,-10],[-4,-19]];b1=[[8,-20],[11,-17]];b2=[[3,-20],[11,-17]];
-   }else if(kind==='kick'){
+   }else if(kind==='kick'||kind==='dribblekick'){
     hip=[0,-14];shoulder=[-2,-28];a1=[[11,-8],[22,-10]];a2=[[-5,-7],[-6,0]];b1=[[0,-21],[10,-22]];b2=[[-10,-23],[-13,-19]];
    }else if(kind==='peek'){
     hip=[0,-13];shoulder=[7,-24];a1=[[4,-6],[6,0]];a2=[[-3,-6],[-6,0]];b1=[[13,-18],[16,-13]];b2=[[2,-18],[4,-13]];
@@ -99,7 +99,7 @@
      if(!start)start=now;
      if(!geometry)geometry=measure();
      if(geometry){
-      const g=geometry,s=g.scale,t=((now-start)/1000)%13.35;let pos,kind='idle',dir=-1,alpha=1,op1=0,doorAlpha=1,turn=0,behind=false,boardP=null,boardK=1,boardRot=0,boardMorph=0,ballP=null,ballK=1,ballMorph=0,ballRot=0;
+      const g=geometry,s=g.scale,t=((now-start)/1000)%13.85;let pos,kind='idle',dir=-1,alpha=1,op1=0,doorAlpha=1,turn=0,behind=false,boardP=null,boardK=1,boardRot=0,boardMorph=0,ballP=null,ballK=1,ballMorph=0,ballRot=0;
       const segment=(a,b,lo,hi,kindName,ease=smooth)=>{let k=clamp((t-lo)/(hi-lo));kind=kindName;return mix(a,b,ease(k))};
       const arc=(a,b,k,h)=>{const v=mix(a,b,k);v.y-=Math.sin(Math.PI*k)*h;return v};
       const offset=(p,x,y,d=dir,rot=0)=>{let q=rot*Math.PI/180,rx=x*Math.cos(q)-(y+17)*Math.sin(q),ry=x*Math.sin(q)+(y+17)*Math.cos(q)-17;return{x:p.x+rx*s*d,y:p.y+ry*s}};
@@ -114,14 +114,24 @@
       else if(t<4.64){pos=g.secondStart;kind='land';dir=1;doorAlpha=0;boardP=pos}
       else if(t<5.40){pos=g.secondStart;kind='carry';dir=1;doorAlpha=0;let k=clamp((t-4.64)/.76);boardP=arc(g.secondStart,g.comma,smooth(k),36*s);boardRot=300*k;boardK=L(1,.55,smooth(k));boardMorph=smooth((k-.70)/.30);commaShow=smooth((k-.84)/.16)}
       else if(t<5.72){pos=g.secondStart;kind='carry';dir=1;doorAlpha=0;commaShow=1;let k=smooth((t-5.40)/.32);ballP=offset(pos,L(10,18,k),L(-17,-6,k));ballK=L(.2,1,k)}
-      else if(t<7.92){let k=clamp((t-5.72)/2.20);pos=mix(g.secondStart,g.runEnd,k);kind='run';dir=1;doorAlpha=0;commaShow=1;let lead=Math.min(1,k+.055);ballP=mix(g.secondStart,g.ballEdge,lead);ballP.y-=6*s+Math.abs(Math.sin(k*Math.PI*7))*9*s*(1-smooth((k-.85)/.15));ballRot=720*k}
-      else if(t<8.47){pos=g.runEnd;kind='peek';dir=1;doorAlpha=0;commaShow=1;ballP=lift(g.ballEdge,-6)}
-      else if(t<8.82){pos=g.runEnd;kind='carry';dir=1;doorAlpha=0;commaShow=1;let k=smooth((t-8.47)/.35);ballP=mix(lift(g.ballEdge,-6),offset(pos,11,-17),k)}
-      else if(t<9.80){let k=clamp((t-8.82)/.98);pos=arc(g.runEnd,g.land,k,36*s);kind='flipcarry';dir=1;turn=360*smooth(k);doorAlpha=0;commaShow=1;ballP=offset(pos,11,-17,dir,turn)}
-      else if(t<10.22){pos=g.land;kind='carry';dir=-1;doorAlpha=0;commaShow=1;let k=smooth((t-9.80)/.42);ballP=offset(pos,L(11,g.kickDistance,k),L(-17,-6,k))}
-      else if(t<10.57){pos=g.land;kind='kick';dir=-1;doorAlpha=0;commaShow=1;ballP=offset(pos,g.kickDistance,-6)}
-      else if(t<11.67){let k=clamp((t-10.57)/1.1);pos=t<10.79?g.land:mix(g.land,g.hide,smooth((t-10.79)/1.4));kind=t<10.79?'kick':'run';dir=-1;behind=t>10.83;doorAlpha=0;commaShow=1;ballP=arc(offset(g.land,g.kickDistance,-6,-1),g.period,smooth(k),36*s);ballK=L(1,.68,smooth(k));ballRot=540*k;ballMorph=smooth((k-.74)/.26);periodShow=smooth((k-.84)/.16);alpha=1-smooth((t-11.27)/.8)}
-      else if(t<12.55){pos=mix(g.land,g.hide,smooth((t-10.79)/1.4));kind='run';dir=-1;behind=true;doorAlpha=0;commaShow=1;periodShow=1;alpha=1-smooth((t-11.27)/.8)}
+      else if(t<8.42){
+        // Three distinct touches: extend the kicking leg, let the ball roll ahead,
+        // then catch it again. The last touch stops the ball at the real cliff edge.
+        const total=clamp((t-5.72)/2.70)*3,n=Math.min(2,Math.floor(total)),u=total-n;
+        const a=mix(g.secondStart,g.runEnd,n/3),b=mix(g.secondStart,g.runEnd,(n+1)/3);
+        const contact=p=>offset(p,19,-6,1);
+        const ba=contact(a),bb=n===2?lift(g.ballEdge,-6):contact(b);
+        const roll=1-(1-u)*(1-u),catchup=smooth((u-.16)/.84);
+        pos=mix(a,b,catchup);kind=u<.17?'dribblekick':'run';dir=1;doorAlpha=0;commaShow=1;
+        ballP=mix(ba,bb,roll);ballP.y-=Math.sin(Math.PI*clamp(u/.55))*4*s;ballRot=(n+roll)*360;
+      }
+      else if(t<8.97){pos=g.runEnd;kind='peek';dir=1;doorAlpha=0;commaShow=1;ballP=lift(g.ballEdge,-6)}
+      else if(t<9.32){pos=g.runEnd;kind='carry';dir=1;doorAlpha=0;commaShow=1;let k=smooth((t-8.97)/.35);ballP=mix(lift(g.ballEdge,-6),offset(pos,11,-17),k)}
+      else if(t<10.30){let k=clamp((t-9.32)/.98);pos=arc(g.runEnd,g.land,k,36*s);kind='flipcarry';dir=1;turn=360*smooth(k);doorAlpha=0;commaShow=1;ballP=offset(pos,11,-17,dir,turn)}
+      else if(t<10.72){pos=g.land;kind='carry';dir=-1;doorAlpha=0;commaShow=1;let k=smooth((t-10.30)/.42);ballP=offset(pos,L(11,g.kickDistance,k),L(-17,-6,k))}
+      else if(t<11.07){pos=g.land;kind='kick';dir=-1;doorAlpha=0;commaShow=1;ballP=offset(pos,g.kickDistance,-6)}
+      else if(t<12.17){let k=clamp((t-11.07)/1.1);pos=t<11.29?g.land:mix(g.land,g.hide,smooth((t-11.29)/1.4));kind=t<11.29?'kick':'run';dir=-1;behind=t>11.33;doorAlpha=0;commaShow=1;ballP=arc(offset(g.land,g.kickDistance,-6,-1),g.period,smooth(k),36*s);ballK=L(1,.68,smooth(k));ballRot=540*k;ballMorph=smooth((k-.74)/.26);periodShow=smooth((k-.84)/.16);alpha=1-smooth((t-11.77)/.8)}
+      else if(t<13.05){pos=mix(g.land,g.hide,smooth((t-11.29)/1.4));kind='run';dir=-1;behind=true;doorAlpha=0;commaShow=1;periodShow=1;alpha=1-smooth((t-11.77)/.8)}
       else{pos=g.hide;alpha=0;doorAlpha=0;behind=true;commaShow=1;periodShow=1}
       // At the exact target, crossfade the prop into the original typographic glyph.
       showGlyphs(glyphs[0]?commaShow:1,glyphs[1]?periodShow:1);
