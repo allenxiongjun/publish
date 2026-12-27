@@ -50,6 +50,8 @@
     hip=[0,-14];shoulder=[2,-25];a1=[[8,-10],[5,-19]];a2=[[-7,-10],[-4,-19]];b1=[[8,-20],[11,-17]];b2=[[3,-20],[11,-17]];
    }else if(kind==='kick'){
     hip=[0,-14];shoulder=[-2,-28];a1=[[11,-8],[22,-10]];a2=[[-5,-7],[-6,0]];b1=[[0,-21],[10,-22]];b2=[[-10,-23],[-13,-19]];
+   }else if(kind==='peek'){
+    hip=[0,-13];shoulder=[7,-24];a1=[[4,-6],[6,0]];a2=[[-3,-6],[-6,0]];b1=[[13,-18],[16,-13]];b2=[[2,-18],[4,-13]];
    }else if(kind==='look'){
     hip=[0,-15];shoulder=[0,-27];a1=[[3,-7],[5,0]];a2=[[-3,-7],[-5,0]];b1=[[6,-24],[8,-31]];b2=[[-4,-20],[-5,-16]];
    }else if(kind==='slide'){
@@ -61,7 +63,7 @@
    }else{
     a1=[[3,-7],[4,0]];a2=[[-3,-7],[-4,0]];b1=[[5,-20],[7,-15]];b2=[[-5,-20],[-7,-15]];
    }
-   torso.setAttribute('d','M'+shoulder.join(' ')+'L'+hip.join(' '));head.setAttribute('cx',shoulder[0]);head.setAttribute('cy',shoulder[1]-6.4);eye.setAttribute('cx',shoulder[0]+2.5);eye.setAttribute('cy',shoulder[1]-7.8);
+   torso.setAttribute('d','M'+shoulder.join(' ')+'L'+hip.join(' '));head.setAttribute('cx',shoulder[0]);head.setAttribute('cy',shoulder[1]-6.4);eye.setAttribute('cx',shoulder[0]+2.5);eye.setAttribute('cy',shoulder[1]-(kind==='peek'?4.7:7.8));
    [legFront,legBack].forEach((e,i)=>e.setAttribute('d',line(hip,...(i?a2:a1))));
    [armFront,armBack].forEach((e,i)=>e.setAttribute('d',line(shoulder,...(i?b2:b1))));
    armBack.setAttribute('opacity','.72');legBack.setAttribute('opacity','.72');
@@ -73,10 +75,18 @@
    svg.setAttribute('viewBox','0 0 '+w+' '+h);
    const [a,b,c]=anchors.map(pair=>pair.map(relative));
    const at=(row,t)=>mix(row[0],row[1],t);
-   const door1=at(a,.95),poly=corners.map(relative);
+   const poly=corners.map(relative);
+   // Edge distances are in actual rendered pixels, not fractional card widths.
+   const inset=(row,dist,fromRight=false)=>at(row,clamp(fromRight?1-dist/Math.max(1,row[1].x-row[0].x):dist/Math.max(1,row[1].x-row[0].x)));
+   const door1=inset(a,24*scale,true),exit=inset(a,43*scale,true);
+   // Find the midpoint of the visible top edge of the third card, outside the second.
+   const exposedLeft=Math.max(c[0].x,poly[1].x,poly[2].x);
+   const exposedWidth=Math.max(0,c[1].x-exposedLeft);
+   const land=at(c,clamp((exposedLeft+exposedWidth*.56-c[0].x)/Math.max(1,c[1].x-c[0].x)));
+   const kickDistance=Math.max(5,Math.min(19,(exposedWidth*.56-5)/scale));
    mask.setAttribute('width',w);mask.setAttribute('height',h);maskGround.setAttribute('width',w);maskGround.setAttribute('height',h);occluder.setAttribute('points',poly.map(p=>p.x+','+p.y).join(' '));
    const target=(n,fallback)=>{if(!n)return fallback;const r=n.getBoundingClientRect();return{x:r.left-s.left+r.width*.38,y:r.top-s.top+r.height*.76}};
-   return {scale,door1,exit:at(a,.83),slideEdge:at(a,.01),secondStart:at(b,.05),runEnd:at(b,.92),land:at(c,.98),hide:at(c,.58),comma:target(glyphs[0],at(a,.70)),period:target(glyphs[1],at(b,.60))};
+   return {scale,door1,exit,slideEdge:inset(a,8*scale),secondStart:inset(b,12*scale),runEnd:inset(b,10*scale,true),ballEdge:inset(b,4*scale,true),land,kickDistance,hide:at(c,.58),comma:target(glyphs[0],at(a,.70)),period:target(glyphs[1],at(b,.60))};
  }
  const setDoor=(d,p,k,s)=>{d.g.setAttribute('transform','translate('+p.x+' '+p.y+') scale('+s+')');const x=L(8,-2,smooth(k)),y=L(-29,-25,smooth(k));d.leaf.setAttribute('d','M-8 -29L'+x+' '+y+'V'+L(0,-3,smooth(k))+'L-8 0Z');d.knob.setAttribute('cx',L(4,-4,smooth(k)));d.light.setAttribute('opacity',String(.09+.16*k))};
  let progLast='';
@@ -89,7 +99,7 @@
      if(!start)start=now;
      if(!geometry)geometry=measure();
      if(geometry){
-      const g=geometry,s=g.scale,t=((now-start)/1000)%12.8;let pos,kind='idle',dir=-1,alpha=1,op1=0,doorAlpha=1,turn=0,behind=false,boardP=null,boardK=1,boardRot=0,boardMorph=0,ballP=null,ballK=1,ballMorph=0,ballRot=0;
+      const g=geometry,s=g.scale,t=((now-start)/1000)%13.35;let pos,kind='idle',dir=-1,alpha=1,op1=0,doorAlpha=1,turn=0,behind=false,boardP=null,boardK=1,boardRot=0,boardMorph=0,ballP=null,ballK=1,ballMorph=0,ballRot=0;
       const segment=(a,b,lo,hi,kindName,ease=smooth)=>{let k=clamp((t-lo)/(hi-lo));kind=kindName;return mix(a,b,ease(k))};
       const arc=(a,b,k,h)=>{const v=mix(a,b,k);v.y-=Math.sin(Math.PI*k)*h;return v};
       const offset=(p,x,y,d=dir,rot=0)=>{let q=rot*Math.PI/180,rx=x*Math.cos(q)-(y+17)*Math.sin(q),ry=x*Math.sin(q)+(y+17)*Math.cos(q)-17;return{x:p.x+rx*s*d,y:p.y+ry*s}};
@@ -104,13 +114,14 @@
       else if(t<4.64){pos=g.secondStart;kind='land';dir=1;doorAlpha=0;boardP=pos}
       else if(t<5.40){pos=g.secondStart;kind='carry';dir=1;doorAlpha=0;let k=clamp((t-4.64)/.76);boardP=arc(g.secondStart,g.comma,smooth(k),36*s);boardRot=300*k;boardK=L(1,.55,smooth(k));boardMorph=smooth((k-.70)/.30);commaShow=smooth((k-.84)/.16)}
       else if(t<5.72){pos=g.secondStart;kind='carry';dir=1;doorAlpha=0;commaShow=1;let k=smooth((t-5.40)/.32);ballP=offset(pos,L(10,18,k),L(-17,-6,k));ballK=L(.2,1,k)}
-      else if(t<7.92){let k=clamp((t-5.72)/2.20);pos=mix(g.secondStart,g.runEnd,k);kind='run';dir=1;doorAlpha=0;commaShow=1;let lead=Math.min(1,k+.055);ballP=mix(g.secondStart,g.runEnd,lead);ballP.y-=6*s+Math.abs(Math.sin(k*Math.PI*7))*9*s;ballRot=720*k}
-      else if(t<8.27){pos=g.runEnd;kind='carry';dir=1;doorAlpha=0;commaShow=1;let k=smooth((t-7.92)/.35);ballP=offset(pos,L(0,11,k),L(-6,-17,k))}
-      else if(t<9.25){let k=clamp((t-8.27)/.98);pos=arc(g.runEnd,g.land,k,36*s);kind='flipcarry';dir=1;turn=360*smooth(k);doorAlpha=0;commaShow=1;ballP=offset(pos,11,-17,dir,turn)}
-      else if(t<9.67){pos=g.land;kind='carry';dir=-1;doorAlpha=0;commaShow=1;let k=smooth((t-9.25)/.42);ballP=offset(pos,L(11,19,k),L(-17,-6,k))}
-      else if(t<10.02){pos=g.land;kind='kick';dir=-1;doorAlpha=0;commaShow=1;ballP=offset(pos,19,-6)}
-      else if(t<11.12){let k=clamp((t-10.02)/1.1);pos=t<10.24?g.land:mix(g.land,g.hide,smooth((t-10.24)/1.4));kind=t<10.24?'kick':'run';dir=-1;behind=t>10.28;doorAlpha=0;commaShow=1;ballP=arc(offset(g.land,19,-6,-1),g.period,smooth(k),36*s);ballK=L(1,.68,smooth(k));ballRot=540*k;ballMorph=smooth((k-.74)/.26);periodShow=smooth((k-.84)/.16);alpha=1-smooth((t-10.72)/.8)}
-      else if(t<12.0){pos=mix(g.land,g.hide,smooth((t-10.24)/1.4));kind='run';dir=-1;behind=true;doorAlpha=0;commaShow=1;periodShow=1;alpha=1-smooth((t-10.72)/.8)}
+      else if(t<7.92){let k=clamp((t-5.72)/2.20);pos=mix(g.secondStart,g.runEnd,k);kind='run';dir=1;doorAlpha=0;commaShow=1;let lead=Math.min(1,k+.055);ballP=mix(g.secondStart,g.ballEdge,lead);ballP.y-=6*s+Math.abs(Math.sin(k*Math.PI*7))*9*s*(1-smooth((k-.85)/.15));ballRot=720*k}
+      else if(t<8.47){pos=g.runEnd;kind='peek';dir=1;doorAlpha=0;commaShow=1;ballP=lift(g.ballEdge,-6)}
+      else if(t<8.82){pos=g.runEnd;kind='carry';dir=1;doorAlpha=0;commaShow=1;let k=smooth((t-8.47)/.35);ballP=mix(lift(g.ballEdge,-6),offset(pos,11,-17),k)}
+      else if(t<9.80){let k=clamp((t-8.82)/.98);pos=arc(g.runEnd,g.land,k,36*s);kind='flipcarry';dir=1;turn=360*smooth(k);doorAlpha=0;commaShow=1;ballP=offset(pos,11,-17,dir,turn)}
+      else if(t<10.22){pos=g.land;kind='carry';dir=-1;doorAlpha=0;commaShow=1;let k=smooth((t-9.80)/.42);ballP=offset(pos,L(11,g.kickDistance,k),L(-17,-6,k))}
+      else if(t<10.57){pos=g.land;kind='kick';dir=-1;doorAlpha=0;commaShow=1;ballP=offset(pos,g.kickDistance,-6)}
+      else if(t<11.67){let k=clamp((t-10.57)/1.1);pos=t<10.79?g.land:mix(g.land,g.hide,smooth((t-10.79)/1.4));kind=t<10.79?'kick':'run';dir=-1;behind=t>10.83;doorAlpha=0;commaShow=1;ballP=arc(offset(g.land,g.kickDistance,-6,-1),g.period,smooth(k),36*s);ballK=L(1,.68,smooth(k));ballRot=540*k;ballMorph=smooth((k-.74)/.26);periodShow=smooth((k-.84)/.16);alpha=1-smooth((t-11.27)/.8)}
+      else if(t<12.55){pos=mix(g.land,g.hide,smooth((t-10.79)/1.4));kind='run';dir=-1;behind=true;doorAlpha=0;commaShow=1;periodShow=1;alpha=1-smooth((t-11.27)/.8)}
       else{pos=g.hide;alpha=0;doorAlpha=0;behind=true;commaShow=1;periodShow=1}
       // At the exact target, crossfade the prop into the original typographic glyph.
       showGlyphs(glyphs[0]?commaShow:1,glyphs[1]?periodShow:1);
