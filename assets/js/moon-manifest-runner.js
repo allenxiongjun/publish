@@ -5,16 +5,32 @@
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const ns='http://www.w3.org/2000/svg';
  const el=(tag,attrs={},parent)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(parent)parent.append(n);return n};
+ // Keep the actual punctuation in the document; only its visual opacity is animated.
+ const glyphs=rows.slice(0,2).map((row,i)=>{
+   const span=row.querySelector('[data-manifest-copy]');if(!span)return null;
+   const text=span.textContent,match=text.match(i===0?/([\uFF0C,])$/u:/([\u3002.])$/u);if(!match)return null;
+   const marker=document.createElement('span');marker.className='manifest-punctuation';marker.textContent=match[0];span.textContent=text.slice(0,-match[0].length);span.append(marker);return marker;
+ });
+ const showGlyphs=(a=1,b=1)=>glyphs.forEach((n,i)=>{if(n)n.style.opacity=String(i?b:a)});
  const anchors=rows.map(row=>['left','right'].map(edge=>{const n=document.createElement('i');n.className='manifest-run-anchor';n.dataset.edge=edge;n.setAttribute('aria-hidden','true');row.append(n);return n}));
  const corners=['tl','tr','br','bl'].map((where,i)=>{const n=document.createElement('i');n.setAttribute('aria-hidden','true');n.style.cssText='position:absolute;pointer-events:none;width:0;height:0;'+(where[0]==='t'?'top:0;':'bottom:0;')+(where[1]==='l'?'left:0;':'right:0;');rows[1].append(n);return n});
  const svg=el('svg',{class:'manifest-runner','aria-hidden':'true',focusable:'false',preserveAspectRatio:'none'},surface);
  let doors=[0].map(()=>{const g=el('g',{class:'runner-door'},svg);const light=el('rect',{x:-8,y:-29,width:16,height:29,rx:1.5,fill:'currentColor',opacity:.09,stroke:'none'},g);el('path',{d:'M-9 0V-30H9V0 M-11 0H11'},g);const leaf=el('path',{class:'runner-door-leaf',d:'M-8 -29H8V0H-8Z'},g);const knob=el('circle',{cx:4,cy:-14,r:1,fill:'currentColor',stroke:'none'},g);return {g,leaf,knob,light}});
  const trail=el('g',{class:'runner-trail',opacity:0},svg), trailPaths=[el('path',{d:'M-14 -13H-5'},trail),el('path',{d:'M-17 -7H-6'},trail)];
+ // The two simple props use the same ink, with subtle wheels and ball seams.
+ const board=el('g',{class:'runner-board','opacity':0},svg);
+ const deck=el('path',{d:'M-15 -3Q-13 0 0 0T15 -3',fill:'none',stroke:'currentColor','stroke-width':2.5,'stroke-linecap':'round'},board);
+ const wheels=el('g',{fill:'currentColor'},board);el('circle',{cx:-8,cy:3,r:2.4},wheels);el('circle',{cx:8,cy:3,r:2.4},wheels);
+ const curl=el('path',{d:'M-2 -3C3 -4 4 2 0 4L-3 7Q1 3 -2 2Z',fill:'currentColor',opacity:0},board);
+ const ball=el('g',{class:'runner-ball',opacity:0},svg);
+ const ballShell=el('circle',{r:5.2,fill:'currentColor','stroke':'currentColor','stroke-width':1.2},ball);
+ const seam=el('path',{d:'M-5 0L-1 -3L3 -2L4 2L0 5M-1 -3L0 0L3 -2M0 0L4 2',stroke:'var(--mf,#f3efff)','stroke-width':.8,fill:'none','stroke-linecap':'round'},ball);
  const defs=el('defs',{},svg);const mask=el('mask',{id:'manifest-run-behind',maskUnits:'userSpaceOnUse',x:0,y:0,width:'100%',height:'100%'},defs);
  const maskGround=el('rect',{x:0,y:0,width:'100%',height:'100%',fill:'white'},mask);
  const occluder=el('polygon',{fill:'black'},mask);
  const personLayer=el('g',{},svg);const person=el('g',{class:'runner-lined'},personLayer);
  const torso=el('path',{},person),head=el('circle',{r:4.6,fill:'currentColor',stroke:'none'},person);
+ const eye=el('circle',{r:.9,fill:'var(--mf,#f3efff)',stroke:'none'},person);
  const armBack=el('path',{},person),legBack=el('path',{},person),armFront=el('path',{},person),legFront=el('path',{},person);
  const shadow=el('ellipse',{rx:10,ry:1.3,fill:'currentColor',opacity:.18},personLayer);
  function L(a,b,t){return a+(b-a)*t}const clamp=t=>Math.max(0,Math.min(1,t)),smooth=t=>{t=clamp(t);return t*t*(3-2*t)},mix=(a,b,t)=>({x:L(a.x,b.x,t),y:L(a.y,b.y,t)});
@@ -26,6 +42,16 @@
     let k=Math.sin(phase),j=Math.cos(phase),front=Math.max(0,j),back=Math.max(0,-j);
     a1=[[-6*k,-7-4*front],[-10*k,-2-6*front]];a2=[[6*k,-7-4*back],[10*k,-2-6*back]];
     b1=[[3-7*k,-21],[3-10*k,-16]];b2=[[3+7*k,-21],[3+10*k,-16]];
+   }else if(kind==='skate'){
+    hip=[0,-12];shoulder=[-5,-25];a1=[[8,-7],[9,0]];a2=[[-8,-7],[-9,0]];b1=[[2,-19],[14,-22]];b2=[[-12,-20],[-19,-25]];
+   }else if(kind==='carry'){
+    hip=[0,-15];shoulder=[2,-27];a1=[[7,-7],[9,-1]];a2=[[-5,-7],[-7,-1]];b1=[[9,-21],[12,-17]];b2=[[3,-20],[11,-17]];
+   }else if(kind==='flipcarry'){
+    hip=[0,-14];shoulder=[2,-25];a1=[[8,-10],[5,-19]];a2=[[-7,-10],[-4,-19]];b1=[[8,-20],[11,-17]];b2=[[3,-20],[11,-17]];
+   }else if(kind==='kick'){
+    hip=[0,-14];shoulder=[-2,-28];a1=[[11,-8],[22,-10]];a2=[[-5,-7],[-6,0]];b1=[[0,-21],[10,-22]];b2=[[-10,-23],[-13,-19]];
+   }else if(kind==='look'){
+    hip=[0,-15];shoulder=[0,-27];a1=[[3,-7],[5,0]];a2=[[-3,-7],[-5,0]];b1=[[6,-24],[8,-31]];b2=[[-4,-20],[-5,-16]];
    }else if(kind==='slide'){
     hip=[-2,-10];shoulder=[-9,-20];a1=[[7,-5],[15,-2]];a2=[[5,-9],[12,-6]];b1=[[-14,-12],[-3,-7]];b2=[[-8,-9],[4,-6]];
    }else if(kind==='jump'){
@@ -35,7 +61,7 @@
    }else{
     a1=[[3,-7],[4,0]];a2=[[-3,-7],[-4,0]];b1=[[5,-20],[7,-15]];b2=[[-5,-20],[-7,-15]];
    }
-   torso.setAttribute('d','M'+shoulder.join(' ')+'L'+hip.join(' '));head.setAttribute('cx',shoulder[0]);head.setAttribute('cy',shoulder[1]-6.4);
+   torso.setAttribute('d','M'+shoulder.join(' ')+'L'+hip.join(' '));head.setAttribute('cx',shoulder[0]);head.setAttribute('cy',shoulder[1]-6.4);eye.setAttribute('cx',shoulder[0]+2.5);eye.setAttribute('cy',shoulder[1]-7.8);
    [legFront,legBack].forEach((e,i)=>e.setAttribute('d',line(hip,...(i?a2:a1))));
    [armFront,armBack].forEach((e,i)=>e.setAttribute('d',line(shoulder,...(i?b2:b1))));
    armBack.setAttribute('opacity','.72');legBack.setAttribute('opacity','.72');
@@ -49,7 +75,8 @@
    const at=(row,t)=>mix(row[0],row[1],t);
    const door1=at(a,.95),poly=corners.map(relative);
    mask.setAttribute('width',w);mask.setAttribute('height',h);maskGround.setAttribute('width',w);maskGround.setAttribute('height',h);occluder.setAttribute('points',poly.map(p=>p.x+','+p.y).join(' '));
-   return {scale,door1,exit:at(a,.83),slideEdge:at(a,.01),secondStart:at(b,.05),runEnd:at(b,.98),land:at(c,.98),hide:at(c,.58)};
+   const target=(n,fallback)=>{if(!n)return fallback;const r=n.getBoundingClientRect();return{x:r.left-s.left+r.width*.38,y:r.top-s.top+r.height*.76}};
+   return {scale,door1,exit:at(a,.83),slideEdge:at(a,.01),secondStart:at(b,.05),runEnd:at(b,.92),land:at(c,.98),hide:at(c,.58),comma:target(glyphs[0],at(a,.70)),period:target(glyphs[1],at(b,.60))};
  }
  const setDoor=(d,p,k,s)=>{d.g.setAttribute('transform','translate('+p.x+' '+p.y+') scale('+s+')');const x=L(8,-2,smooth(k)),y=L(-29,-25,smooth(k));d.leaf.setAttribute('d','M-8 -29L'+x+' '+y+'V'+L(0,-3,smooth(k))+'L-8 0Z');d.knob.setAttribute('cx',L(4,-4,smooth(k)));d.light.setAttribute('opacity',String(.09+.16*k))};
  let progLast='';
@@ -57,33 +84,49 @@
    frame=0;if(!visible||document.hidden||reduced.matches)return;
    const defaultLayout=Number(surface.dataset.progress||0)<.045&&!surface.hasAttribute('data-flat');
    svg.toggleAttribute('data-paused',!defaultLayout);
-   if(!defaultLayout){start=0;geometry=null}
+   if(!defaultLayout){start=0;geometry=null;showGlyphs()}
    else{
      if(!start)start=now;
      if(!geometry)geometry=measure();
      if(geometry){
-      const g=geometry,s=g.scale,t=((now-start)/1000)%9.05;let pos,kind='idle',dir=-1,alpha=1,op1=0,doorAlpha=1,turn=0,behind=false;
+      const g=geometry,s=g.scale,t=((now-start)/1000)%12.8;let pos,kind='idle',dir=-1,alpha=1,op1=0,doorAlpha=1,turn=0,behind=false,boardP=null,boardK=1,boardRot=0,boardMorph=0,ballP=null,ballK=1,ballMorph=0,ballRot=0;
       const segment=(a,b,lo,hi,kindName,ease=smooth)=>{let k=clamp((t-lo)/(hi-lo));kind=kindName;return mix(a,b,ease(k))};
+      const arc=(a,b,k,h)=>{const v=mix(a,b,k);v.y-=Math.sin(Math.PI*k)*h;return v};
+      const offset=(p,x,y,d=dir,rot=0)=>{let q=rot*Math.PI/180,rx=x*Math.cos(q)-(y+17)*Math.sin(q),ry=x*Math.sin(q)+(y+17)*Math.cos(q)-17;return{x:p.x+rx*s*d,y:p.y+ry*s}};
+      const lift=(p,y)=>({x:p.x,y:p.y+y*s});
+      let commaShow=0,periodShow=0;
       if(t<.55){pos=g.door1;op1=smooth(t/.55);doorAlpha=smooth(t/.18);alpha=0}
-      else if(t<1.13){pos=segment(g.door1,g.exit,.55,1.13,'run');op1=1;alpha=smooth((t-.55)/.18)}
-      else if(t<2.55){pos=segment(g.exit,g.slideEdge,1.13,2.55,'slide',x=>1-(1-x)*(1-x));op1=1-smooth((t-1.13)/.28);doorAlpha=1-smooth((t-1.13)/.38)}
-      else if(t<3.23){let k=clamp((t-2.55)/.68);pos=mix(g.slideEdge,g.secondStart,k);pos.y-=Math.sin(k*Math.PI)*18*s;kind='jump';dir=-1;doorAlpha=0}
-      else if(t<3.43){pos=g.secondStart;kind='land';dir=1;doorAlpha=0}
-      else if(t<5.91){pos=segment(g.secondStart,g.runEnd,3.43,5.91,'run',x=>x);dir=1;doorAlpha=0}
-      else if(t<6.89){let k=clamp((t-5.91)/.98);pos=mix(g.runEnd,g.land,k);pos.y-=Math.sin(k*Math.PI)*36*s;kind='jump';dir=1;turn=360*smooth(k);doorAlpha=0}
-      else if(t<7.09){pos=g.land;kind='land';dir=-1;doorAlpha=0;behind=true}
-      else if(t<8.5){pos=segment(g.land,g.hide,7.09,8.5,'run',x=>x);dir=-1;behind=true;doorAlpha=0;alpha=1-smooth((t-7.9)/.6)}
-      else{pos=g.hide;alpha=0;doorAlpha=0;behind=true}
+      else if(t<1.10){pos=segment(g.door1,g.exit,.55,1.10,'run');op1=1;alpha=smooth((t-.55)/.18)}
+      else if(t<1.90){pos=g.exit;kind='look';dir=t<1.36?1:t<1.63?-1:1;op1=1-smooth((t-1.10)/.28);doorAlpha=1-smooth((t-1.10)/.38)}
+      else if(t<2.42){pos=g.exit;kind='land';dir=-1;doorAlpha=0;let k=smooth((t-1.90)/.52);boardP=offset(pos,L(8,0,k),L(-20,0,k));boardK=L(.12,1,k);boardRot=L(-70,0,k)}
+      else if(t<3.74){let k=clamp((t-2.42)/1.32);pos=mix(g.exit,g.slideEdge,k*k*(3-2*k));kind='skate';dir=-1;doorAlpha=0;boardP=pos}
+      else if(t<4.40){let k=clamp((t-3.74)/.66);pos=arc(g.slideEdge,g.secondStart,k,20*s);kind='jump';dir=-1;doorAlpha=0;boardP=pos;boardRot=-10*Math.sin(Math.PI*k)}
+      else if(t<4.64){pos=g.secondStart;kind='land';dir=1;doorAlpha=0;boardP=pos}
+      else if(t<5.40){pos=g.secondStart;kind='carry';dir=1;doorAlpha=0;let k=clamp((t-4.64)/.76);boardP=arc(g.secondStart,g.comma,smooth(k),36*s);boardRot=300*k;boardK=L(1,.55,smooth(k));boardMorph=smooth((k-.70)/.30);commaShow=smooth((k-.84)/.16)}
+      else if(t<5.72){pos=g.secondStart;kind='carry';dir=1;doorAlpha=0;commaShow=1;let k=smooth((t-5.40)/.32);ballP=offset(pos,L(10,18,k),L(-17,-6,k));ballK=L(.2,1,k)}
+      else if(t<7.92){let k=clamp((t-5.72)/2.20);pos=mix(g.secondStart,g.runEnd,k);kind='run';dir=1;doorAlpha=0;commaShow=1;let lead=Math.min(1,k+.055);ballP=mix(g.secondStart,g.runEnd,lead);ballP.y-=6*s+Math.abs(Math.sin(k*Math.PI*7))*9*s;ballRot=720*k}
+      else if(t<8.27){pos=g.runEnd;kind='carry';dir=1;doorAlpha=0;commaShow=1;let k=smooth((t-7.92)/.35);ballP=offset(pos,L(0,11,k),L(-6,-17,k))}
+      else if(t<9.25){let k=clamp((t-8.27)/.98);pos=arc(g.runEnd,g.land,k,36*s);kind='flipcarry';dir=1;turn=360*smooth(k);doorAlpha=0;commaShow=1;ballP=offset(pos,11,-17,dir,turn)}
+      else if(t<9.67){pos=g.land;kind='carry';dir=-1;doorAlpha=0;commaShow=1;let k=smooth((t-9.25)/.42);ballP=offset(pos,L(11,19,k),L(-17,-6,k))}
+      else if(t<10.02){pos=g.land;kind='kick';dir=-1;doorAlpha=0;commaShow=1;ballP=offset(pos,19,-6)}
+      else if(t<11.12){let k=clamp((t-10.02)/1.1);pos=t<10.24?g.land:mix(g.land,g.hide,smooth((t-10.24)/1.4));kind=t<10.24?'kick':'run';dir=-1;behind=t>10.28;doorAlpha=0;commaShow=1;ballP=arc(offset(g.land,19,-6,-1),g.period,smooth(k),36*s);ballK=L(1,.68,smooth(k));ballRot=540*k;ballMorph=smooth((k-.74)/.26);periodShow=smooth((k-.84)/.16);alpha=1-smooth((t-10.72)/.8)}
+      else if(t<12.0){pos=mix(g.land,g.hide,smooth((t-10.24)/1.4));kind='run';dir=-1;behind=true;doorAlpha=0;commaShow=1;periodShow=1;alpha=1-smooth((t-10.72)/.8)}
+      else{pos=g.hide;alpha=0;doorAlpha=0;behind=true;commaShow=1;periodShow=1}
+      // At the exact target, crossfade the prop into the original typographic glyph.
+      showGlyphs(glyphs[0]?commaShow:1,glyphs[1]?periodShow:1);
+      if(boardP){board.setAttribute('transform','translate('+boardP.x+' '+(boardP.y-3*s)+') scale('+s*boardK+') rotate('+boardRot+')');board.setAttribute('opacity',String(1-commaShow));deck.setAttribute('opacity',String(1-boardMorph));wheels.setAttribute('opacity',String(1-boardMorph));curl.setAttribute('opacity',String(boardMorph));}else board.setAttribute('opacity','0');
+      if(ballP){ball.setAttribute('transform','translate('+ballP.x+' '+ballP.y+') scale('+s*ballK+') rotate('+ballRot+')');ball.setAttribute('opacity',String(1-periodShow));ballShell.setAttribute('fill-opacity',String(1-ballMorph));seam.setAttribute('opacity',String(1-ballMorph));}else ball.setAttribute('opacity','0');
+      svg.dataset.phase=kind;svg.dataset.comma=String(commaShow.toFixed(2));svg.dataset.period=String(periodShow.toFixed(2));
       setDoor(doors[0],g.door1,op1,s);doors[0].g.setAttribute('opacity',String(doorAlpha));
       if(behind)personLayer.setAttribute('mask','url(#manifest-run-behind)');else personLayer.removeAttribute('mask');
-      person.setAttribute('transform','translate('+pos.x+' '+pos.y+') scale('+(s*dir)+' '+s+') rotate('+turn+' 0 -17)');person.setAttribute('opacity',String(alpha));pose(kind,t*20,dir);
+      person.setAttribute('transform','translate('+pos.x+' '+(pos.y-(boardP&&t>=2.42&&t<4.64?6*s:0))+') scale('+(s*dir)+' '+s+') rotate('+turn+' 0 -17)');person.setAttribute('opacity',String(alpha));pose(kind,t*20,dir);
       shadow.setAttribute('transform','translate('+pos.x+' '+(pos.y+2)+') scale('+s+')');shadow.setAttribute('opacity',String(alpha*(kind==='jump'?0:.18)));
-      trail.setAttribute('transform','translate('+pos.x+' '+pos.y+') scale('+s*dir+' '+s+')');trail.style.opacity=kind==='slide'?'.32':'0';
+      trail.setAttribute('transform','translate('+pos.x+' '+pos.y+') scale('+s*dir+' '+s+')');trail.style.opacity=kind==='skate'?'.32':'0';
      }
    }
    frame=requestAnimationFrame(tick);
  }
- function schedule(){if(frame)cancelAnimationFrame(frame);frame=0;start=0;geometry=null;if(visible&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick);else svg.setAttribute('data-paused','')}
+ function schedule(){if(frame)cancelAnimationFrame(frame);frame=0;start=0;geometry=null;if(visible&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick);else{svg.setAttribute('data-paused','');showGlyphs()}}
  if('IntersectionObserver'in window){new IntersectionObserver(es=>{visible=es[0].isIntersecting;schedule()},{threshold:.08}).observe(surface)}else{visible=true;schedule()}
  if('ResizeObserver'in window)new ResizeObserver(()=>{geometry=null}).observe(surface);
  const mo=new MutationObserver(()=>{geometry=null});mo.observe(surface,{attributes:true,attributeFilter:['data-flat']});
