@@ -41,7 +41,8 @@
  const wheels=el('g',{fill:'currentColor'},board);el('circle',{cx:-8,cy:3,r:2.4},wheels);el('circle',{cx:8,cy:3,r:2.4},wheels);
  // Small, short-lived friction sparks trail behind the rear wheel during the brake.
  const sparks=el('g',{class:'runner-brake-sparks',opacity:0,'stroke-linecap':'round',fill:'none'},svg);
- const sparkPaths=Array.from({length:5},(_,i)=>el('path',{stroke:i%2?'#d99a49':'#f0b85b','stroke-width':i%2?1.2:1.5},sparks));
+ const sparkPaths=Array.from({length:5},(_,i)=>el('path',{'stroke-width':i===0?2.3:1.6,'stroke-linejoin':'round'},sparks));
+ const sparkDots=Array.from({length:6},(_,i)=>el('circle',{r:i%3===0?1.45:1.05,stroke:'none'},sparks));
  const curl=el('path',{d:'M-2 -3C3 -4 4 2 0 4L-3 7Q1 3 -2 2Z',fill:'currentColor',opacity:0},board);
  const ball=el('g',{class:'runner-ball',opacity:0},svg);
  const ballShell=el('circle',{r:5.2,fill:'currentColor','stroke':'currentColor','stroke-width':1.2},ball);
@@ -145,14 +146,14 @@
       else if(t<1.90){pos=g.exit;kind='look';dir=t<1.50?1:-1;op1=1-smooth((t-1.10)/.28);doorAlpha=1-smooth((t-1.10)/.38)}
       else if(t<2.42){pos=g.exit;kind='land';dir=-1;doorAlpha=0;let k=smooth((t-1.90)/.52);boardP=offset(pos,L(8,0,k),L(-20,0,k));boardK=L(.12,1,k);boardRot=L(-70,0,k)}
       else if(t<3.74){
-        // Accelerate over the first two-thirds of the distance; decelerate
-        // over the remaining third, with matched peak speed and zero end speed.
-        const k=clamp((t-2.42)/1.25),cut=2/3;
-        skateDistance=k<=cut?1.5*k*k:1-3*(1-k)*(1-k);
+        // Start braking slightly earlier: the final 42% of travel.
+        // The two curves meet at the same peak velocity and end at zero.
+        const k=clamp((t-2.42)/1.25),cut=.58;
+        skateDistance=k<=cut?k*k/cut:1-(1-k)*(1-k)/(1-cut);
         const braking=clamp((k-cut)/(1-cut));
         pos=mix(g.exit,g.slideEdge,skateDistance);kind=k<cut?'skate':'brake';dir=-1;doorAlpha=0;boardP=pos;
         boardRot=26*smooth(braking/.38);
-        sparkStrength=k<cut||k>=1?0:smooth(braking/.12)*(1-smooth((braking-.38)/.62));
+        sparkStrength=k<cut||k>=1?0:smooth(braking/.08)*(1-smooth((braking-.52)/.48));
       }
       else if(t<4.40){
         let k=clamp((t-3.74)/.66);pos=arc(g.slideEdge,g.secondStart,k,20*s);
@@ -206,13 +207,27 @@
       showGlyphs((glyphs[0]?commaShow:1)*textOut,(glyphs[1]?periodShow:1)*textOut);
       svg.dataset.copyFirst=String(first.toFixed(3));svg.dataset.copySecond=String(second.toFixed(3));svg.dataset.copyNotes=String(third.toFixed(3));svg.dataset.copyOut=String(textOut.toFixed(3));
       if(boardP){board.setAttribute('transform','translate('+boardP.x+' '+(boardP.y-3*s)+') scale('+s*boardK+') rotate('+boardRot+(['brake','boardjump'].includes(kind)?' 8 3':'')+')');board.setAttribute('opacity',String(1-commaShow));deck.setAttribute('opacity',String(1-boardMorph));wheels.setAttribute('opacity',String(1-boardMorph));curl.setAttribute('opacity',String(boardMorph));}else board.setAttribute('opacity','0');
-      sparks.setAttribute('transform','translate('+(pos.x+8*s)+' '+pos.y+') scale('+s+')');
+      // Contact is beneath the anchored right/rear wheel. Bright short
+      // streaks leave that point, with a few small cooling particles.
+      sparks.setAttribute('transform','translate('+(pos.x+8*s)+' '+(pos.y+.4*s)+') scale('+s+')');
       sparks.setAttribute('opacity',String(sparkStrength.toFixed(3)));
-      if(sparkStrength>0)sparkPaths.forEach((path,i)=>{
-        const v=(t*12+i*.21)%1,x=2+v*(8+i*2),y=-v*(1.5+i*.8);
-        path.setAttribute('d','M'+x+' '+y+'l'+(3+i*.7)+' '+(-1.4-i*.35));
-        path.setAttribute('opacity',String((1-v)*(.75+i*.05)));
-      });
+      if(sparkStrength>0){
+        const moon=document.documentElement.dataset.studioMode==='moon';
+        const hot=moon?'#ffc35c':'#df6b0b',warm=moon?'#ff9236':'#b24d07';
+        sparkPaths.forEach((path,i)=>{
+          const v=(t*13+i*.19)%1,spread=1.8+i*1.55,length=6+i*2.0;
+          const x=i===0?0:2+v*(7+i*2),y=i===0?0:-v*spread;
+          const endX=x+length*(.65+.35*(1-v)),endY=y-spread*(.65+.35*(1-v));
+          path.setAttribute('d','M'+x+' '+y+'Q'+(x+length*.52)+' '+(y-spread*.25)+' '+endX+' '+endY);
+          path.setAttribute('stroke',i%2?warm:hot);
+          path.setAttribute('opacity',String(i===0?.95:(1-v)*.9));
+        });
+        sparkDots.forEach((dot,i)=>{
+          const v=(t*9+i*.173)%1,x=4+v*(17+i*2.7),y=-v*(3+i*1.45);
+          dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+          dot.setAttribute('fill',i%2?warm:hot);dot.setAttribute('opacity',String((1-v)*.88));
+        });
+      }
       svg.dataset.skateDistance=String(skateDistance.toFixed(4));
       svg.dataset.boardTilt=String(boardRot.toFixed(2));
       svg.dataset.sparks=String(sparkStrength.toFixed(3));
@@ -222,7 +237,7 @@
       if(behind)personLayer.setAttribute('mask','url(#manifest-run-behind)');else personLayer.removeAttribute('mask');
       person.setAttribute('transform','translate('+pos.x+' '+(pos.y-(boardP&&t>=2.42&&t<4.64?6*s:0))+') scale('+(s*dir)+' '+s+') rotate('+turn+' 0 -17)');person.setAttribute('opacity',String(alpha));pose(kind,['windup','strike','follow','boardjump'].includes(kind)?actionProgress:t*20,dir,g.kickDistance,boardRot);
       shadow.setAttribute('transform','translate('+pos.x+' '+(pos.y+2)+') scale('+s+')');shadow.setAttribute('opacity',String(alpha*(['jump','boardjump'].includes(kind)?0:.18)));
-      trail.setAttribute('transform','translate('+pos.x+' '+pos.y+') scale('+s*dir+' '+s+')');trail.style.opacity=kind==='skate'?String(.10+.22*Math.sqrt(skateDistance/(2/3))):'0';
+      trail.setAttribute('transform','translate('+pos.x+' '+pos.y+') scale('+s*dir+' '+s+')');trail.style.opacity=kind==='skate'?String(.10+.22*Math.sqrt(skateDistance/.58)):'0';
      }
    }
    frame=requestAnimationFrame(tick);
