@@ -41,8 +41,8 @@
  const wheels=el('g',{fill:'currentColor'},board);el('circle',{cx:-8,cy:3,r:2.4},wheels);el('circle',{cx:8,cy:3,r:2.4},wheels);
  // Small, short-lived friction sparks trail behind the rear wheel during the brake.
  const sparks=el('g',{class:'runner-brake-sparks',opacity:0,'stroke-linecap':'round',fill:'none'},svg);
- const sparkPaths=Array.from({length:5},(_,i)=>el('path',{'stroke-width':i===0?2.3:1.6,'stroke-linejoin':'round'},sparks));
- const sparkDots=Array.from({length:6},(_,i)=>el('circle',{r:i%3===0?1.45:1.05,stroke:'none'},sparks));
+ const sparkPaths=Array.from({length:3},(_,i)=>el('path',{'stroke-width':i===0?1.65:1.15,'stroke-linejoin':'round'},sparks));
+ const sparkDots=Array.from({length:3},(_,i)=>el('circle',{r:i===0?1.05:.75,stroke:'none'},sparks));
  const curl=el('path',{d:'M-2 -3C3 -4 4 2 0 4L-3 7Q1 3 -2 2Z',fill:'currentColor',opacity:0},board);
  const ball=el('g',{class:'runner-ball',opacity:0},svg);
  const ballShell=el('circle',{r:5.2,fill:'currentColor','stroke':'currentColor','stroke-width':1.2},ball);
@@ -213,19 +213,19 @@
       sparks.setAttribute('opacity',String(sparkStrength.toFixed(3)));
       if(sparkStrength>0){
         const moon=document.documentElement.dataset.studioMode==='moon';
-        const hot=moon?'#ffc35c':'#df6b0b',warm=moon?'#ff9236':'#b24d07';
+        const hot=moon?'#f4b668':'#c96a20',warm=moon?'#e6a052':'#aa6428';
         sparkPaths.forEach((path,i)=>{
-          const v=(t*13+i*.19)%1,spread=1.8+i*1.55,length=6+i*2.0;
-          const x=i===0?0:2+v*(7+i*2),y=i===0?0:-v*spread;
+          const v=(t*13+i*.19)%1,spread=1.35+i*1.05,length=4.5+i*1.25;
+          const x=i===0?0:1.5+v*(3.5+i*1.1),y=i===0?0:-v*spread;
           const endX=x+length*(.65+.35*(1-v)),endY=y-spread*(.65+.35*(1-v));
           path.setAttribute('d','M'+x+' '+y+'Q'+(x+length*.52)+' '+(y-spread*.25)+' '+endX+' '+endY);
           path.setAttribute('stroke',i%2?warm:hot);
-          path.setAttribute('opacity',String(i===0?.95:(1-v)*.9));
+          path.setAttribute('opacity',String(i===0?.86:(1-v)*.72));
         });
         sparkDots.forEach((dot,i)=>{
-          const v=(t*9+i*.173)%1,x=4+v*(17+i*2.7),y=-v*(3+i*1.45);
+          const v=(t*9+i*.173)%1,x=2.5+v*(8+i*1.35),y=-v*(2+i*.7);
           dot.setAttribute('cx',x);dot.setAttribute('cy',y);
-          dot.setAttribute('fill',i%2?warm:hot);dot.setAttribute('opacity',String((1-v)*.88));
+          dot.setAttribute('fill',i%2?warm:hot);dot.setAttribute('opacity',String((1-v)*.73));
         });
       }
       svg.dataset.skateDistance=String(skateDistance.toFixed(4));
