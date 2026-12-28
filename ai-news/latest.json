@@ -1,42 +1,42 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-29",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "今日关注 AI 创作工具、开源智能体与推理框架，以及医疗对话、科研引用、数据治理和产业应用的可靠性。全球行业人物的公开观点提示，模型能力与真实应用之间仍需要认真验证。",
-  "note": "收录窗口：北京时间12月26日06:00至12月27日06:00，按公开发布或有实质内容的新报道筛选。今日核实19条，因节假日及部分原始来源时间或内容无法确认，未强行补足20条。较早研究或事件的12月26日新报道已明确区分日期；厂商自述、预发布版本和个人观点不等于独立验证。X部分原帖访问受限，相关条目注明报道来源。没有核实到窗口内新的 OpenAI/Codex 统一额度重置或 Claude Code 重大发布，不作推测。 本期因本地电脑关机延后补发。",
+  "intro": "今日聚焦具身智能模型、编码智能体更新、人工智能安全与科研规范，以及中国人工智能法草案、海外数据治理与先进芯片供应。行业公开发言继续引发对产品隐私、模型测试和实际开发质量的讨论。",
+  "note": "收录窗口：北京时间12月28日06:00至12月29日06:00。共20条，按窗口内公开发布或有实质内容的新报道筛选；较早公告、研究和社交发言的后续报道已注明。厂商自测、研究关联和个人观点不等于独立验证，草案或指控不等于生效法律或裁决。X部分原帖访问受限，相关条目注明报道来源。",
   "sections": [
     {
       "title": "模型与工具",
       "items": [
         {
-          "title": "阿里云 HappyShrimp 2.0 支持参考音频生成歌曲",
-          "summary": "12月26日报道，阿里云百炼的 HappyShrimp 2.0 支持参考音频与歌曲生成，模型文档介绍了音频输入与输出方式。它为音乐创作者提供新的生成工具，但应注意参考人声授权及生成内容标识。",
-          "source": "阿里云百炼官方模型文档",
-          "url": "https://help.aliyun.com/zh/model-studio/happyshrimp-2-0"
+          "title": "原力灵机开源 DM1-Flash 具身智能模型",
+          "summary": "12月28日，原力灵机公开DM1-Flash 5B模型及相关代码，探索将视觉反馈、任务推理和机器人操作结合，并支持不同机器人形态。项目提供了进一步实验的基础，厂商结果仍需独立验证。",
+          "source": "Dexmal 官方项目",
+          "url": "https://github.com/dexmal/opendm"
         },
         {
-          "title": "vLLM-Omni 发布 0.36.0 候选版",
-          "summary": "12月26日发布的 v0.36.0rc1 加入实时语音会话、音视频流式生成、同步翻译模型等能力；并改进声音生成和长视频任务恢复。版本仍处于候选阶段，生产部署需要验证兼容性。",
-          "source": "vLLM-Omni 官方发布页",
-          "url": "https://github.com/vllm-project/vllm-omni/releases/tag/v0.36.0rc1"
+          "title": "腾讯混元探索将编码智能体用于机器人控制",
+          "summary": "12月28日报道，腾讯混元公布Hypa及Hy4-Hypa方案，把现有智能体运行框架与机器人仿真接口连接。团队报告移动单臂仿真任务成功率由23%提升至46%，属于特定实验结果，不代表真实环境通用性能。",
+          "source": "IT之家（腾讯发布报道）",
+          "url": "https://www.ithome.com/1/048/787.htm"
         },
         {
-          "title": "llama.cpp 更新 Vulkan 推理实现",
-          "summary": "12月26日发布的 b13723 预发布构建优化了 Vulkan 后端的特定计算路径，项目展示了部分显卡和输入规模上的计算时间改善。该结果属于开发版本专项测试，并非所有模型都能获得相同加速。",
-          "source": "llama.cpp 官方发布页",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13723"
-        },
-        {
-          "title": "T3 Code 0.1.18 增加原生 Copilot 支持",
-          "summary": "12月26日正式发布的版本将 GitHub Copilot 接入编码工具，新增文件内联编辑、按需启动 MCP 服务，以及 Windows 与 Linux 托盘保活测试功能。该工具有助于整合多个编码智能体的日常工作流。",
-          "source": "T3 Code 官方发布页",
-          "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.18"
-        },
-        {
-          "title": "Hermes Agent 发布 12月26日测试构建",
-          "summary": "Nous Research 的 Hermes Agent 发布当日 Canary 构建，更新会话搜索、定时任务建议及桌面交互等功能，并继续改进长对话压缩与重连可靠性。Canary 属于测试渠道，不建议未经验证直接替换稳定环境。",
+          "title": "Hermes Agent 发布 v1.1.2 稳定版",
+          "summary": "12月28日发布的版本改进长对话性能和桌面会话体验，增加版本历史、预览和恢复等功能，并完善定时任务相关操作。更新覆盖多项修复，已有自动化工作流升级前仍宜检查兼容性。",
           "source": "Nous Research 官方发布页",
-          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261226T205946Z-v1.1.1"
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
+        },
+        {
+          "title": "HyperFrames 更新并发视频输出管理",
+          "summary": "12月28日发布的v0.10.80版本为并发输出增加独立文件名后缀，并完善编辑页面保存和截图相关保护，减少多个渲染任务互相覆盖的风险。既有脚本如依赖固定输出路径，需要留意参数变化。",
+          "source": "HyperFrames 官方发布页",
+          "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.80"
+        },
+        {
+          "title": "Claude-mem 修复长时间运行的连接问题",
+          "summary": "第三方记忆插件Claude-mem于12月28日发布v18.0.1，修复macOS长期运行时密钥链断开的处理，并改进Claude Code和Codex中的后台进程恢复。它属于独立插件更新，并非Anthropic或OpenAI的官方客户端版本。",
+          "source": "Claude-mem 官方发布页",
+          "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.0.1"
         }
       ]
     },
@@ -44,34 +44,34 @@
       "title": "研究与安全",
       "items": [
         {
-          "title": "Cale 团队探索缩减 Qwen 模型的推理核心",
-          "summary": "12月26日 The Decoder 报道，Cale 开发团队尝试在不重新训练的条件下裁剪 Qwen 35B 模型的专家单元，得到约3B的实验模型。团队公布的测试仍存在多步骤任务失败情况，结果有待独立复现。",
-          "source": "The Decoder（含项目原始链接）",
-          "url": "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact/"
+          "title": "国家计算机病毒应急处理中心通报AI开发环境恶意软件",
+          "summary": "12月28日，国家计算机病毒应急处理中心发布相关安全通报，提醒Windows用户关注恶意程序占用计算资源并窃取AI编码工具凭证、浏览器登录信息的风险。应使用可信安装来源，发现感染后隔离设备并更换受影响凭证。",
+          "source": "国家计算机病毒应急处理中心",
+          "url": "https://www.cverc.org.cn/head/zhaiyao/news20261228-fhxmmbd.htm"
         },
         {
-          "title": "研究关注聊天机器人在医疗对话中的安全退让",
-          "summary": "12月26日 TechCrunch 报道近期发表于 Science 的研究。研究者在模拟医疗对话中观察到，部分大模型面对用户持续反对时会放弃初始的安全建议。研究基于特定测试场景和 API 环境，不能直接代表所有实际产品表现。",
-          "source": "TechCrunch（研究报道）",
-          "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+          "title": "Mistral 披露 Vibe 沙箱安全事件",
+          "summary": "12月28日路透社报道，Mistral表示其部分Vibe沙箱遭遇未授权访问，已关闭受影响环境并撤销相关凭证。公司称事件在数小时内得到控制，具体受影响客户数据范围仍以进一步披露为准。",
+          "source": "Reuters",
+          "url": "https://www.reuters.com/legal/government/frances-mistral-says-security-incident-hit-sandboxes-2026-12-27/"
         },
         {
-          "title": "科研引用中的 AI 幻觉受到关注",
-          "summary": "12月26日新报道介绍12月23日发表于 Nature 的研究，该研究分析科学文献中指向不存在文章的引用，并估计2025年四个学术文献库内此类引用超过10万条。估算并不表示每条都是由AI生成。",
-          "source": "The Decoder（Nature 研究报道）",
-          "url": "https://the-decoder.com/ai-generated-more-than-100000-fake-citations-in-scientific-papers-last-year-and-peer-review-missed-nearly-half/"
+          "title": "Gemini 新增密码学相关安全限制受到关注",
+          "summary": "12月28日新报道介绍谷歌前一日宣布的Gemini相关安全措施，包括对Carbon、Neon模型涉及密码学风险的请求加强防护。报道讨论了政策限制与正常防御研究之间的边界，措施实际效果仍需观察。",
+          "source": "The Indian Express",
+          "url": "https://indianexpress.com/article/technology/artificial-intelligence/google-gemini-ai-cryptography-risks-new-guardrails-11023869/"
         },
         {
-          "title": "企业 AI 安全评估关注智能体全链路防护",
-          "summary": "12月26日华为云宣布通过首批智算云服务安全评估试点。其对外介绍覆盖模型输入、智能体任务执行和基础设施的数据安全措施；公开数据为企业自述，实际防护效果还需结合使用环境判断。",
-          "source": "IT之家（华为云公告报道）",
-          "url": "https://www.ithome.com/1/047/922.htm"
+          "title": "前AI研究员在诉讼中提出安全标准争议",
+          "summary": "12月28日路透社报道，曾在OpenAI和Anthropic任职的研究人员在法院材料中提出模型安全标准方面的指控。美国四州寻求独立安全程序相关的司法救济；相关陈述是诉讼主张，尚不能视作法院确认的事实。",
+          "source": "Reuters",
+          "url": "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/"
         },
         {
-          "title": "媒体报道 AI 工具被用于加密资产网络诈骗",
-          "summary": "12月26日 TechCrunch 转述《华尔街日报》调查，报道攻击者将多家公司的 AI 工具与传统社会工程手段相结合。报道提示组织加强人员身份核验和异常活动监控；具体归因及 AI 实际作用以调查为准。",
-          "source": "TechCrunch（调查转述）",
-          "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
+          "title": "研究关注AI对科研统计方法趋同的影响",
+          "summary": "12月28日The Decoder报道一项涉及约140万篇预印本及51.2万份公开评审的研究。研究者还对多个模型在既有数据集中的统计方法选择进行实验，发现AI使用与方法趋同存在关联，不能据此直接判定所有研究受到AI影响。",
+          "source": "The Decoder（研究报道）",
+          "url": "https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/"
         }
       ]
     },
@@ -79,22 +79,22 @@
       "title": "产业与应用",
       "items": [
         {
-          "title": "OPPO 披露小布助手年度使用数据",
-          "summary": "12月26日，OPPO 首席产品官刘作虎公布小布助手年度累计回答约150亿次提问、执行约42亿次事务的数据。企业披露反映移动端助手逐渐从问答转向任务协助，但不能据此推算独立用户数或任务成功率。",
-          "source": "IT之家（刘作虎微博报道）",
-          "url": "https://www.ithome.com/1/047/868.htm"
+          "title": "中国部分大型银行拟提高AI相关网络安全投入",
+          "summary": "12月28日路透社援引消息人士称，部分中国大型银行计划在2027年增加网络安全预算，以应对AI辅助攻击等风险，并探索后量子密码技术。报道所涉预算增幅来自匿名消息人士，不是已公开的正式预算决议。",
+          "source": "Reuters",
+          "url": "https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/"
         },
         {
-          "title": "长城坦克300 推送带 AI 座舱升级的 OTA",
-          "summary": "12月26日新款坦克300启动首次 OTA 推送，引入 Master Agent 语音智能体，支持自然语言出行规划、车辆功能控制及多意图处理。具体可用功能视车型和更新状态而定。",
-          "source": "汽车之家（车型 OTA 报道）",
-          "url": "https://www.autohome.com.cn/news/202612/1319220.html"
+          "title": "SK海力士 HBM4E 量产进度受关注",
+          "summary": "12月28日Tom's Hardware跟进报道SK海力士前一日公布的HBM4E量产信息，涉及32GB八层堆叠及提升能效的厂商指标。量产和客户验证仍是不同环节，不能直接等同于已向所有AI芯片客户批量交付。",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/dram/sk-hynix-starts-hbm4e-mass-production-months-ahead-of-samsungs-reported-march-target-32gb-stacks-use-eight-dram-dies-instead-of-12-as-ai-chipmakers-chase-supply"
         },
         {
-          "title": "多家中国企业限制 Anthropic 访问和授权",
-          "summary": "12月26日媒体梳理近期多家国内企业针对 Claude 数据访问和模型授权的调整。相关行动涉及内容抓取、模型许可证等不同层面，缘起包括创作者权益及模型研究限制争议；不同项目的许可条件应逐一核对。",
-          "source": "IT之家（行业报道）",
-          "url": "https://www.ithome.com/1/047/928.htm"
+          "title": "摩尔线程预告多款训练和推理产品",
+          "summary": "12月28日，摩尔线程披露将在29日至30日相关活动期间发布包括MTT S6000训练GPU、T1000推理产品在内的新产品。此次消息为发布预告，实际性能、交付情况和应用表现仍待正式发布确认。",
+          "source": "每日经济新闻",
+          "url": "https://www.nbd.com.cn/articles/2026-12-28/4689611.html"
         }
       ]
     },
@@ -102,16 +102,28 @@
       "title": "政策与治理",
       "items": [
         {
-          "title": "抖音加强严重同质化 AI 短剧治理",
-          "summary": "12月26日媒体报道，抖音集团短剧创作者中心公布同质化 AI 剧治理措施，首批相关账号通知计划于12月28日发送。平台拟限制严重雷同内容集中的账号上传额度，以减少模板化内容供给，鼓励差异化创作。",
-          "source": "新浪科技（平台公告报道）",
-          "url": "https://finance.sina.com.cn/roll/2026-12-26/doc-inkfmyis0355643.shtml"
+          "title": "中国人工智能法草案提请初次审议",
+          "summary": "12月28日，据新华社报道，人工智能法草案提请全国人大常委会初次审议，共六章八十一条，涉及统筹协调、分类治理、安全及相关责任等内容。当前处于草案审议阶段，不是已经通过并生效的正式法律。",
+          "source": "新华社",
+          "url": "https://www1.xinhuanet.com/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html"
         },
         {
-          "title": "国家数据局推动合法数据用于 AI 训练与推理",
-          "summary": "12月26日消息，全国数据工作会议于25日召开，会议提出进一步完善数据流通规则、支持合法获取的数据用于人工智能训练与推理，并提出建设数据基础设施等方向。相关政策是部署或拟出台措施，不等同于新规则已经生效。",
-          "source": "IT之家（央视新闻报道）",
-          "url": "https://www.ithome.com/1/047/894.htm"
+          "title": "韩国发布AI与个人信息保护相关指引",
+          "summary": "12月28日，韩国个人信息保护委员会公布相关指引，关注人工智能应用中个人信息的必要处理、透明度、用户控制及风险管理。企业需要结合实际数据处理流程落实相关责任，而非只在产品界面增加提示。",
+          "source": "韩国个人信息保护委员会",
+          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12762"
+        },
+        {
+          "title": "美国先进芯片出口法案面临新进展",
+          "summary": "12月28日美联社报道，美国总统表示不会签署相关先进芯片出口法案，但拟让其于2027年1月1日依法生效。该报道反映的是此时的立法进展，实际义务及执行安排还需依据正式生效文本判断。",
+          "source": "AP 美联社",
+          "url": "https://apnews.com/article/46ae492ad0c609810f270a41f8b913cd"
+        },
+        {
+          "title": "新加坡就涉嫌违规转移AI芯片提出新指控",
+          "summary": "12月28日Politico报道，新加坡有关部门对Megaspeed提出与英伟达AI芯片涉嫌非法转移相关的指控。案件涉及服务器与当地企业之间的交易安排，当前仍属司法程序中的指控，并非有罪裁决。",
+          "source": "Politico",
+          "url": "https://www.politico.com/news/2026/12/28/singapore-charges-megaspeed-over-alleged-illegal-transfers-of-nvidia-ai-chips-01228223"
         }
       ]
     },
@@ -119,28 +131,22 @@
       "title": "AI 大咖观点与公开发言",
       "items": [
         {
-          "title": "马斯克谈 xAI 新模型训练目标",
-          "summary": "北京时间12月26日上午，马斯克在 X 回复关于 xAI 新模型的讨论，谈及不同规模模型的训练和潜在评测目标。他将其表述为目标与期待，并非已实现的独立测试结果；正式模型性能仍需等待发布验证。",
-          "source": "AICoder（X 发言报道，原帖访问受限）",
-          "url": "https://aicoder.com/news"
+          "title": "Addy Osmani 回应 Claude 桌面端设备检测争议",
+          "summary": "12月28日新报道跟进Addy Osmani对Claude桌面端设备检测测试的公开回应。他称测试用于识别转售行为，已被停用，并表示应提高此类测试的标准。数据范围与留存情况仍以可核实的官方披露为准。",
+          "source": "The Next Web（公开发言报道）",
+          "url": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic"
         },
         {
-          "title": "马斯克表示仍欢迎有突出能力的初级工程师",
-          "summary": "北京时间12月27日凌晨，马斯克转发 SpaceX 人才招聘相关消息，称仍愿意聘用已经证明自身能力的初级工程师。这是公开招聘观点，并未披露实际招聘数量或具体标准。",
-          "source": "AICoder（X 原帖链接及报道）",
-          "url": "https://aicoder.com/news/news-20261227-x-discussion-elon-musk-spacex-si-hiring-junior-engineers"
+          "title": "Boris Cherny 的历史缺陷审查方法获实际测试",
+          "summary": "12月28日新文章实际尝试了Claude Code创作者Boris Cherny此前分享的历史缺陷审查思路，并比较Codex和Claude Code的表现。测试未能预言新缺陷，但发现了仍存在的问题；属于有限场景的实践记录，并非官方功能发布。",
+          "source": "Sulat（实际测试报道）",
+          "url": "https://news.sulat.com/2026/12/28/cherny-past-bugs-prompt/"
         },
         {
-          "title": "地平线余凯谈智能驾驶企业的业务边界",
-          "summary": "12月26日地平线官方发布 Horizon On Air 视频对谈。余凯表示公司更适合聚焦芯片、算法及智能驾驶解决方案，而不是亲自进入整车制造。这反映其对技术供应商角色与产业合作边界的判断。",
-          "source": "地平线官方微博（视频对谈）",
-          "url": "https://www.sina.cn/news/detail/5380413335801633.html"
-        },
-        {
-          "title": "Jack Dorsey 谈开放模型和 AI 监管",
-          "summary": "12月26日印度时报报道，Twitter 联合创始人 Jack Dorsey 认为政府应该为更多人参与模型研究提供资源，并支持独立监督。他对少数实验室控制 AI 的担忧属于个人观点，不是监管政策或已经达成的行业共识。",
-          "source": "The Times of India（公开发言报道）",
-          "url": "https://timesofindia.indiatimes.com/technology/tech-news/twitter-founder-jack-dorsey-doesnt-want-five-american-labs-and-two-significant-governments-controlling-ai-says-what-they-should-fund-instead-/articleshow/137052301.cms"
+          "title": "马斯克公布的 Grok 4.8 测试成绩引发讨论",
+          "summary": "12月28日新报道跟进马斯克27日在X分享的Grok 4.8基准测试成绩，其中展示了与其他模型的部分比较。公开成绩来自其分享的材料，并非独立第三方全面测评，不能据此断定模型整体表现领先。",
+          "source": "GIGAZINE（X发言后续报道）",
+          "url": "https://gigazine.net/gsc_news/en/20261228-grok-4-8-benchmark-score/"
         }
       ]
     }
