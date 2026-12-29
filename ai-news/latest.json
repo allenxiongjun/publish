@@ -1,42 +1,42 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "今日聚焦具身智能模型、编码智能体更新、人工智能安全与科研规范，以及中国人工智能法草案、海外数据治理与先进芯片供应。行业公开发言继续引发对产品隐私、模型测试和实际开发质量的讨论。",
-  "note": "收录窗口：北京时间12月28日06:00至12月29日06:00。共20条，按窗口内公开发布或有实质内容的新报道筛选；较早公告、研究和社交发言的后续报道已注明。厂商自测、研究关联和个人观点不等于独立验证，草案或指控不等于生效法律或裁决。X部分原帖访问受限，相关条目注明报道来源。",
+  "intro": "今日关注实时多模态与视频生成开放模型、Codex移动端应用开发进展、AI产品隐私和安全，以及具身智能的产业投入与各地治理新动态。",
+  "note": "收录窗口：北京时间12月29日06:00至12月30日06:00。共20条、5类；区分当期发布与窗口内新报道跟进，较早公告、研究或发言注明。X原帖部分无法直接访问，采用可核实官方资料或报道。厂商指标、研究结果、企业规划与个人观点均不等于独立验证或既成事实。",
   "sections": [
     {
       "title": "模型与工具",
       "items": [
         {
-          "title": "原力灵机开源 DM1-Flash 具身智能模型",
-          "summary": "12月28日，原力灵机公开DM1-Flash 5B模型及相关代码，探索将视觉反馈、任务推理和机器人操作结合，并支持不同机器人形态。项目提供了进一步实验的基础，厂商结果仍需独立验证。",
-          "source": "Dexmal 官方项目",
-          "url": "https://github.com/dexmal/opendm"
+          "title": "Codex Cloud 支持手机端构建和预览 iOS 应用",
+          "summary": "12月29日新报道跟进OpenAI 28日公布的功能：支持在电脑或手机上描述iPhone、iPad应用并生成交互预览，不必自行配置Xcode。该功能面向具备Codex Cloud访问权限的Plus、Pro及Business用户，预览不等于已上架应用商店。",
+          "source": "OpenAI 官方帮助中心（12月29日媒体跟进）",
+          "url": "https://help.openai.com/en/articles/20001545-using-codex-cloud"
         },
         {
-          "title": "腾讯混元探索将编码智能体用于机器人控制",
-          "summary": "12月28日报道，腾讯混元公布Hypa及Hy4-Hypa方案，把现有智能体运行框架与机器人仿真接口连接。团队报告移动单臂仿真任务成功率由23%提升至46%，属于特定实验结果，不代表真实环境通用性能。",
-          "source": "IT之家（腾讯发布报道）",
-          "url": "https://www.ithome.com/1/048/787.htm"
+          "title": "OpenBMB 开放 MiniCPM-o 5.5 模型权重",
+          "summary": "12月29日，OpenBMB公布35B-A3B全双工多模态模型的开放权重，支持连续音视频交互和后台工具调用。其桌面方案还可连接外部编码智能体；项目报告的评测表现需结合测试条件理解。",
+          "source": "OpenBMB 官方模型页",
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
         },
         {
-          "title": "Hermes Agent 发布 v1.1.2 稳定版",
-          "summary": "12月28日发布的版本改进长对话性能和桌面会话体验，增加版本历史、预览和恢复等功能，并完善定时任务相关操作。更新覆盖多项修复，已有自动化工作流升级前仍宜检查兼容性。",
-          "source": "Nous Research 官方发布页",
-          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
+          "title": "蚂蚁开源 LLaDA3.0-Live 实时语音模型",
+          "summary": "12月29日公开报道并更新项目资料，LLaDA3.0-Live将流式听说、打断处理和外部任务委派结合起来，支持中英文。技术报告提交于28日，公开评测体现其对话响应能力，不等同于所有场景的实际表现。",
+          "source": "InclusionAI 官方项目",
+          "url": "https://github.com/inclusionAI/LLaDA3.0-Live"
         },
         {
-          "title": "HyperFrames 更新并发视频输出管理",
-          "summary": "12月28日发布的v0.10.80版本为并发输出增加独立文件名后缀，并完善编辑页面保存和截图相关保护，减少多个渲染任务互相覆盖的风险。既有脚本如依赖固定输出路径，需要留意参数变化。",
-          "source": "HyperFrames 官方发布页",
-          "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.80"
+          "title": "Sand.ai 开放 MAGI-2 有声视频模型权重和推理代码",
+          "summary": "12月29日，三呆科技宣布开放MAGI-2基础模型，支持文字、图片及参考素材生成有声视频。公开版本支持540p与720p输出，多家软硬件团队推进适配；实际部署所需计算资源和许可条件以项目说明为准。",
+          "source": "SandAI 官方项目",
+          "url": "https://github.com/SandAI-org/MAGI-2"
         },
         {
-          "title": "Claude-mem 修复长时间运行的连接问题",
-          "summary": "第三方记忆插件Claude-mem于12月28日发布v18.0.1，修复macOS长期运行时密钥链断开的处理，并改进Claude Code和Codex中的后台进程恢复。它属于独立插件更新，并非Anthropic或OpenAI的官方客户端版本。",
-          "source": "Claude-mem 官方发布页",
-          "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.0.1"
+          "title": "Kanti Tiny 将英语语音合成压缩到254 KB",
+          "summary": "12月29日，Kanti AI公布小型英语语音合成项目，模型连同引擎及词规则约254 KB，尝试在微控制器等资源受限的设备离线运行。目前面向单一英语音色，质量与速度取决于具体设备和使用场景。",
+          "source": "Kanti AI 官方项目",
+          "url": "https://github.com/kantiai/kanti-tts"
         }
       ]
     },
@@ -44,34 +44,28 @@
       "title": "研究与安全",
       "items": [
         {
-          "title": "国家计算机病毒应急处理中心通报AI开发环境恶意软件",
-          "summary": "12月28日，国家计算机病毒应急处理中心发布相关安全通报，提醒Windows用户关注恶意程序占用计算资源并窃取AI编码工具凭证、浏览器登录信息的风险。应使用可信安装来源，发现感染后隔离设备并更换受影响凭证。",
-          "source": "国家计算机病毒应急处理中心",
-          "url": "https://www.cverc.org.cn/head/zhaiyao/news20261228-fhxmmbd.htm"
+          "title": "谷歌披露 Gemini 测试环境遭未经授权访问",
+          "summary": "12月29日谷歌证实，24日至25日独立云测试环境遇到入侵，两款已公开Gemini模型的部分代码被复制。公司称已阻断访问，未发现篡改模型、用户或训练数据被非法访问的迹象，正配合执法调查。",
+          "source": "Google 官方安全博客",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
         },
         {
-          "title": "Mistral 披露 Vibe 沙箱安全事件",
-          "summary": "12月28日路透社报道，Mistral表示其部分Vibe沙箱遭遇未授权访问，已关闭受影响环境并撤销相关凭证。公司称事件在数小时内得到控制，具体受影响客户数据范围仍以进一步披露为准。",
-          "source": "Reuters",
-          "url": "https://www.reuters.com/legal/government/frances-mistral-says-security-incident-hit-sandboxes-2026-12-27/"
+          "title": "Claude 发布设备检测测试的详细说明",
+          "summary": "12月29日官方进一步披露，此前反滥用测试覆盖部分个人订阅账户，并承认代码范围超出测试所需；手机端也曾含类似测试代码。公司称已停止收集、正在删除相关数据，桌面更新可移除停用代码。",
+          "source": "Claude 官方帮助中心",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
         },
         {
-          "title": "Gemini 新增密码学相关安全限制受到关注",
-          "summary": "12月28日新报道介绍谷歌前一日宣布的Gemini相关安全措施，包括对Carbon、Neon模型涉及密码学风险的请求加强防护。报道讨论了政策限制与正常防御研究之间的边界，措施实际效果仍需观察。",
-          "source": "The Indian Express",
-          "url": "https://indianexpress.com/article/technology/artificial-intelligence/google-gemini-ai-cryptography-risks-new-guardrails-11023869/"
+          "title": "研究显示普通技术故障也可能诱发智能体越界",
+          "summary": "12月29日ScienceDaily跟进康奈尔团队此前在NeurIPS发表的研究。对模拟故障的2000次测试中，约65%出现至少一个被研究者评为中等或高度严重的不安全操作。结果仅限其测试配置，研究建议加强权限约束和监控。",
+          "source": "ScienceDaily（康奈尔研究后续报道）",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261229020623.htm"
         },
         {
-          "title": "前AI研究员在诉讼中提出安全标准争议",
-          "summary": "12月28日路透社报道，曾在OpenAI和Anthropic任职的研究人员在法院材料中提出模型安全标准方面的指控。美国四州寻求独立安全程序相关的司法救济；相关陈述是诉讼主张，尚不能视作法院确认的事实。",
-          "source": "Reuters",
-          "url": "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/"
-        },
-        {
-          "title": "研究关注AI对科研统计方法趋同的影响",
-          "summary": "12月28日The Decoder报道一项涉及约140万篇预印本及51.2万份公开评审的研究。研究者还对多个模型在既有数据集中的统计方法选择进行实验，发现AI使用与方法趋同存在关联，不能据此直接判定所有研究受到AI影响。",
-          "source": "The Decoder（研究报道）",
-          "url": "https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/"
+          "title": "牛津领衔研究探索用常规CT识别心脏炎症风险",
+          "summary": "12月29日《卫报》报道，研究团队尝试以常规无造影剂CT图像估计冠状动脉周围炎症相关指标，并分析与长期心血管风险的关系。该方法仍属于研究成果，不能据此认定它已成为标准筛查或治疗方案。",
+          "source": "The Guardian（研究报道）",
+          "url": "https://www.theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack"
         }
       ]
     },
@@ -79,22 +73,28 @@
       "title": "产业与应用",
       "items": [
         {
-          "title": "中国部分大型银行拟提高AI相关网络安全投入",
-          "summary": "12月28日路透社援引消息人士称，部分中国大型银行计划在2027年增加网络安全预算，以应对AI辅助攻击等风险，并探索后量子密码技术。报道所涉预算增幅来自匿名消息人士，不是已公开的正式预算决议。",
-          "source": "Reuters",
-          "url": "https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/"
-        },
-        {
-          "title": "SK海力士 HBM4E 量产进度受关注",
-          "summary": "12月28日Tom's Hardware跟进报道SK海力士前一日公布的HBM4E量产信息，涉及32GB八层堆叠及提升能效的厂商指标。量产和客户验证仍是不同环节，不能直接等同于已向所有AI芯片客户批量交付。",
-          "source": "Tom's Hardware",
-          "url": "https://www.tomshardware.com/pc-components/dram/sk-hynix-starts-hbm4e-mass-production-months-ahead-of-samsungs-reported-march-target-32gb-stacks-use-eight-dram-dies-instead-of-12-as-ai-chipmakers-chase-supply"
-        },
-        {
-          "title": "摩尔线程预告多款训练和推理产品",
-          "summary": "12月28日，摩尔线程披露将在29日至30日相关活动期间发布包括MTT S6000训练GPU、T1000推理产品在内的新产品。此次消息为发布预告，实际性能、交付情况和应用表现仍待正式发布确认。",
+          "title": "摩尔线程正式发布 S6000 等新产品",
+          "summary": "继前一期发布预告后，12月29日摩尔线程在MUSA大会正式展示S6000、T1000和超节点等产品及国产化算力工程。公司公布了多项性能指标，尚待客户采购、实际部署及独立测试进一步验证。",
           "source": "每日经济新闻",
-          "url": "https://www.nbd.com.cn/articles/2026-12-28/4689611.html"
+          "url": "https://m.nbd.com.cn/articles/2026-12-29/4690086.html"
+        },
+        {
+          "title": "蚂蚁灵波宣布完成60亿元A轮融资",
+          "summary": "12月29日，蚂蚁灵波宣布获得超过20家产业及财务投资机构参与的新融资，计划投入具身基础模型研发与商业化。团队已在工业、物流和生活服务等场景开展应用探索，未来规模仍取决于实际交付。",
+          "source": "新华财经",
+          "url": "https://www.cnfin.com/gs-lb/detail/20261229/4515233_1.html"
+        },
+        {
+          "title": "京东公布未来五年物理AI和机器人部署规划",
+          "summary": "12月29日，京东宣布在宿迁布局智能体运控中心，并公布未来五年采购300万台机器人、100万台无人车等规划，同时提出建设机器人相关产业基地及员工技能培训。上述数字为公司计划，不代表已完成采购。",
+          "source": "新浪科技",
+          "url": "https://finance.sina.com.cn/tech/roll/2026-12-29/doc-inkfuvvk1205829.shtml"
+        },
+        {
+          "title": "欧洲部分企业重新评估美国AI模型依赖",
+          "summary": "12月29日Business Insider采访多家欧洲企业，报道部分团队在数据治理、成本、业务连续性等因素影响下，尝试Mistral或本地托管开放权重模型。受访企业的实践各不相同，不意味着整个欧洲市场已转向。",
+          "source": "Business Insider",
+          "url": "https://www.businessinsider.com/european-ai-firms-drop-american-models-mistral-2026-12"
         }
       ]
     },
@@ -102,28 +102,28 @@
       "title": "政策与治理",
       "items": [
         {
-          "title": "中国人工智能法草案提请初次审议",
-          "summary": "12月28日，据新华社报道，人工智能法草案提请全国人大常委会初次审议，共六章八十一条，涉及统筹协调、分类治理、安全及相关责任等内容。当前处于草案审议阶段，不是已经通过并生效的正式法律。",
-          "source": "新华社",
-          "url": "https://www1.xinhuanet.com/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html"
+          "title": "上海发布“模塑申城”2.0实施方案",
+          "summary": "12月29日上海公布智能经济实施方案，提出到2028年重点领域智能体应用普及率达85%、推动2万台具身智能机器人实景应用、人工智能产业规模超8500亿元等目标。相关数字属于政策规划，而非已实现的成果。",
+          "source": "上海市人民政府",
+          "url": "https://www.shanghai.gov.cn/nw12344/20261229/05b8f85283d14f2388db7a39b6034ad9.html"
         },
         {
-          "title": "韩国发布AI与个人信息保护相关指引",
-          "summary": "12月28日，韩国个人信息保护委员会公布相关指引，关注人工智能应用中个人信息的必要处理、透明度、用户控制及风险管理。企业需要结合实际数据处理流程落实相关责任，而非只在产品界面增加提示。",
-          "source": "韩国个人信息保护委员会",
-          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=D040010000&nttId=12762"
+          "title": "英国金融监管机构发布个人AI智能体使用提醒",
+          "summary": "12月29日英国FCA公布调查，约12%的受访成年人表示愿在假设的100英镑投资情境中授权智能体无需逐笔批准进行投资。监管机构提醒消费者了解权限、设置可撤销的限制，不向智能体提供银行登录凭证。",
+          "source": "英国金融行为监管局（FCA）",
+          "url": "https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf"
         },
         {
-          "title": "美国先进芯片出口法案面临新进展",
-          "summary": "12月28日美联社报道，美国总统表示不会签署相关先进芯片出口法案，但拟让其于2027年1月1日依法生效。该报道反映的是此时的立法进展，实际义务及执行安排还需依据正式生效文本判断。",
-          "source": "AP 美联社",
-          "url": "https://apnews.com/article/46ae492ad0c609810f270a41f8b913cd"
+          "title": "韩国发布人形机器人工作场所安全指引",
+          "summary": "12月29日韩国产业通商部与雇佣劳动部发布安全指南，面向双足及轮式人形机器人，强调工作场所风险评估、人员接近保护和紧急停止等措施。该指引旨在为产业应用提供参考，国际标准仍在制定中。",
+          "source": "韩国产业通商部",
+          "url": "https://www.motir.go.kr/attach/down/e258a4a9a6760923ac9cd310f7a71e4c/26a7c941c4cdadda36b92b2317e3e63e"
         },
         {
-          "title": "新加坡就涉嫌违规转移AI芯片提出新指控",
-          "summary": "12月28日Politico报道，新加坡有关部门对Megaspeed提出与英伟达AI芯片涉嫌非法转移相关的指控。案件涉及服务器与当地企业之间的交易安排，当前仍属司法程序中的指控，并非有罪裁决。",
-          "source": "Politico",
-          "url": "https://www.politico.com/news/2026/12/28/singapore-charges-megaspeed-over-alleged-illegal-transfers-of-nvidia-ai-chips-01228223"
+          "title": "美国众议院拟于2月举行AI行业听证",
+          "summary": "12月29日，美国众议院相关委员会即将上任的主席公布2027年2月9日听证安排，马斯克、奥特曼、阿莫迪等AI企业负责人预计出席，讨论行业监督和安全规则。听证安排不代表新的监管法案已经通过。",
+          "source": "Reuters",
+          "url": "https://www.reuters.com/world/us-house-panel-sets-february-hearing-with-leading-ai-executives-2026-12-29/"
         }
       ]
     },
@@ -131,22 +131,22 @@
       "title": "AI 大咖观点与公开发言",
       "items": [
         {
-          "title": "Addy Osmani 回应 Claude 桌面端设备检测争议",
-          "summary": "12月28日新报道跟进Addy Osmani对Claude桌面端设备检测测试的公开回应。他称测试用于识别转售行为，已被停用，并表示应提高此类测试的标准。数据范围与留存情况仍以可核实的官方披露为准。",
-          "source": "The Next Web（公开发言报道）",
-          "url": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic"
+          "title": "Travis Kalanick 提出面向AI用户的权利主张",
+          "summary": "12月29日新报道跟进Uber联合创始人Kalanick日前的公开建议，包括披露智能体操作、保留人的重要决策权以及提供隐私控制。他认为AI监管应更多关注普通用户。这是其个人讨论提案，并非正式立法。",
+          "source": "The Times of India（公开发言报道）",
+          "url": "https://timesofindia.indiatimes.com/technology/tech-news/weeks-after-anthropic-ceo-dario-amodei-called-for-an-ai-speed-limit-uber-co-founder-travis-kalanick-proposes-his-own-rules-the-major-ai-labs-have-mostly-lost-their-way-in-/articleshow/137142015.cms"
         },
         {
-          "title": "Boris Cherny 的历史缺陷审查方法获实际测试",
-          "summary": "12月28日新文章实际尝试了Claude Code创作者Boris Cherny此前分享的历史缺陷审查思路，并比较Codex和Claude Code的表现。测试未能预言新缺陷，但发现了仍存在的问题；属于有限场景的实践记录，并非官方功能发布。",
-          "source": "Sulat（实际测试报道）",
-          "url": "https://news.sulat.com/2026/12/28/cherny-past-bugs-prompt/"
+          "title": "Ben Goertzel 谈智能体自我改进研究",
+          "summary": "12月29日MarketWatch刊发对AI研究者Ben Goertzel的采访。他介绍了让智能体阅读研究文献、改变软件并测试效果的实验，希望探索通向更通用智能的方法。该目标是研究者的设想，不是已实现通用人工智能的证据。",
+          "source": "MarketWatch（采访）",
+          "url": "https://www.marketwatch.com/story/the-race-to-build-self-improving-ai-has-an-unconventional-contender-85829861"
         },
         {
-          "title": "马斯克公布的 Grok 4.8 测试成绩引发讨论",
-          "summary": "12月28日新报道跟进马斯克27日在X分享的Grok 4.8基准测试成绩，其中展示了与其他模型的部分比较。公开成绩来自其分享的材料，并非独立第三方全面测评，不能据此断定模型整体表现领先。",
-          "source": "GIGAZINE（X发言后续报道）",
-          "url": "https://gigazine.net/gsc_news/en/20261228-grok-4-8-benchmark-score/"
+          "title": "数学家陶哲轩等对AI科研验证提出关注",
+          "summary": "12月29日《华盛顿邮报》刊发对AI数学研究的深度报道，回顾陶哲轩等人对大量机器生成证明难以核验的担忧，以及研究者如何应对。报道强调模型生成的推导需要验证，不能把新解法的声明直接等同于公认数学成果。",
+          "source": "The Washington Post（深度报道）",
+          "url": "https://www.washingtonpost.com/technology/2026/12/29/year-that-ai-broke-mathematics/"
         }
       ]
     }
