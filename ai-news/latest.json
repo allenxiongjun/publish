@@ -1,42 +1,48 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "edition": "晨刊",
   "timezone": "Asia/Shanghai",
-  "intro": "今日关注实时多模态与视频生成开放模型、Codex移动端应用开发进展、AI产品隐私和安全，以及具身智能的产业投入与各地治理新动态。",
-  "note": "收录窗口：北京时间12月29日06:00至12月30日06:00。共20条、5类；区分当期发布与窗口内新报道跟进，较早公告、研究或发言注明。X原帖部分无法直接访问，采用可核实官方资料或报道。厂商指标、研究结果、企业规划与个人观点均不等于独立验证或既成事实。",
+  "intro": "今日关注千问图像与语音升级、国产机器人与科研工具、多智能体协作研究、企业AI落地与算力建设，以及AI治理和行业领袖对2027年的展望。",
+  "note": "收录窗口：北京时间12月30日06:00至12月31日06:00。共20条、5类；区分当期发布与窗口内新报道、论文新公开及既往事件。X原帖部分无法直接访问，采用可核实的官方资料或可信报道。厂商自测、研究结果、项目规划和个人观点不代表独立验证或既成事实。",
   "sections": [
     {
       "title": "模型与工具",
       "items": [
         {
-          "title": "Codex Cloud 支持手机端构建和预览 iOS 应用",
-          "summary": "12月29日新报道跟进OpenAI 28日公布的功能：支持在电脑或手机上描述iPhone、iPad应用并生成交互预览，不必自行配置Xcode。该功能面向具备Codex Cloud访问权限的Plus、Pro及Business用户，预览不等于已上架应用商店。",
-          "source": "OpenAI 官方帮助中心（12月29日媒体跟进）",
-          "url": "https://help.openai.com/en/articles/20001545-using-codex-cloud"
+          "title": "千问发布 Qwen-Image-3.5，支持多参考图与透明背景",
+          "summary": "阿里12月30日介绍新一代图像生成和编辑模型，单次最多可输入10张参考图，并支持直接生成带透明通道的PNG。官方展示了多轮细化编辑和多语言文字生成，可用于海报、商品素材和设计工作流。",
+          "source": "Qwen 官方博客",
+          "url": "https://qwen.ai/blog?id=qwen-image-3.5"
         },
         {
-          "title": "OpenBMB 开放 MiniCPM-o 5.5 模型权重",
-          "summary": "12月29日，OpenBMB公布35B-A3B全双工多模态模型的开放权重，支持连续音视频交互和后台工具调用。其桌面方案还可连接外部编码智能体；项目报告的评测表现需结合测试条件理解。",
-          "source": "OpenBMB 官方模型页",
-          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+          "title": "Qwen-Audio-4 系列上线，覆盖实时交互、合成和识别",
+          "summary": "阿里云12月30日上架新一代语音模型，涵盖实时语音交互、语音合成和流式识别。其中实时识别可选择输出说话人标识，支持多人重叠发言、方言与热词定制，适合会议字幕、客服记录和语音应用开发。",
+          "source": "阿里云百炼官方文档",
+          "url": "https://help.aliyun.com/zh/model-studio/newly-released-models"
         },
         {
-          "title": "蚂蚁开源 LLaDA3.0-Live 实时语音模型",
-          "summary": "12月29日公开报道并更新项目资料，LLaDA3.0-Live将流式听说、打断处理和外部任务委派结合起来，支持中英文。技术报告提交于28日，公开评测体现其对话响应能力，不等同于所有场景的实际表现。",
-          "source": "InclusionAI 官方项目",
-          "url": "https://github.com/inclusionAI/LLaDA3.0-Live"
+          "title": "Qwen Code v0.35.0 更新多会话协作与技能管理",
+          "summary": "12月30日发布的新版本引入实验性多会话 Swarm 面板，可集中查看协作任务；托管会话支持在模型运行中立即发送排队消息，学习所得技能可安装和回滚。此版本为开发工具更新，并非新的模型发布。",
+          "source": "Qwen Code GitHub",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0"
         },
         {
-          "title": "Sand.ai 开放 MAGI-2 有声视频模型权重和推理代码",
-          "summary": "12月29日，三呆科技宣布开放MAGI-2基础模型，支持文字、图片及参考素材生成有声视频。公开版本支持540p与720p输出，多家软硬件团队推进适配；实际部署所需计算资源和许可条件以项目说明为准。",
-          "source": "SandAI 官方项目",
-          "url": "https://github.com/SandAI-org/MAGI-2"
+          "title": "小米推出 Xiaomi-Robotics-2 通用机器人基座模型",
+          "summary": "小米12月30日公布新一代机器人模型，重点展示陌生环境中的任务执行、适配新任务和长时间自主作业。公司称模型在开放场景完成逾200项任务，并展示工厂连续折箱实验；模型开源和API服务属于后续计划。",
+          "source": "小米机器人官方网站",
+          "url": "https://robotics.xiaomi.com/xiaomi-robotics-2.html"
         },
         {
-          "title": "Kanti Tiny 将英语语音合成压缩到254 KB",
-          "summary": "12月29日，Kanti AI公布小型英语语音合成项目，模型连同引擎及词规则约254 KB，尝试在微控制器等资源受限的设备离线运行。目前面向单一英语音色，质量与速度取决于具体设备和使用场景。",
-          "source": "Kanti AI 官方项目",
-          "url": "https://github.com/kantiai/kanti-tts"
+          "title": "Kimi 上线生命科学科研套件",
+          "summary": "月之暗面12月30日推出Kimi生命科学能力包，在Kimi Work与网页端上线。套件提供20项科研技能，连接十余个生物医学数据库，覆盖靶点评估、组学分析、蛋白质设计、科研绘图及论文辅助等工作。",
+          "source": "第一财经",
+          "url": "https://www.yicai.com/news/103513134.html"
+        },
+        {
+          "title": "豆包工作新增创作入口，面向电商批量生成素材",
+          "summary": "12月30日，豆包工作上线面向电商、社媒和品牌的创作入口。商家可选择商品主图、详情页、模特图或带货视频等模板，按销售平台、语言、画幅等要求生成多套素材，不必从复杂提示词开始。",
+          "source": "亿邦动力",
+          "url": "https://www.ebrun.com/20261230/733694.shtml"
         }
       ]
     },
@@ -44,28 +50,22 @@
       "title": "研究与安全",
       "items": [
         {
-          "title": "谷歌披露 Gemini 测试环境遭未经授权访问",
-          "summary": "12月29日谷歌证实，24日至25日独立云测试环境遇到入侵，两款已公开Gemini模型的部分代码被复制。公司称已阻断访问，未发现篡改模型、用户或训练数据被非法访问的迹象，正配合执法调查。",
-          "source": "Google 官方安全博客",
-          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+          "title": "Redwood Research 分析前沿AI研发知识产权泄露风险",
+          "summary": "Redwood Research于12月30日发表分析，讨论即使未窃取模型权重，研发代码、训练方法等信息泄露也可能影响领先实验室的技术优势。文章为假设场景与安全风险分析，并非证实某一具体失窃事件，主张加强研发安全防护。",
+          "source": "Redwood Research",
+          "url": "https://www.redwoodresearch.org/blog/could-chinese-ip-theft-destroy-the"
         },
         {
-          "title": "Claude 发布设备检测测试的详细说明",
-          "summary": "12月29日官方进一步披露，此前反滥用测试覆盖部分个人订阅账户，并承认代码范围超出测试所需；手机端也曾含类似测试代码。公司称已停止收集、正在删除相关数据，桌面更新可移除停用代码。",
-          "source": "Claude 官方帮助中心",
-          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+          "title": "Anthropic 确认曾遭未成功的入侵尝试",
+          "summary": "路透社12月30日报道，Anthropic称其此前在谷歌AI系统遭入侵的相近时期也遇到未成功的攻击尝试，公司表示没有证据表明其数据或知识产权遭窃。该消息反映前沿模型开发企业面临的安全挑战。",
+          "source": "路透社",
+          "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/"
         },
         {
-          "title": "研究显示普通技术故障也可能诱发智能体越界",
-          "summary": "12月29日ScienceDaily跟进康奈尔团队此前在NeurIPS发表的研究。对模拟故障的2000次测试中，约65%出现至少一个被研究者评为中等或高度严重的不安全操作。结果仅限其测试配置，研究建议加强权限约束和监控。",
-          "source": "ScienceDaily（康奈尔研究后续报道）",
-          "url": "https://www.sciencedaily.com/releases/2026/12/261229020623.htm"
-        },
-        {
-          "title": "牛津领衔研究探索用常规CT识别心脏炎症风险",
-          "summary": "12月29日《卫报》报道，研究团队尝试以常规无造影剂CT图像估计冠状动脉周围炎症相关指标，并分析与长期心血管风险的关系。该方法仍属于研究成果，不能据此认定它已成为标准筛查或治疗方案。",
-          "source": "The Guardian（研究报道）",
-          "url": "https://www.theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack"
+          "title": "研究探索大规模多智能体路由的准确率与成本",
+          "summary": "arXiv于12月30日列出这篇12月28日提交的预印本。研究利用语义检索、重排和模型选择三阶段流程，在AWS支持业务逾1200个子智能体的内部数据上测试；作者报告小模型结合该流程可接近更大模型的路由表现，成本更低。",
+          "source": "arXiv 预印本",
+          "url": "https://arxiv.org/abs/2612.45484"
         }
       ]
     },
@@ -73,28 +73,34 @@
       "title": "产业与应用",
       "items": [
         {
-          "title": "摩尔线程正式发布 S6000 等新产品",
-          "summary": "继前一期发布预告后，12月29日摩尔线程在MUSA大会正式展示S6000、T1000和超节点等产品及国产化算力工程。公司公布了多项性能指标，尚待客户采购、实际部署及独立测试进一步验证。",
-          "source": "每日经济新闻",
-          "url": "https://m.nbd.com.cn/articles/2026-12-29/4690086.html"
+          "title": "Sharon AI 公布9.2亿美元GPU算力合同",
+          "summary": "Sharon AI于12月30日宣布签订约4.75年期的GPU算力服务合同，涉及10.6兆瓦算力设施，预计合同总额约9.2亿美元。公司同时公布融资安排，为算力扩建提供资金；合同额属于多年预计服务价值，并非当期收入。",
+          "source": "Sharon AI 官方公告",
+          "url": "https://sharonai.com/press-releases/sharon-ai-signs-us920-million-gpu-contract-for-10-6-mw-over-4-75-years/"
         },
         {
-          "title": "蚂蚁灵波宣布完成60亿元A轮融资",
-          "summary": "12月29日，蚂蚁灵波宣布获得超过20家产业及财务投资机构参与的新融资，计划投入具身基础模型研发与商业化。团队已在工业、物流和生活服务等场景开展应用探索，未来规模仍取决于实际交付。",
-          "source": "新华财经",
-          "url": "https://www.cnfin.com/gs-lb/detail/20261229/4515233_1.html"
+          "title": "NRG 计划投资32亿美元建设AI数据中心供电项目",
+          "summary": "路透社12月30日报道，能源企业NRG拟在得克萨斯州投资约32亿美元建设燃气发电设施，为一家大型AI数据中心客户提供约1吉瓦电力，并安排15年供电协议。项目反映AI算力需求正推动长期电力基础设施投入。",
+          "source": "路透社",
+          "url": "https://www.reuters.com/business/energy/nrg-invest-32-billion-texas-gas-plant-ai-data-center-deal-2026-12-30/"
         },
         {
-          "title": "京东公布未来五年物理AI和机器人部署规划",
-          "summary": "12月29日，京东宣布在宿迁布局智能体运控中心，并公布未来五年采购300万台机器人、100万台无人车等规划，同时提出建设机器人相关产业基地及员工技能培训。上述数字为公司计划，不代表已完成采购。",
-          "source": "新浪科技",
-          "url": "https://finance.sina.com.cn/tech/roll/2026-12-29/doc-inkfuvvk1205829.shtml"
+          "title": "腾讯小元AI助理实测：从对话走向日常任务执行",
+          "summary": "科创板日报12月30日发布小元实测。该应用此前已于12月25日登陆iOS、12月29日上线安卓，新的体验报道展示了日程、待办、生活服务、代拨电话等操作能力，部分涉及实际执行的任务通过确认卡片与用户交互。",
+          "source": "科创板日报／东方财富",
+          "url": "https://finance.eastmoney.com/a/202612303968374525.html"
         },
         {
-          "title": "欧洲部分企业重新评估美国AI模型依赖",
-          "summary": "12月29日Business Insider采访多家欧洲企业，报道部分团队在数据治理、成本、业务连续性等因素影响下，尝试Mistral或本地托管开放权重模型。受访企业的实践各不相同，不意味着整个欧洲市场已转向。",
-          "source": "Business Insider",
-          "url": "https://www.businessinsider.com/european-ai-firms-drop-american-models-mistral-2026-12"
+          "title": "Dropbox 分享用AI整合产品发布资料的实践",
+          "summary": "AWS于12月30日披露Dropbox的产品发布流程改造案例：借助AWS Quick工作流与知识库，从分散的二十余套系统汇集发布说明、常见问题和支持指南等资料。此前人工整理约需40小时，新流程由业务团队管理并保留审核。",
+          "source": "AWS 官方技术博客",
+          "url": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/"
+        },
+        {
+          "title": "物流公司Senpex用MCP智能体查询配送数据",
+          "summary": "AWS于12月30日介绍北美物流平台Senpex的应用案例。其基于Bedrock AgentCore搭建MCP服务，使调度人员可通过自然语言查询订单风险、配送状况和司机表现等运营数据，公开案例称查询通常在一分钟以内完成。",
+          "source": "AWS 官方技术博客",
+          "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/"
         }
       ]
     },
@@ -102,28 +108,22 @@
       "title": "政策与治理",
       "items": [
         {
-          "title": "上海发布“模塑申城”2.0实施方案",
-          "summary": "12月29日上海公布智能经济实施方案，提出到2028年重点领域智能体应用普及率达85%、推动2万台具身智能机器人实景应用、人工智能产业规模超8500亿元等目标。相关数字属于政策规划，而非已实现的成果。",
-          "source": "上海市人民政府",
-          "url": "https://www.shanghai.gov.cn/nw12344/20261229/05b8f85283d14f2388db7a39b6034ad9.html"
+          "title": "意大利企业Domyn牵头竞标欧盟AI超级工厂",
+          "summary": "路透社12月30日报道，意大利AI企业Domyn正在牵头争取在意大利建设欧盟AI超级工厂。该项目属于欧盟扩大本土算力基础设施的竞争性计划，拟议方案与正式获批存在区别，当前尚未确认取得建设资格。",
+          "source": "路透社",
+          "url": "https://www.reuters.com/legal/litigation/domyn-leads-italys-bid-host-eu-ai-gigafactory-2026-12-30/"
         },
         {
-          "title": "英国金融监管机构发布个人AI智能体使用提醒",
-          "summary": "12月29日英国FCA公布调查，约12%的受访成年人表示愿在假设的100英镑投资情境中授权智能体无需逐笔批准进行投资。监管机构提醒消费者了解权限、设置可撤销的限制，不向智能体提供银行登录凭证。",
-          "source": "英国金融行为监管局（FCA）",
-          "url": "https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf"
+          "title": "中国支付清算协会回应AI相关支付安全风险",
+          "summary": "12月30日，中国支付清算协会就近期金融系统网络攻击风险发布回应，指出有关攻击主要针对企业财务信息系统，并澄清支付机构未直接接入相关银企直联支付通道。协会提出加强风险监测与安全管理，提醒企业重视支付链路防护。",
+          "source": "央视新闻／国际在线",
+          "url": "https://news.cri.cn/20261230/8277541e-15e9-429a-a40b-a4513672160e.html"
         },
         {
-          "title": "韩国发布人形机器人工作场所安全指引",
-          "summary": "12月29日韩国产业通商部与雇佣劳动部发布安全指南，面向双足及轮式人形机器人，强调工作场所风险评估、人员接近保护和紧急停止等措施。该指引旨在为产业应用提供参考，国际标准仍在制定中。",
-          "source": "韩国产业通商部",
-          "url": "https://www.motir.go.kr/attach/down/e258a4a9a6760923ac9cd310f7a71e4c/26a7c941c4cdadda36b92b2317e3e63e"
-        },
-        {
-          "title": "美国众议院拟于2月举行AI行业听证",
-          "summary": "12月29日，美国众议院相关委员会即将上任的主席公布2027年2月9日听证安排，马斯克、奥特曼、阿莫迪等AI企业负责人预计出席，讨论行业监督和安全规则。听证安排不代表新的监管法案已经通过。",
-          "source": "Reuters",
-          "url": "https://www.reuters.com/world/us-house-panel-sets-february-hearing-with-leading-ai-executives-2026-12-29/"
+          "title": "得克萨斯州围绕数据中心能源与用水加强政策讨论",
+          "summary": "美联社12月30日报道，得克萨斯州新一届领导层围绕大型数据中心审批提出更严格的政策主张，焦点涉及电力供应、水资源和居民承担的成本。相关表态反映当地对AI基础设施扩张的争议，目前并非已经生效的统一新法规。",
+          "source": "美联社",
+          "url": "https://apnews.com/article/d690a2ecc62ecbe12a97db62cdfb8876"
         }
       ]
     },
@@ -131,22 +131,22 @@
       "title": "AI 大咖观点与公开发言",
       "items": [
         {
-          "title": "Travis Kalanick 提出面向AI用户的权利主张",
-          "summary": "12月29日新报道跟进Uber联合创始人Kalanick日前的公开建议，包括披露智能体操作、保留人的重要决策权以及提供隐私控制。他认为AI监管应更多关注普通用户。这是其个人讨论提案，并非正式立法。",
-          "source": "The Times of India（公开发言报道）",
-          "url": "https://timesofindia.indiatimes.com/technology/tech-news/weeks-after-anthropic-ceo-dario-amodei-called-for-an-ai-speed-limit-uber-co-founder-travis-kalanick-proposes-his-own-rules-the-major-ai-labs-have-mostly-lost-their-way-in-/articleshow/137142015.cms"
+          "title": "马斯克回应有关Grok利用Anthropic模型训练的报道",
+          "summary": "《纽约时报》刊文指SpaceX曾通过Anthropic模型输出训练Grok。路透社12月30日报道相关指控及马斯克在X上的回应，他质疑所涉训练数据的质量。该事件引发对模型蒸馏与平台授权的讨论，具体指控尚非已经独立确认的事实。",
+          "source": "路透社",
+          "url": "https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/"
         },
         {
-          "title": "Ben Goertzel 谈智能体自我改进研究",
-          "summary": "12月29日MarketWatch刊发对AI研究者Ben Goertzel的采访。他介绍了让智能体阅读研究文献、改变软件并测试效果的实验，希望探索通向更通用智能的方法。该目标是研究者的设想，不是已实现通用人工智能的证据。",
-          "source": "MarketWatch（采访）",
-          "url": "https://www.marketwatch.com/story/the-race-to-build-self-improving-ai-has-an-unconventional-contender-85829861"
+          "title": "微软AI负责人苏莱曼发布2027年AI展望",
+          "summary": "路透社12月30日报道，微软AI负责人Mustafa Suleyman对2027年提出多项预测，包括AI可能加速医学研究，同时警告自主系统出现严重失控事件的风险。上述内容为其个人未来判断，而非已经发生的突破或事故。",
+          "source": "路透社",
+          "url": "https://www.reuters.com/legal/litigation/microsoft-ai-chief-predicts-major-rogue-ai-incident-medical-breakthroughs-2027-2026-12-30/"
         },
         {
-          "title": "数学家陶哲轩等对AI科研验证提出关注",
-          "summary": "12月29日《华盛顿邮报》刊发对AI数学研究的深度报道，回顾陶哲轩等人对大量机器生成证明难以核验的担忧，以及研究者如何应对。报道强调模型生成的推导需要验证，不能把新解法的声明直接等同于公认数学成果。",
-          "source": "The Washington Post（深度报道）",
-          "url": "https://www.washingtonpost.com/technology/2026/12/29/year-that-ai-broke-mathematics/"
+          "title": "Meta AI负责人Alexandr Wang回应争议言论",
+          "summary": "12月30日的报道关注Meta AI负责人Alexandr Wang早前私人活动言论引发的争议。他在X上为措辞道歉，并表示相关风险需要认真讨论，但他相信风险可以缓解。报道反映行业对AI影响就业、经济权力和社会治理的分歧。",
+          "source": "Business Insider",
+          "url": "https://www.businessinsider.com/alexandr-wangs-r-word-ai-remarks-critics-defenders-debate-2026-12"
         }
       ]
     }
