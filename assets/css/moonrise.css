@@ -209,3 +209,15 @@ html:not([data-studio-mode="moon"]) #studio-outro .lunar-links a:hover { color:#
 }
 
 @media(max-width:600px){#studio-outro .lunar-links a{font-size:12px;padding-inline:9px;gap:5px;}#studio-outro .lunar-links a::after{font-size:14px;} }
+
+/* Blend the approved artwork into the preceding chapter, without cropping it. */
+html body:has(#studio-outro) #studio-outro::before {
+  content:"";z-index:0;
+  height:clamp(26px,6vw,100px);
+  background:linear-gradient(180deg,var(--sky-seam,#cbd8ef),transparent);
+}
+@media(max-width:600px){
+  #studio-outro {background:#121124;}
+  html:not([data-studio-mode="moon"]) #studio-outro {background:#a9a2c8;}
+  html body:has(#studio-outro) #studio-outro::before {height:clamp(18px,5vw,35px);}
+}
