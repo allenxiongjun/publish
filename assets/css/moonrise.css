@@ -116,3 +116,96 @@ html:not([data-studio-mode="moon"]) #studio-outro a:focus-visible { outline-colo
 }
 @keyframes horizon-rise { from { translate: 0 38px; opacity: .5; } }
 @keyframes moon-sign { from { translate: 0 14px; opacity: 0; filter: blur(5px); } }
+
+
+/* 2027 New Year artwork: the approved day poster and its matched moon edition. */
+html body:has(#studio-outro) #studio-outro::before { content: none; }
+#studio-outro {
+  --outro-art: url("../img/outro-2027-moon.webp");
+  display:block;
+  min-height:0;
+  aspect-ratio:16/9;
+  padding:0;
+}
+html:not([data-studio-mode="moon"]) #studio-outro {
+  --outro-art: url("../img/outro-2027-day.webp");
+}
+#studio-outro .lunar-sky {
+  background-image:var(--outro-art);
+  background-position:center top;
+  background-size:100% auto;
+  background-repeat:no-repeat;
+}
+#studio-outro .lunar-sky .lunar-horizon,
+#studio-outro .lunar-sky .lunar-stars { display:none; }
+#studio-outro #outro-lockup {
+  position:absolute;
+  top:auto;
+  left:auto;
+  right:clamp(16px,4.2vw,64px);
+  bottom:clamp(14px,2.6vw,40px);
+  text-align:right;
+  max-width:min(45%, 390px);
+  z-index:1;
+}
+#studio-outro .outro-title {
+  justify-content:flex-end;
+  gap:.2em;
+  font-size:clamp(14px,1.45vw,24px);
+  line-height:1.25;
+}
+#studio-outro .lunar-name {
+  margin-top:5px;
+  padding-left:0;
+  font-size:clamp(8px,.7vw,11px);
+  letter-spacing:.32em;
+}
+#studio-outro .studio-outro-copy {
+  font-size:clamp(11px,1vw,16px);
+  margin:6px 0 0;
+}
+#studio-outro .outro-poster-accessible {
+  position:absolute;
+  width:1px;height:1px;
+  padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+#studio-outro .lunar-links {
+  left:clamp(16px,4.2vw,64px);transform:none;
+  bottom:clamp(8px,1.9vw,28px);
+  width:auto;margin:0;gap:12px;justify-content:flex-start;
+  z-index:2;
+}
+#studio-outro .lunar-links a {
+  padding:0 13px;
+  background:rgba(13,14,31,.62);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.32);
+  border-radius:999px;
+  backdrop-filter:blur(10px);
+}
+html:not([data-studio-mode="moon"]) #studio-outro .lunar-links a {
+  background:rgba(250,249,255,.82);
+  border-color:rgba(65,48,101,.22);
+  color:#302c50;
+}
+#studio-outro .lunar-links a:hover { color:#f9dfc1; }
+html:not([data-studio-mode="moon"]) #studio-outro .lunar-links a:hover { color:#67459a; }
+@media(max-width:600px){
+  #studio-outro {
+    aspect-ratio:auto;
+    padding:56.25vw 0 8px;
+  }
+  #studio-outro .lunar-sky { bottom:auto;height:56.25vw; }
+  #studio-outro #outro-lockup { top:auto;left:auto;right:14px;bottom:14px; }
+  #studio-outro .outro-title {font-size:13px;}
+  #studio-outro .lunar-name { font-size:8px;margin-top:3px; }
+  #studio-outro .studio-outro-copy { display:none; }
+  #studio-outro .lunar-links {
+    position:relative;
+    left:auto;transform:none;bottom:auto;
+    margin:0 0 0 12px;gap:5px;padding-top:8px;
+  }
+}
+
+@media(max-width:600px){#studio-outro .lunar-links a{font-size:12px;padding-inline:9px;gap:5px;}#studio-outro .lunar-links a::after{font-size:14px;} }
