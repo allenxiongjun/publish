@@ -210,14 +210,48 @@ html:not([data-studio-mode="moon"]) #studio-outro .lunar-links a:hover { color:#
 
 @media(max-width:600px){#studio-outro .lunar-links a{font-size:12px;padding-inline:9px;gap:5px;}#studio-outro .lunar-links a::after{font-size:14px;} }
 
-/* Blend the approved artwork into the preceding chapter, without cropping it. */
-html body:has(#studio-outro) #studio-outro::before {
-  content:"";z-index:0;
-  height:clamp(26px,6vw,100px);
-  background:linear-gradient(180deg,var(--sky-seam,#cbd8ef),transparent);
+/* The poster's sky becomes the continuous homepage atmosphere.  Its art is
+   retained; the sky at its top softly reveals the page-wide gradient beneath. */
+html body:has(#studio-outro):has(.lunar-sky) {
+  --outro-depth:56.25vw;
+  --sky-seam:#a9bced;
+  background:
+    radial-gradient(ellipse 66% clamp(440px,86vw,1160px) at 55% calc(100% - 16vw),
+      rgba(255,226,190,.49) 0%,rgba(240,209,229,.28) 39%,rgba(188,191,244,.16) 62%,transparent 94%),
+    linear-gradient(180deg,#eff1fb 0%,#e2e7fa 30%,#d7ddf5 62%,
+      #becbef calc(100% - var(--outro-depth) - 45vh),
+      var(--sky-seam) calc(100% - var(--outro-depth)),var(--sky-seam) 100%);
+  background-repeat:no-repeat;
 }
-@media(max-width:600px){
-  #studio-outro {background:#121124;}
-  html:not([data-studio-mode="moon"]) #studio-outro {background:#a9a2c8;}
-  html body:has(#studio-outro) #studio-outro::before {height:clamp(18px,5vw,35px);}
+html[data-studio-mode="moon"] body:has(#studio-outro):has(.lunar-sky) {
+  --sky-seam:#0a0b1f;
+  background:
+    radial-gradient(ellipse 65% clamp(440px,86vw,1160px) at 55% calc(100% - 16vw),
+      rgba(120,77,196,.31) 0%,rgba(80,52,153,.20) 38%,rgba(45,34,87,.14) 65%,transparent 94%),
+    linear-gradient(180deg,#19182e 0%,#17162c 30%,#141429 62%,
+      #0e1024 calc(100% - var(--outro-depth) - 45vh),
+      var(--sky-seam) calc(100% - var(--outro-depth)),var(--sky-seam) 100%);
+  background-repeat:no-repeat;
+}
+html body:has(#studio-outro):has(.lunar-sky) #studio-outro::before {content:none;}
+#studio-outro,html:not([data-studio-mode="moon"]) #studio-outro { background:transparent; }
+#studio-outro .lunar-sky {
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.28) 8%,#000 23%);
+  mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.28) 8%,#000 23%);
+}
+@media(max-width:600px) {
+  html body:has(#studio-outro):has(.lunar-sky){--outro-depth:calc(56.25vw + 60px);}
+  #studio-outro .lunar-sky {
+    background-color:transparent;
+  }
+  /* Bottom navigation is a separate low-height strip matching the planet. */
+  #studio-outro .lunar-links { isolation:isolate; }
+  #studio-outro::after {
+    content:"";position:absolute;height:60px;left:0;right:0;bottom:0;z-index:0;pointer-events:none;
+    background:linear-gradient(90deg,#141028,#0a091c);
+  }
+  html:not([data-studio-mode="moon"]) #studio-outro::after {
+    background:linear-gradient(90deg,#bfb9db,#9f9cc6 35%,#9391b8 58%,#8282ab);
+  }
+  #studio-outro #outro-lockup{z-index:2;}
 }
