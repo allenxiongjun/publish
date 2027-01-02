@@ -31,10 +31,11 @@
  };
  const restoreCopy=()=>{showCopy();showGlyphs()};
  const anchors=rows.map(row=>['left','right'].map(edge=>{const n=document.createElement('i');n.className='manifest-run-anchor';n.dataset.edge=edge;n.setAttribute('aria-hidden','true');row.append(n);return n}));
- const corners=['tl','tr','br','bl'].map((where,i)=>{const n=document.createElement('i');n.setAttribute('aria-hidden','true');n.style.cssText='position:absolute;pointer-events:none;width:0;height:0;'+(where[0]==='t'?'top:0;':'bottom:0;')+(where[1]==='l'?'left:0;':'right:0;');rows[1].append(n);return n});
+ const cardCorners=row=>['tl','tr','br','bl'].map(where=>{const n=document.createElement('i');n.setAttribute('aria-hidden','true');n.style.cssText='position:absolute;pointer-events:none;width:0;height:0;'+(where[0]==='t'?'top:0;':'bottom:0;')+(where[1]==='l'?'left:0;':'right:0;');row.append(n);return n});
+ const corners=cardCorners(rows[1]),thirdCorners=cardCorners(rows[2]);
  const svg=el('svg',{class:'manifest-runner','aria-hidden':'true',focusable:'false',preserveAspectRatio:'none'},surface);
  let doors=[0].map(()=>{const g=el('g',{class:'runner-door'},svg);const light=el('rect',{x:-8,y:-29,width:16,height:29,rx:1.5,fill:'currentColor',opacity:.09,stroke:'none'},g);el('path',{d:'M-9 0V-30H9V0 M-11 0H11'},g);const leaf=el('path',{class:'runner-door-leaf',d:'M-8 -29H8V0H-8Z'},g);const knob=el('circle',{cx:4,cy:-14,r:1,fill:'currentColor',stroke:'none'},g);return {g,leaf,knob,light}});
- const trail=el('g',{class:'runner-trail',opacity:0},svg), trailPaths=[el('path',{d:'M-14 -13H-5'},trail),el('path',{d:'M-17 -7H-6'},trail)];
+ const trailLayer=el('g',{},svg),trail=el('g',{class:'runner-trail',opacity:0},trailLayer), trailPaths=[el('path',{d:'M-14 -13H-5'},trail),el('path',{d:'M-17 -7H-6'},trail)];
  // The two simple props use the same ink, with subtle wheels and ball seams.
  const board=el('g',{class:'runner-board','opacity':0},svg);
  const deck=el('path',{d:'M-15 -3Q-13 0 0 0T15 -3',fill:'none',stroke:'currentColor','stroke-width':2.5,'stroke-linecap':'round'},board);
@@ -50,6 +51,12 @@
  const defs=el('defs',{},svg);const mask=el('mask',{id:'manifest-run-behind',maskUnits:'userSpaceOnUse',x:0,y:0,width:'100%',height:'100%'},defs);
  const maskGround=el('rect',{x:0,y:0,width:'100%',height:'100%',fill:'white'},mask);
  const occluder=el('polygon',{fill:'black'},mask);
+ const thirdOccluder=el('polygon',{fill:'black',opacity:0},mask);
+ // A small touch-ring reads as contact, rather than a decorative flash.
+ const tapCue=el('g',{class:'runner-tap-cue',opacity:0,fill:'none',stroke:'currentColor','stroke-width':1.25,'stroke-linecap':'round'},svg);
+ el('path',{d:'M-7 -2Q-9 -7 -4 -10 M6 -3Q9 -6 7 -9'},tapCue);
+ const heroRing=el('circle',{r:5,opacity:0,'stroke-width':1.6},tapCue);
+ const heroStar=el('path',{d:'M0 -14V-8 M0 8V14 M-14 0H-8 M8 0H14 M-9 -9L-5 -5 M9 -9L5 -5',opacity:0,'stroke-width':1.5},tapCue);
  const personLayer=el('g',{},svg);const person=el('g',{class:'runner-lined'},personLayer);
  const torso=el('path',{},person),head=el('circle',{r:4.6,fill:'currentColor',stroke:'none'},person);
  const eye=el('circle',{r:.9,fill:'var(--mf,#f3efff)',stroke:'none'},person);
@@ -57,13 +64,28 @@
  const shadow=el('ellipse',{rx:10,ry:1.3,fill:'currentColor',opacity:.18},personLayer);
  function L(a,b,t){return a+(b-a)*t}const clamp=t=>Math.max(0,Math.min(1,t)),smooth=t=>{t=clamp(t);return t*t*(3-2*t)},mix=(a,b,t)=>({x:L(a.x,b.x,t),y:L(a.y,b.y,t)});
  const line=(p,q,r)=>'M'+p[0]+' '+p[1]+'L'+q[0]+' '+q[1]+'L'+r[0]+' '+r[1];
- function pose(kind,phase,dir,reach=19,tilt=0){
+ function pose(kind,phase,dir,reach=19,tilt=0,exitBlend=1){
    let lean=0,hip=[0,-15],shoulder=[0,-27],a1,a2,b1,b2;
-   if(kind==='run'){
+   if(kind==='run'||kind==='dash'){
     lean=3;hip=[0,-15];shoulder=[3,-27];
     let k=Math.sin(phase),j=Math.cos(phase),front=Math.max(0,j),back=Math.max(0,-j);
     a1=[[-6*k,-7-4*front],[-10*k,-2-6*front]];a2=[[6*k,-7-4*back],[10*k,-2-6*back]];
     b1=[[3-7*k,-21],[3-10*k,-16]];b2=[[3+7*k,-21],[3+10*k,-16]];
+    if(kind==='dash'){
+      const f=smooth(exitBlend),blend=(a,b)=>[L(a[0],b[0],f),L(a[1],b[1],f)];
+      hip=blend([-2,-12],hip);shoulder=blend([7,-19],shoulder);
+      a1=[[11,-6],[15,0]].map((v,i)=>blend(v,a1[i]));a2=[[-10,-5],[-15,0]].map((v,i)=>blend(v,a2[i]));
+      b1=[[12,-10],[14,-4]].map((v,i)=>blend(v,b1[i]));b2=[[-2,-13],[-8,-10]].map((v,i)=>blend(v,b2[i]));
+    }
+   }else if(kind==='starter'||kind==='tap'){
+    // The crouch follows the final volley without a limb snap. The forehand
+    // stays close to the card; a deliberate tap leads to the launch.
+    const f=kind==='starter'?smooth(phase):1,touch=kind==='tap'?Math.pow(Math.sin(Math.PI*clamp(phase)),2):0;
+    const blend=(a,b)=>[L(a[0],b[0],f),L(a[1],b[1],f)];
+    hip=blend([0,-15],[-2,-12]);shoulder=blend([0,-27],[7,-19]);
+    a1=[[3,-8],[5,0]].map((v,i)=>blend(v,[[11,-6],[15,0]][i]));a2=[[-3,-7],[-4,0]].map((v,i)=>blend(v,[[-10,-5],[-15,0]][i]));
+    b1=[[4,-20],[9,-17]].map((v,i)=>blend(v,[[12,-10+2*touch],[14,-4+4*touch]][i]));
+    b2=[[-5,-20],[-9,-17]].map((v,i)=>blend(v,[[-2,-13],[-8,-10]][i]));
    }else if(kind==='skate'||kind==='brake'||kind==='boardjump'){
     const brake=clamp(tilt/26),jump=kind==='boardjump'?Math.sin(Math.PI*clamp(phase)):0;
     hip=[-3*brake,-12-2*jump];shoulder=[-5-5*brake,-25+2*brake-2*jump];
@@ -111,7 +133,7 @@
    svg.setAttribute('viewBox','0 0 '+w+' '+h);
    const [a,b,c]=anchors.map(pair=>pair.map(relative));
    const at=(row,t)=>mix(row[0],row[1],t);
-   const poly=corners.map(relative);
+   const poly=corners.map(relative),thirdPoly=thirdCorners.map(relative);
    // Edge distances are in actual rendered pixels, not fractional card widths.
    const inset=(row,dist,fromRight=false)=>at(row,clamp(fromRight?1-dist/Math.max(1,row[1].x-row[0].x):dist/Math.max(1,row[1].x-row[0].x)));
    const door1=inset(a,24*scale,true),exit=inset(a,43*scale,true);
@@ -120,9 +142,9 @@
    const exposedWidth=Math.max(0,c[1].x-exposedLeft);
    const land=at(c,clamp((exposedLeft+exposedWidth*.56-c[0].x)/Math.max(1,c[1].x-c[0].x)));
    const kickDistance=Math.max(5,Math.min(19,(exposedWidth*.56-5)/scale));
-   mask.setAttribute('width',w);mask.setAttribute('height',h);maskGround.setAttribute('width',w);maskGround.setAttribute('height',h);occluder.setAttribute('points',poly.map(p=>p.x+','+p.y).join(' '));
-   const target=(n,fallback)=>{if(!n)return fallback;const r=n.getBoundingClientRect();return{x:r.left-s.left+r.width*.38,y:r.top-s.top+r.height*.76}};
-   return {scale,door1,exit,slideEdge:inset(a,8*scale),secondStart:inset(b,12*scale),runEnd:inset(b,10*scale,true),ballEdge:inset(b,4*scale,true),land,kickDistance,hide:at(c,.58),comma:target(glyphs[0],at(a,.70)),period:target(glyphs[1],at(b,.60))};
+   mask.setAttribute('width',w);mask.setAttribute('height',h);maskGround.setAttribute('width',w);maskGround.setAttribute('height',h);occluder.setAttribute('points',poly.map(p=>p.x+','+p.y).join(' '));thirdOccluder.setAttribute('points',thirdPoly.map(p=>p.x+','+p.y).join(' '));
+   const dashEnd=at(c,.43),secondEdge=Math.max(poly[1].x,poly[2].x);const target=(n,fallback)=>{if(!n)return fallback;const r=n.getBoundingClientRect();return{x:r.left-s.left+r.width*.38,y:r.top-s.top+r.height*.76}};
+   return {scale,door1,exit,slideEdge:inset(a,8*scale),secondStart:inset(b,12*scale),runEnd:inset(b,10*scale,true),ballEdge:inset(b,4*scale,true),land,kickDistance,dashEnd,secondEdge,hide:{x:dashEnd.x,y:dashEnd.y+40*scale},comma:target(glyphs[0],at(a,.70)),period:target(glyphs[1],at(b,.60))};
  }
  const setDoor=(d,p,k,s)=>{d.g.setAttribute('transform','translate('+p.x+' '+p.y+') scale('+s+')');const x=L(8,-2,smooth(k)),y=L(-29,-25,smooth(k));d.leaf.setAttribute('d','M-8 -29L'+x+' '+y+'V'+L(0,-3,smooth(k))+'L-8 0Z');d.knob.setAttribute('cx',L(4,-4,smooth(k)));d.light.setAttribute('opacity',String(.09+.16*k))};
  let progLast='';
@@ -130,12 +152,12 @@
    frame=0;if(!visible||document.hidden||reduced.matches)return;
    const defaultLayout=Number(surface.dataset.progress||0)<.045&&!surface.hasAttribute('data-flat');
    svg.toggleAttribute('data-paused',!defaultLayout);
-   if(!defaultLayout){start=0;geometry=null;restoreCopy()}
+   if(!defaultLayout){start=0;geometry=null;rows.forEach(row=>row.style.translate='');tapCue.setAttribute('opacity','0');restoreCopy()}
    else{
      if(!start)start=now;
      if(!geometry)geometry=measure();
      if(geometry){
-      const g=geometry,s=g.scale,t=((now-start)/1000)%16.6;let pos,kind='idle',dir=-1,alpha=1,op1=0,doorAlpha=1,turn=0,behind=false,actionProgress=0,boardP=null,boardK=1,boardRot=0,boardMorph=0,ballP=null,ballK=1,ballMorph=0,ballRot=0,sparkStrength=0,skateDistance=0;
+      const g=geometry,s=g.scale,t=((now-start)/1000)%16.78;let pos,kind='idle',dir=-1,alpha=1,op1=0,doorAlpha=1,turn=0,behind=false,actionProgress=0,boardP=null,boardK=1,boardRot=0,boardMorph=0,ballP=null,ballK=1,ballMorph=0,ballRot=0,sparkStrength=0,skateDistance=0,tapStrength=0,boardShake=0,exitBlend=1,behindThird=false;
       const segment=(a,b,lo,hi,kindName,ease=smooth)=>{let k=clamp((t-lo)/(hi-lo));kind=kindName;return mix(a,b,ease(k))};
       const arc=(a,b,k,h)=>{const v=mix(a,b,k);v.y-=Math.sin(Math.PI*k)*h;return v};
       const offset=(p,x,y,d=dir,rot=0)=>{let q=rot*Math.PI/180,rx=x*Math.cos(q)-(y+17)*Math.sin(q),ry=x*Math.sin(q)+(y+17)*Math.cos(q)-17;return{x:p.x+rx*s*d,y:p.y+ry*s}};
@@ -193,16 +215,50 @@
         actionProgress=clamp((t-11.18)/.18);
         let k=clamp((t-10.64)/.72);ballP=arc(offset(pos,Math.min(11,g.kickDistance),-23),offset(pos,g.kickDistance,-12),k,15*s)}
       else if(t<12.62){let k=clamp((t-11.36)/1.26),travel=1-Math.pow(1-k,1.55);
-        pos=t<11.68?g.land:mix(g.land,g.hide,smooth((t-11.68)/1.4));kind=t<11.68?'follow':'run';
-        actionProgress=clamp((t-11.36)/.32);dir=-1;behind=t>11.72;doorAlpha=0;commaShow=1;
+        // Keep the original ball flight and punctuation morph; the runner
+        // finishes the kick at the third strip and watches the ball arrive.
+        pos=g.land;dir=-1;doorAlpha=0;commaShow=1;
+        if(t<11.68){kind='follow';actionProgress=clamp((t-11.36)/.32)}
+        else{kind='starter';actionProgress=clamp((t-11.68)/.76)}
         ballP=arc(offset(g.land,g.kickDistance,-12,-1),g.period,travel,54*s);ballK=L(1,.68,smooth(k));
-        ballRot=680*travel;ballMorph=smooth((k-.74)/.26);periodShow=smooth((k-.84)/.16);alpha=1-smooth((t-12.16)/.8)}
-      else if(t<13.50){pos=mix(g.land,g.hide,smooth((t-11.68)/1.4));kind='run';dir=-1;behind=true;doorAlpha=0;commaShow=1;periodShow=1;alpha=1-smooth((t-12.16)/.8)}
-      else{pos=g.hide;alpha=0;doorAlpha=0;behind=true;commaShow=1;periodShow=1}
+        ballRot=680*travel;ballMorph=smooth((k-.74)/.26);periodShow=smooth((k-.84)/.16)}
+      else if(t<13.32){
+        pos=g.land;kind='tap';dir=-1;doorAlpha=0;commaShow=1;periodShow=1;
+        actionProgress=clamp((t-12.62)/.70);
+      }else if(t<13.82){
+        pos=g.land;kind='starter';dir=-1;doorAlpha=0;commaShow=1;periodShow=1;actionProgress=1;
+      }else if(t<14.92){
+        const k=clamp((t-13.82)/1.10),speed=Math.pow(k,1.55),drop=smooth((k-.58)/.42);
+        pos=mix(g.land,g.dashEnd,speed);pos.y+=40*s*drop;
+        kind='dash';dir=-1;doorAlpha=0;commaShow=1;periodShow=1;
+        exitBlend=clamp(k/.24);behind=true;behindThird=true;
+        // The entire silhouette and motion lines disappear at the second card's
+        // edge. Never let a rear limb, shadow or streak reappear under a strip.
+        const edgeSpan=Math.max(1,Math.min(22*s,g.land.x-g.secondEdge));
+        const edgeFade=smooth((pos.x-g.secondEdge)/edgeSpan);
+        alpha=Math.min(edgeFade,1-smooth((k-.77)/.23));
+      }else{pos=g.hide;alpha=0;doorAlpha=0;behind=true;behindThird=true;commaShow=1;periodShow=1}
+      // One decisive tap makes the strip shiver and releases its words.
+      const touch2=t-12.97;
+      const pulse=q=>q>=0&&q<.38?1-smooth(q/.38):0;
+      tapStrength=pulse(touch2);
+      const hero=touch2>=0&&touch2<.54?1-smooth(touch2/.54):0;
+      heroRing.setAttribute('r',String(5+15*(1-hero)));
+      heroRing.setAttribute('opacity',String(hero*.8));
+      heroStar.setAttribute('opacity',String(hero*.85));
+      heroStar.setAttribute('transform','scale('+(.8+.42*(1-hero))+')');
+      const shiver=(q,amount)=>q>=0&&q<.46?Math.sin(q*37)*Math.exp(-q*8)*amount*s:0;
+      boardShake=shiver(touch2,6.4);
+      // The impact travels through the stacked strips with quickly decaying amplitude.
+      const resonance=[shiver(touch2-.042,.85),shiver(touch2-.022,2.25),boardShake];
+      rows.forEach((row,i)=>{const q=resonance[i];row.style.translate=Math.abs(q)>.02?q.toFixed(2)+'px '+(-Math.abs(q)*.28).toFixed(2)+'px':''});
+      svg.dataset.resonance=resonance.map(v=>v.toFixed(2)).join(',');
+      tapCue.setAttribute('transform','translate('+(g.land.x-14*s)+' '+g.land.y+') scale('+s*(1+.25*(1-tapStrength))+')');
+      tapCue.setAttribute('opacity',String(Math.max(tapStrength*.72,hero)));
       // At the exact target, crossfade the prop into the original typographic glyph.
-      const first=clamp((t-2.42)/1.98),second=clamp((t-5.72)/2.70),third=smooth((t-12.62)/.72);
+      const first=clamp((t-2.42)/1.98),second=clamp((t-5.72)/2.70),third=smooth((t-13.12)/.69);
       // Complete the sentence before gently clearing it for the next performance.
-      const textOut=1-smooth((t-16.10)/.50);
+      const textOut=1-smooth((t-16.28)/.50);
       showCopy(first,second,third,textOut);
       showGlyphs((glyphs[0]?commaShow:1)*textOut,(glyphs[1]?periodShow:1)*textOut);
       svg.dataset.copyFirst=String(first.toFixed(3));svg.dataset.copySecond=String(second.toFixed(3));svg.dataset.copyNotes=String(third.toFixed(3));svg.dataset.copyOut=String(textOut.toFixed(3));
@@ -234,15 +290,17 @@
       if(ballP){ball.setAttribute('transform','translate('+ballP.x+' '+ballP.y+') scale('+s*ballK+') rotate('+ballRot+')');ball.setAttribute('opacity',String(1-periodShow));ballShell.setAttribute('fill-opacity',String(1-ballMorph));seam.setAttribute('opacity',String(1-ballMorph));}else ball.setAttribute('opacity','0');
       svg.dataset.phase=kind;svg.dataset.comma=String(commaShow.toFixed(2));svg.dataset.period=String(periodShow.toFixed(2));
       setDoor(doors[0],g.door1,op1,s);doors[0].g.setAttribute('opacity',String(doorAlpha));
-      if(behind)personLayer.setAttribute('mask','url(#manifest-run-behind)');else personLayer.removeAttribute('mask');
-      person.setAttribute('transform','translate('+pos.x+' '+(pos.y-(boardP&&t>=2.42&&t<4.64?6*s:0))+') scale('+(s*dir)+' '+s+') rotate('+turn+' 0 -17)');person.setAttribute('opacity',String(alpha));pose(kind,['windup','strike','follow','boardjump'].includes(kind)?actionProgress:t*20,dir,g.kickDistance,boardRot);
+      thirdOccluder.setAttribute('opacity',behindThird?'1':'0');
+      if(behind){personLayer.setAttribute('mask','url(#manifest-run-behind)');trailLayer.setAttribute('mask','url(#manifest-run-behind)')}else{personLayer.removeAttribute('mask');trailLayer.removeAttribute('mask')}
+      person.setAttribute('transform','translate('+pos.x+' '+(pos.y-(boardP&&t>=2.42&&t<4.64?6*s:0))+') scale('+(s*dir)+' '+s+') rotate('+turn+' 0 -17)');person.setAttribute('opacity',String(alpha));pose(kind,['windup','strike','follow','boardjump','starter','tap'].includes(kind)?actionProgress:t*20,dir,g.kickDistance,boardRot,exitBlend);
       shadow.setAttribute('transform','translate('+pos.x+' '+(pos.y+2)+') scale('+s+')');shadow.setAttribute('opacity',String(alpha*(['jump','boardjump'].includes(kind)?0:.18)));
-      trail.setAttribute('transform','translate('+pos.x+' '+pos.y+') scale('+s*dir+' '+s+')');trail.style.opacity=kind==='skate'?String(.10+.22*Math.sqrt(skateDistance/.58)):'0';
+      trail.setAttribute('transform','translate('+pos.x+' '+pos.y+') scale('+s*dir+' '+s+')');trail.style.opacity=kind==='skate'?String(.10+.22*Math.sqrt(skateDistance/.58)):kind==='dash'?String(.20*smooth(exitBlend)*alpha*smooth((pos.x-g.secondEdge)/(44*s))):'0';
+      svg.dataset.tap=String(tapStrength.toFixed(3));svg.dataset.shake=String(boardShake.toFixed(2));svg.dataset.behindThird=String(behindThird);
      }
    }
    frame=requestAnimationFrame(tick);
  }
- function schedule(){if(frame)cancelAnimationFrame(frame);frame=0;start=0;geometry=null;if(visible&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick);else{svg.setAttribute('data-paused','');restoreCopy()}}
+ function schedule(){rows.forEach(row=>row.style.translate='');tapCue.setAttribute('opacity','0');if(frame)cancelAnimationFrame(frame);frame=0;start=0;geometry=null;if(visible&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick);else{svg.setAttribute('data-paused','');restoreCopy()}}
  if('IntersectionObserver'in window){new IntersectionObserver(es=>{visible=es[0].isIntersecting;schedule()},{threshold:.08}).observe(surface)}else{visible=true;schedule()}
  if('ResizeObserver'in window)new ResizeObserver(()=>{geometry=null}).observe(surface);
  const mo=new MutationObserver(()=>{geometry=null});mo.observe(surface,{attributes:true,attributeFilter:['data-flat']});
